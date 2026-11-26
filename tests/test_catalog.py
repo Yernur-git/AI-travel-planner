@@ -1,4 +1,7 @@
-"""Offline registry integrity and candidate selection; fixtures below are synthetic."""
+"""Stable loader/search cases use the historical 16 November snapshot.
+
+Mutations are synthetic. Current data coverage is tested in test_catalog_expansion.
+"""
 
 from copy import deepcopy
 import json
@@ -9,14 +12,19 @@ import sys
 
 import pytest
 
-from src.catalog import CatalogError, load_catalog
-from src.catalog.catalog import DATA_DIR
+from src.catalog import CatalogError, load_catalog as load_current_catalog
+
+BASELINE_DIR = Path(__file__).parent / "fixtures" / "catalog-2026-11-16"
+
+
+def load_catalog(data_dir=BASELINE_DIR):
+    return load_current_catalog(data_dir)
 
 
 @pytest.fixture
 def snapshot(tmp_path):
     for filename in ("places.json", "sources.json"):
-        (tmp_path / filename).write_bytes((DATA_DIR / filename).read_bytes())
+        (tmp_path / filename).write_bytes((BASELINE_DIR / filename).read_bytes())
     return tmp_path
 
 
@@ -27,7 +35,7 @@ def edit(root, filename, change):
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
-def test_shipped_snapshot_and_unknowns():
+def test_historical_snapshot_and_unknowns():
     catalog = load_catalog()
     result = catalog.search()
     assert len(result.places) == 5
@@ -144,7 +152,7 @@ def test_missing_file_and_encoding(snapshot):
 
 def test_default_path_independent_of_working_directory(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
-    assert len(load_catalog().search().places) == 5
+    assert len(load_current_catalog().search().places) == 25
 
 
 def test_snapshot_version_tracks_both_files(snapshot):

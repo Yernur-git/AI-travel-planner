@@ -141,7 +141,11 @@ def test_trusted_transfer_boundaries(context, gap, status):
     activities[1].update(place_id="almaty-kasteev-museum", start_time=f"11:{30 + gap:02}", end_time="14:00")
     raw["days"][0]["transfers"] = [dict(from_activity_id=activities[0]["activity_id"],
         to_activity_id=activities[1]["activity_id"], duration_minutes=None, method="unknown", cost_basis_ids=[])]
-    hours = catalog.places[-1].opening_hours
+    hours = OpeningHours(
+        weekly={day: [{"start_time": "09:00", "end_time": "18:00"}]
+                for day in ("mon", "tue", "wed", "thu", "fri", "sat", "sun")},
+        exceptions={}, source_ids=["synthetic-hours"],
+    )
     catalog = replace(catalog, places=tuple(p.model_copy(update={"opening_hours": hours}) for p in catalog.places))
     request, draft = TripRequest.model_validate(req), PlanDraft.model_validate(raw)
     estimates = {(activities[0]["place_id"], activities[1]["place_id"]): TransferEstimate(15, "Synthetic test estimate, not travel data.")}
