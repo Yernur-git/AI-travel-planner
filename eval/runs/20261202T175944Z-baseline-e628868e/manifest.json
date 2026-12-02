@@ -1,0 +1,55 @@
+{
+  "run_id": "20261202T175944Z-baseline-e628868e",
+  "mode": "baseline",
+  "suite_manifest": {
+    "suite_id": "almaty-eval-v1",
+    "frozen_at": "2026-12-02T17:56:04.702883+00:00",
+    "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+    "sha256": {
+      "catalog/cost-bases.json": "27d66bde1d008ad1a2e84f582f15937bb377c835cc967111f20770ad237d3665",
+      "catalog/cost-basis-sources.json": "3affa39283c87aec702c36a40f914736cda2ecd82d04f2f995e3fa4e05d4f5a2",
+      "catalog/places.json": "8a03b1501d47c59e9d73d6e756c7feebeaf7873cc2a116ae8f65b3dd0cc117aa",
+      "catalog/sources.json": "a77abfa46631afa51f1e141b64906d31b2a2ef43f9774b7f4a352f8c85ae8767",
+      "requests.json": "e11e93c9c68ab9d7a2e0a42d7fdf2dab6beb42a2aba3bf46ed3f9f217fb51058",
+      "rubric.md": "5771c25122f55de6bf15846f1d9bf061ae7afb56f2a10b2a55c2aaa59260666c"
+    },
+    "notes": "Frozen before evaluation. No new Gemini calls. Historical snapshot, no claim of complete feasibility. q09/q10 are valid boundary/uncertainty requests."
+  },
+  "suite_manifest_sha256": "7d45a1ed859de48a370e05ce542e621d677a79a8a209459aa06675bc7fe4b5f8",
+  "model": null,
+  "prompt_version": "catalog-id-order-v1",
+  "code_commit": "387a534e4ab63d897b98e01944dc7b18dbdd62fe",
+  "code_sha256": {
+    "eval\\__init__.py": "cae26f85db7a45204d961f933001b788beb6b56497d6c32cd63ab7ef9ae6ad0b",
+    "eval\\baseline.py": "73767b897fe8d19b9d84ad3afa6d54dd39501701e3d8281d1a7a3f3976f2b878",
+    "eval\\runner.py": "571f9366ce0c953dd07bd0b2acf7824b60538951337be69a7b077070b0e04ec9",
+    "requirements-dev.txt": "44f5ad82d85e4e5256cc1a3b4293e855704187b76611d1fc8c37473946142d19",
+    "requirements.txt": "3aa0ad6ce62d58601fadc010c543e247acc09b43f45192a8f9331eb3bab49cf3",
+    "src\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\ai\\__init__.py": "c071facb6396501cda2a600f5c4d1b0b2584242114a4f445a8116c0fc5c30a07",
+    "src\\ai\\__main__.py": "4c6b2a40cfe80cf6bb3801b92635e9a4af3aac477dbbf6ea814ed0ffe460e469",
+    "src\\ai\\gemini.py": "e7c7161e27efba1274f514d74e16be7b4736ac29ffd346f4fcd098f47043caac",
+    "src\\ai\\planning.py": "908519f1c014d353da17095709b1926f6bfcafb6dabc443e933f3ad772499df2",
+    "src\\budget\\__init__.py": "d1198521df61ba3e754c4d55e51eca3fa3b93e0025f37932ae03b1072a2676d5",
+    "src\\catalog\\__init__.py": "e6210973cb45f2701e07cefead5c64aa8305bd11ed09bd947f63ac8451713e3f",
+    "src\\catalog\\__main__.py": "7a017c2ee19c2c9ecee5d7fb9abb95f28502231c4c59e51ddbd011d8811905d7",
+    "src\\catalog\\catalog.py": "47c44444fb3bf3562e612987e01c38885d4717ee9713a3c9b78044a0673ac1dc",
+    "src\\catalog\\cost_registry.py": "d37ccd122d8384f0e6a9e2ef88c9934bd909869b294cc0c639f633ade654559d",
+    "src\\contracts\\__init__.py": "00a49701a23dc57054a31d05be308b087afae4eec6d3946de41791be3f37393e",
+    "src\\contracts\\models.py": "3f1ac44dd3bdff6158f080964a61c7e81f34c9699292806830050bc9bfef762e",
+    "src\\demo.py": "b999c9b9d008927d060af20c8a22c30f38511173a73461d47b15c4e537b5c4d9",
+    "src\\planner\\__init__.py": "23e39874d727c8e3f8e4b0efb6adb4af41750e3b43e96dfbcdb07fbe6ad96c5a",
+    "src\\planner\\service.py": "082c29a8f4467778296e40e4f0a402d533ae4cf5bf6e136d45ae98791370fa82",
+    "src\\schedule\\__init__.py": "c7d54f9089897217bcbc6d389805bad881b9c68cf8cd43d121b372e96f04806f",
+    "src\\schedule\\validation.py": "790d3555123c2b1a53a66e339963a675274b874dadf2cb2e4f89d962d36bb529",
+    "src\\ui\\__init__.py": "495944e650ad76ed4b6db9ecae9d8ad0600d352f2152e8391a3889d3d3a006fd",
+    "src\\ui\\results.py": "187ed8281afe8d25eb09a1771eb12af758440c9322f00d0b93e839be43b1efed"
+  },
+  "python": "3.11.9",
+  "packages": {
+    "pydantic": "2.14.3",
+    "google-genai": "3.6.1",
+    "python-dotenv": "1.2.4"
+  },
+  "provider_parameters": null
+}

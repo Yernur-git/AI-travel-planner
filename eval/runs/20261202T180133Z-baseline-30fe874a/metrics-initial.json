@@ -1,0 +1,92 @@
+{
+  "run": "20261202T180133Z-baseline-30fe874a",
+  "completed": true,
+  "denominator": 10,
+  "full_success": 0,
+  "generations": 0,
+  "errors": [
+    {
+      "case_id": "q09",
+      "errors": [
+        "OVER_BUDGET"
+      ]
+    },
+    {
+      "case_id": "q10",
+      "errors": [
+        "BASELINE_NO_VISITS_FOR_ALL_DAYS"
+      ]
+    }
+  ],
+  "statuses": {
+    "no_plan": 1,
+    "partial": 8,
+    "rejected": 1
+  },
+  "checks": {
+    "dates": {
+      "pass": 9,
+      "fail": 0,
+      "not_evaluated": 1
+    },
+    "known_hours": {
+      "pass": 0,
+      "fail": 0,
+      "unknown": 9,
+      "not_evaluated": 1
+    },
+    "budget": {
+      "within_budget": 0,
+      "over_budget": 1,
+      "unknown": 8,
+      "not_evaluated": 1
+    },
+    "source_links": {
+      "pass": 9,
+      "fail": 0,
+      "not_evaluated": 1
+    },
+    "arithmetic": {
+      "pass": 9,
+      "fail": 0,
+      "not_evaluated": 1
+    }
+  },
+  "human": {
+    "interests": {
+      "filled": 0,
+      "expected": 20,
+      "mean": null,
+      "complete": false,
+      "disagreements": []
+    },
+    "pace": {
+      "filled": 0,
+      "expected": 20,
+      "mean": null,
+      "complete": false,
+      "disagreements": []
+    }
+  },
+  "facts": {
+    "total": 70,
+    "supported": 0,
+    "pending": 70,
+    "unverifiable": 0,
+    "unsupported": 0,
+    "support_rate": 0.0,
+    "complete": false
+  },
+  "boundary_cases": {
+    "q09": {
+      "group": "low_budget_boundary",
+      "status": "rejected",
+      "refusal_correctness": "pending_manual_review"
+    },
+    "q10": {
+      "group": "catalog_uncertainty",
+      "status": "no_plan",
+      "refusal_correctness": "pending_manual_review"
+    }
+  }
+}

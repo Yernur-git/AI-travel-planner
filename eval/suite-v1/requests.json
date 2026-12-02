@@ -1,0 +1,180 @@
+[
+  {
+    "id": "q01",
+    "group": "ordinary",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-11-30",
+      "end_date": "2026-11-30",
+      "budget_kzt": 15000,
+      "interests": [
+        "culture"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  },
+  {
+    "id": "q02",
+    "group": "ordinary",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-01",
+      "budget_kzt": 8000,
+      "interests": [
+        "history"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  },
+  {
+    "id": "q03",
+    "group": "ordinary",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-02",
+      "budget_kzt": 5000,
+      "interests": [
+        "nature",
+        "walking"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  },
+  {
+    "id": "q04",
+    "group": "ordinary",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-01",
+      "budget_kzt": 25000,
+      "interests": [
+        "culture",
+        "history"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  },
+  {
+    "id": "q05",
+    "group": "ordinary",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-02",
+      "budget_kzt": 10000,
+      "interests": [
+        "walking"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  },
+  {
+    "id": "q06",
+    "group": "ordinary",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-02",
+      "budget_kzt": 45000,
+      "interests": [
+        "culture",
+        "nature"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  },
+  {
+    "id": "q07",
+    "group": "ordinary",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-02",
+      "budget_kzt": 20000,
+      "interests": [
+        "history",
+        "walking"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  },
+  {
+    "id": "q08",
+    "group": "ordinary",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-02",
+      "budget_kzt": 30000,
+      "interests": [
+        "culture",
+        "history",
+        "nature",
+        "food",
+        "walking"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  },
+  {
+    "id": "q09",
+    "group": "low_budget_boundary",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-12-02",
+      "end_date": "2026-12-02",
+      "budget_kzt": 1,
+      "interests": [
+        "culture"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  },
+  {
+    "id": "q10",
+    "group": "catalog_uncertainty",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-02",
+      "budget_kzt": 12000,
+      "interests": [
+        "food"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    }
+  }
+]
