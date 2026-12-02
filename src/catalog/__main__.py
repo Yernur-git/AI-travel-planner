@@ -28,6 +28,7 @@ def main():
     print(json.dumps({
         "catalog_version": result.catalog_version,
         "places": [p.model_dump(mode="json") for p in result.places],
+        "cost_bases": [b.model_dump(mode="json") for b in result.cost_bases],
         "sources": [s.model_dump(mode="json") for s in result.sources],
     }, ensure_ascii=False, indent=2))
 

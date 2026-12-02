@@ -26,11 +26,12 @@ def test_current_snapshot_loads_all_places_and_evidence(catalog):
     selection = catalog.search()
     assert len(selection.places) == 25
     assert len({p.place_id for p in selection.places}) == 25
-    entities = {p.place_id for p in selection.places} | {p.entry_price.basis_id for p in selection.places}
+    entities = ({p.place_id for p in selection.places} | {p.entry_price.basis_id for p in selection.places}
+                | {b.basis_id for b in selection.cost_bases})
     sources = {s.source_id: s for s in selection.sources}
     for source in sources.values():
         assert all(f.entity_id in entities for f in source.supports)
-        assert source.checked_at.date() <= date(2026, 11, 26)
+        assert source.checked_at.date() <= date(2026, 11, 30)
     for place in selection.places:
         refs = list(place.fact_source_ids.values()) + [place.entry_price.source_ids]
         if place.opening_hours:
@@ -126,7 +127,8 @@ def test_date_and_interest_search_returns_only_related_evidence(catalog):
     assert {p.place_id for p in selection.places} == {
         "almaty-botanical-garden", "almaty-nature-museum",
     }
-    entities = {p.place_id for p in selection.places} | {p.entry_price.basis_id for p in selection.places}
+    entities = ({p.place_id for p in selection.places} | {p.entry_price.basis_id for p in selection.places}
+                | {b.basis_id for b in selection.cost_bases})
     assert all(f.entity_id in entities for s in selection.sources for f in s.supports)
     assert [p.place_id for p in catalog.search(interests=["food"]).places] == ["almaty-green-bazaar"]
 
@@ -135,7 +137,9 @@ def test_old_coordinate_evidence_date_not_silently_refreshed(catalog):
     sources = {s.source_id: s for s in catalog.search().sources}
     assert sources["central-wikipedia"].checked_at.date() == date(2026, 11, 16)
     assert all(s.checked_at.date() == date(2026, 11, 26)
-               for sid, s in sources.items() if sid != "central-wikipedia")
+               for sid, s in sources.items() if sid != "central-wikipedia" and not sid.startswith("cost-"))
+    assert all(s.checked_at.date() == date(2026, 11, 30)
+               for sid, s in sources.items() if sid.startswith("cost-"))
 
 
 def test_closed_candidates_were_not_added(catalog):

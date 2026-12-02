@@ -17,7 +17,7 @@ from src.contracts.models import (
 )
 from src.schedule import check_schedule
 
-PROMPT_VERSION = "gemini-trip-service-v1"
+PROMPT_VERSION = "gemini-trip-service-costs-v2"
 
 
 def _assemble(request, selection, draft: PlanDraft, schedule: ScheduleCheck,
@@ -57,6 +57,14 @@ def _assemble(request, selection, draft: PlanDraft, schedule: ScheduleCheck,
     warnings = [Notice(code="CATALOG_SNAPSHOT", message=(
         "Каталог является снимком: будущие цены и часы работы не гарантированы."
     ))]
+    warnings.append(Notice(code="FOOD_COVERAGE_UNVERIFIED", message=(
+        "Стоимость meal относится к одному приёму пищи; полнота питания за день не подтверждена."
+    )))
+    if any(item.category == "transport" and item.kind == "editorial_estimate" for item in budget.items):
+        warnings.append(Notice(code="TRANSPORT_RESERVE", message=(
+            "Редакционный транспортный резерв применим только к сценарию из основания; "
+            "это не гарантированный максимум, цена такси/метро или проверка времени перехода."
+        )))
     warnings.extend(Notice(code=issue.code, message=issue.message)
                     for issue in schedule.issues + budget.issues)
     return TripResult(
@@ -141,7 +149,8 @@ def plan_trip(
                 "attempts": attempt, "prompt_version": PROMPT_VERSION,
             })
             schedule = check_schedule(request, draft, selection)
-            budget = calculate_budget(request, draft, [p.entry_price for p in selection.places])
+            budget = calculate_budget(request, draft,
+                                      [p.entry_price for p in selection.places] + list(selection.cost_bases))
             known = [issue for issue in schedule.issues if issue.code not in UNKNOWN_CODES]
             if budget.budget_status == "over_budget":
                 known.append(Issue(

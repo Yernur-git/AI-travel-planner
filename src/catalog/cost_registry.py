@@ -1,4 +1,4 @@
-"""Read the isolated cost registry; the planner catalogue does not use it yet."""
+"""Validate cost evidence independently of catalogue search and generation."""
 
 import json
 from pathlib import Path
@@ -37,7 +37,7 @@ def _index(records, attribute):
 def load_cost_registry(
     data_dir: str | Path = DATA_DIR,
 ) -> tuple[tuple[CostBasis, ...], tuple[Source, ...]]:
-    """Validate files and evidence links without changing CatalogSelection.
+    """Validate files and evidence links using the existing contract models.
 
     Sources support reported components of an estimate, not its derived total.
     This checks structure and references; meaning and applicability need review.
@@ -52,6 +52,12 @@ def load_cost_registry(
         except (OSError, UnicodeError, ValueError, RecursionError) as exc:
             raise CostRegistryError(f"Cannot load {filename}: {exc}") from exc
     bases, sources = parsed
+    validate_cost_registry(bases, sources)
+    return tuple(bases), tuple(sources)
+
+
+def validate_cost_registry(bases, sources) -> None:
+    """Check both file-loaded and trusted Python-supplied registry references."""
     basis_index = _index(bases, "basis_id")
     source_index = _index(sources, "source_id")
     used_sources = set()
@@ -83,4 +89,3 @@ def load_cost_registry(
             fields = {"amount_kzt"} if basis.kind == "published_price" else COMPONENT_FIELDS
             if fact.field not in fields or source.source_id not in basis.source_ids:
                 raise CostRegistryError(f"Unsupported fact: {source.source_id} -> {fact.entity_id}")
-    return tuple(bases), tuple(sources)

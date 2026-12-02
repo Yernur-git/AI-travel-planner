@@ -44,7 +44,8 @@ def test_registry_ids_do_not_collide_with_place_catalogue():
     selection = load_catalog().search()
     existing = {p.place_id for p in selection.places} | {p.entry_price.basis_id for p in selection.places}
     assert not existing.intersection(b.basis_id for b in bases)
-    assert not {s.source_id for s in selection.sources}.intersection(s.source_id for s in sources)
+    place_sources = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf-8"))
+    assert not {s["source_id"] for s in place_sources}.intersection(s.source_id for s in sources)
 
 
 def test_default_path_and_fresh_objects(tmp_path, monkeypatch):
