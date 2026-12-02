@@ -1,10 +1,14 @@
 import json
+from contextlib import contextmanager
 from pathlib import Path
 from datetime import date, timedelta
 
 import pytest
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
+import src.planner.service as planner_service
+from src.contracts.models import TripRequest, TripResult
 from src.demo import build_demo
 
 
@@ -134,6 +138,55 @@ def _result_fixture(status):
     return payload
 
 
+def _service_result(status):
+    payload = _result_fixture(status)
+    payload["metadata"].update(
+        mode="ai",
+        model="synthetic-app-test-service",
+        catalog_version="synthetic-app-test-catalog",
+        prompt_version="synthetic-app-test-prompt",
+        attempts=1,
+    )
+    return TripResult.model_validate(payload)
+
+
+def _patch_planner(monkeypatch, *statuses):
+    calls = []
+    results = iter(_service_result(status) for status in statuses)
+
+    def fake_plan_trip(request):
+        calls.append(request)
+        payload = next(results).model_dump(mode="json")
+        previous_start = date.fromisoformat(payload["request"]["start_date"])
+        day_offset = (request.start_date - previous_start).days
+
+        def shifted(value):
+            return (date.fromisoformat(value) + timedelta(days=day_offset)).isoformat()
+
+        for day in payload["itinerary"] or []:
+            day["date"] = shifted(day["date"])
+        if payload["budget"] is not None:
+            payload["budget"]["limit_kzt"] = request.budget_kzt
+            if payload["budget"]["remaining_kzt"] is not None:
+                payload["budget"]["remaining_kzt"] += (
+                    request.budget_kzt - payload["request"]["budget_kzt"]
+                )
+            for item in payload["budget"]["items"]:
+                item["date"] = shifted(item["date"])
+            for issue in payload["budget"]["issues"]:
+                if issue["date"] is not None:
+                    issue["date"] = shifted(issue["date"])
+        if payload["schedule_check"] is not None:
+            for issue in payload["schedule_check"]["issues"]:
+                if issue["date"] is not None:
+                    issue["date"] = shifted(issue["date"])
+        payload["request"] = request.model_dump(mode="json")
+        return TripResult.model_validate(payload)
+
+    monkeypatch.setattr(planner_service, "plan_trip", fake_plan_trip)
+    return calls
+
+
 def _cost_kinds_fixture():
     payload = _result_fixture("partial")
     items = payload["budget"]["items"]
@@ -187,49 +240,60 @@ def _cost_kinds_fixture():
     return payload
 
 
-def test_trip_form_submits_to_explicit_demo_and_clears_old_result_on_error():
+def test_trip_form_submits_validated_request_and_clears_old_result_on_error(monkeypatch):
+    calls = _patch_planner(monkeypatch, "partial")
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
     assert not app.exception
-    assert "Gemini не подключён" in app.warning[0].value
+    assert "может расходовать квоту Gemini" in app.warning[0].value
     assert any("жильё и дорога до Алматы исключены" in item.value for item in app.caption)
     app.date_input(key="start_date").set_value(date(2026, 12, 1))
-    app.date_input(key="end_date").set_value(date(2026, 12, 2))
+    app.date_input(key="end_date").set_value(date(2026, 12, 1))
     app.number_input(key="budget_kzt").set_value(25000)
     app.multiselect(key="interests").set_value(["culture", "food"])
     app.form_submit_button(key="submit_trip").click().run()
     assert not app.exception
+    assert len(calls) == 1
+    assert isinstance(calls[0], TripRequest)
+    assert calls[0].budget_kzt == 25000
+    assert calls[0].interests == ["culture", "food"]
     assert len(app.json) == 1
-    assert any("не ответ Gemini" in item.value for item in app.markdown)
     result = json.loads(app.json[0].value)
-    assert result["metadata"]["mode"] == "demo"
+    assert result["metadata"]["mode"] == "ai"
     assert result["request"]["budget_kzt"] == 25000
     assert result["request"]["interests"] == ["culture", "food"]
-    assert len(result["itinerary"]) == 2
+    assert result["status"] == "partial"
+    assert result["budget"]["total_estimate_kzt"] is None
+    assert any("Итоговая оценка: неизвестна" in item.value for item in app.markdown)
 
     app.date_input(key="end_date").set_value(date(2026, 11, 30))
     app.form_submit_button(key="submit_trip").click().run()
     assert not app.exception
     assert "не может быть раньше" in app.error[0].value
+    assert len(calls) == 1
     assert len(app.json) == 0
-    assert not any(item.value == "Демонстрационный результат" for item in app.subheader)
+    assert "trip_result" not in app.session_state
 
 
-def test_trip_form_rejects_more_than_three_days():
+def test_trip_form_rejects_more_than_three_days(monkeypatch):
+    calls = _patch_planner(monkeypatch, "partial")
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
     start_date = date(2026, 12, 1)
     app.date_input(key="start_date").set_value(start_date)
     app.date_input(key="end_date").set_value(start_date)
     app.form_submit_button(key="submit_trip").click().run()
     assert len(app.json) == 1
+    assert len(calls) == 1
 
     app.date_input(key="end_date").set_value(start_date + timedelta(days=3))
     app.form_submit_button(key="submit_trip").click().run()
     assert not app.exception
     assert "от 1 до 3 календарных дней" in app.error[0].value
+    assert len(calls) == 1
     assert len(app.json) == 0
 
 
-def test_trip_form_rejects_end_date_before_start_date():
+def test_trip_form_rejects_end_date_before_start_date_without_calling_service(monkeypatch):
+    calls = _patch_planner(monkeypatch)
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
     start_date = date(2026, 12, 2)
     app.date_input(key="start_date").set_value(start_date)
@@ -237,16 +301,66 @@ def test_trip_form_rejects_end_date_before_start_date():
     app.form_submit_button(key="submit_trip").click().run()
     assert not app.exception
     assert "не может быть раньше" in app.error[0].value
+    assert calls == []
     assert len(app.json) == 0
 
 
-def test_trip_form_requires_an_interest():
+def test_trip_form_requires_an_interest_without_calling_service(monkeypatch):
+    calls = _patch_planner(monkeypatch)
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
     app.multiselect(key="interests").set_value([])
     app.form_submit_button(key="submit_trip").click().run()
     assert not app.exception
     assert "Выберите хотя бы один интерес" in app.error[0].value
+    assert calls == []
     assert len(app.json) == 0
+
+
+@pytest.mark.parametrize(
+    ("status", "expected_heading"),
+    [("ok", "Маршрут проверен"), ("partial", "Маршрут проверен частично")],
+)
+def test_service_result_is_rendered_without_regeneration_on_rerun(
+    monkeypatch, status, expected_heading
+):
+    calls = _patch_planner(monkeypatch, status)
+    spinner_messages = []
+
+    @contextmanager
+    def observe_spinner(message):
+        spinner_messages.append(message)
+        yield
+
+    monkeypatch.setattr(st, "spinner", observe_spinner)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+    app.form_submit_button(key="submit_trip").click().run()
+    assert not app.exception
+    assert len(calls) == 1
+    assert spinner_messages == ["Составляем маршрут..."]
+    assert any(item.value == expected_heading for item in app.subheader)
+
+    app.run()
+    assert not app.exception
+    assert len(calls) == 1
+    assert any(item.label == "Полный результат по контракту" for item in app.get("expander"))
+    assert "trip_result" in app.session_state
+
+
+def test_service_error_replaces_previous_route(monkeypatch):
+    calls = _patch_planner(monkeypatch, "ok", "service_error")
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+    app.form_submit_button(key="submit_trip").click().run()
+    assert not app.exception
+    assert any(item.value == "Маршрут проверен" for item in app.subheader)
+
+    app.number_input(key="budget_kzt").set_value(30000)
+    app.form_submit_button(key="submit_trip").click().run()
+    assert not app.exception
+    assert len(calls) == 2
+    assert any(item.value == "Ошибка сервиса" for item in app.subheader)
+    assert any("Синтетическая ошибка" in item.value for item in app.error)
+    assert not any(item.value == "Маршрут по дням" for item in app.markdown)
+    assert app.session_state["trip_result"]["status"] == "service_error"
 
 
 @pytest.mark.parametrize(
