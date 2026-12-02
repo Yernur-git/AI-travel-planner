@@ -1,0 +1,777 @@
+{
+  "case_id": "q03",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-12-02",
+    "end_date": "2026-12-02",
+    "budget_kzt": 5000,
+    "interests": [
+      "nature",
+      "walking"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "mode": "baseline",
+  "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+  "model": null,
+  "prompt_version": "catalog-id-order-v1",
+  "status": "partial",
+  "errors": [],
+  "generations": 0,
+  "duration_seconds": 0.014999999984866008,
+  "draft": {
+    "days": [
+      {
+        "date": "2026-12-02",
+        "activities": [
+          {
+            "start_time": "10:00",
+            "end_time": "11:00",
+            "activity_id": "d0-v0",
+            "kind": "visit",
+            "place_id": "almaty-arbat",
+            "reason": "Совпадение тегов интересов; фиксированный порядок ID.",
+            "source_ids": [
+              "arbat-sxodim"
+            ],
+            "cost_basis_ids": [
+              "almaty-arbat-entry"
+            ]
+          },
+          {
+            "start_time": "12:00",
+            "end_time": "13:30",
+            "activity_id": "d0-v1",
+            "kind": "visit",
+            "place_id": "almaty-botanical-garden",
+            "reason": "Совпадение тегов интересов; фиксированный порядок ID.",
+            "source_ids": [
+              "botanical-official"
+            ],
+            "cost_basis_ids": [
+              "almaty-botanical-garden-entry"
+            ]
+          },
+          {
+            "start_time": "14:30",
+            "end_time": "15:15",
+            "activity_id": "d0-meal",
+            "kind": "meal",
+            "place_id": null,
+            "reason": "Один приём пищи без подтверждённого заведения и полноты питания за день.",
+            "source_ids": [
+              "cost-qaganat-rozybakiyev-wolt",
+              "cost-tagam-altynsarin-wolt",
+              "cost-tagam-panfilov-wolt"
+            ],
+            "cost_basis_ids": [
+              "almaty-food-meal-reserve-v1"
+            ]
+          }
+        ],
+        "transfers": [
+          {
+            "from_activity_id": "d0-v0",
+            "to_activity_id": "d0-v1",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": [
+              "almaty-local-bus-transfer-reserve-v1"
+            ]
+          },
+          {
+            "from_activity_id": "d0-v1",
+            "to_activity_id": "d0-meal",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": [
+              "almaty-local-bus-transfer-reserve-v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "assumptions": [
+      "Длительности визитов — редакционные оценки каталога; запас 60 минут не проверяет переходы.",
+      "До двух визитов и один meal в день; питание за весь день не подтверждено.",
+      "Даты относятся к историческому снимку; будущая/прошлая применимость фактов не гарантирована."
+    ]
+  },
+  "schedule": {
+    "status": "unknown",
+    "issues": [
+      {
+        "code": "UNKNOWN_OPENING_HOURS",
+        "message": "Часы на эту дату неизвестны.",
+        "date": "2026-12-02",
+        "activity_id": "d0-v0"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "d0-v1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "d0-meal"
+      }
+    ]
+  },
+  "budget": {
+    "currency": "KZT",
+    "limit_kzt": 5000,
+    "items": [
+      {
+        "cost_item_id": "[\"2026-12-02\",\"entry\",[\"activity\",\"d0-v0\"],\"almaty-arbat-entry\"]",
+        "date": "2026-12-02",
+        "activity_id": "d0-v0",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-arbat-entry",
+        "quantity": 1,
+        "unit_amount_kzt": 0,
+        "amount_kzt": 0,
+        "kind": "published_price",
+        "source_ids": [
+          "arbat-sxodim"
+        ],
+        "assumption": "Только самостоятельная прогулка по общественной улице; не билет на экскурсию и не стоимость питания/покупок."
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-botanical-garden-entry\"]",
+        "date": "2026-12-02",
+        "activity_id": "d0-v1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-botanical-garden-entry",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": "Опубликовано 932,14 KZT. Целочисленный CostBasis не представляет эту цену точно; округление не согласовано. Исходный тариф сохранён в botanical-tariff-2026; amount_kzt=null не означает бесплатно."
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]",
+        "date": "2026-12-02",
+        "activity_id": "d0-meal",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "food",
+        "basis_id": "almaty-food-meal-reserve-v1",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [
+          "cost-qaganat-rozybakiyev-wolt",
+          "cost-tagam-altynsarin-wolt",
+          "cost-tagam-panfilov-wolt"
+        ],
+        "assumption": "Единица: один приём пищи одного взрослого, не весь день. Метод Ернура, подготовлен 2026-11-30: максимум стоимости полного набора из готовых мясных мантов (5 шт.) и одной бутылки воды 0,5 л по каждому проверенному меню Алматы. Пока unknown: у Qaganat описание количества обрывается на '(5ш'; у Tagam Алтынсарина подтверждена порция мантов, но не полный набор с водой при повторном открытии. Вода другого филиала Tagam не переносится в этот набор. Цены Wolt относятся к меню доставки, цена в зале, сборы, упаковка и доступность не установлены. Не смешивать компоненты разных филиалов, не выводить общегородскую среднюю и не обещать полноту дневного питания. Источники проверены 2026-11-30."
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"transport\",[\"transfer\",\"d0-v0\",\"d0-v1\"],\"almaty-local-bus-transfer-reserve-v1\"]",
+        "date": "2026-12-02",
+        "activity_id": null,
+        "from_activity_id": "d0-v0",
+        "to_activity_id": "d0-v1",
+        "category": "transport",
+        "basis_id": "almaty-local-bus-transfer-reserve-v1",
+        "quantity": 1,
+        "unit_amount_kzt": 240,
+        "amount_kzt": 240,
+        "kind": "editorial_estimate",
+        "source_ids": [
+          "cost-aet-bus-cashless-fare"
+        ],
+        "assumption": "Редакционный резерв Ернура от 2026-11-30: на один соседний участок PlanDraft одного взрослого заложены две отдельно оплачиваемые городские автобусные поездки, 2 × 120 = 240 KZT, без округления. Способ оплаты: мобильное приложение ONAY с достаточным балансом; перевозчик публикует тариф 120 KZT при оплате приложением и указывает ONAY среди систем оплаты. Две поездки и одна пересадка являются редакционным допущением, не фактом маршрута и не опубликованной ценой участка. Не покрывает такси, метро, троллейбусы, пригородные/специальные тарифы, дополнительные пересадки, связь/интернет и подключение способа оплаты. Доступ к приложению у путешественника, наличие маршрута, пешие подходы и время не проверены. Это не гарантированный верхний предел расходов и не подтверждение расписания. Источник проверен 2026-11-30."
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"transport\",[\"transfer\",\"d0-v1\",\"d0-meal\"],\"almaty-local-bus-transfer-reserve-v1\"]",
+        "date": "2026-12-02",
+        "activity_id": null,
+        "from_activity_id": "d0-v1",
+        "to_activity_id": "d0-meal",
+        "category": "transport",
+        "basis_id": "almaty-local-bus-transfer-reserve-v1",
+        "quantity": 1,
+        "unit_amount_kzt": 240,
+        "amount_kzt": 240,
+        "kind": "editorial_estimate",
+        "source_ids": [
+          "cost-aet-bus-cashless-fare"
+        ],
+        "assumption": "Редакционный резерв Ернура от 2026-11-30: на один соседний участок PlanDraft одного взрослого заложены две отдельно оплачиваемые городские автобусные поездки, 2 × 120 = 240 KZT, без округления. Способ оплаты: мобильное приложение ONAY с достаточным балансом; перевозчик публикует тариф 120 KZT при оплате приложением и указывает ONAY среди систем оплаты. Две поездки и одна пересадка являются редакционным допущением, не фактом маршрута и не опубликованной ценой участка. Не покрывает такси, метро, троллейбусы, пригородные/специальные тарифы, дополнительные пересадки, связь/интернет и подключение способа оплаты. Доступ к приложению у путешественника, наличие маршрута, пешие подходы и время не проверены. Это не гарантированный верхний предел расходов и не подтверждение расписания. Источник проверен 2026-11-30."
+      }
+    ],
+    "known_subtotal_kzt": 480,
+    "unknown_cost_item_ids": [
+      "[\"2026-12-02\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-botanical-garden-entry\"]",
+      "[\"2026-12-02\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]"
+    ],
+    "total_estimate_kzt": null,
+    "budget_status": "unknown",
+    "remaining_kzt": null,
+    "issues": [
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-botanical-garden-entry has an unknown amount.",
+        "date": "2026-12-02",
+        "activity_id": "d0-v1"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-food-meal-reserve-v1 has an unknown amount.",
+        "date": "2026-12-02",
+        "activity_id": "d0-meal"
+      }
+    ]
+  },
+  "daily_costs": [
+    {
+      "date": "2026-12-02",
+      "known_subtotal_kzt": 480,
+      "total_estimate_kzt": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "botanical-official",
+      "url": "https://botsad.kz/ru",
+      "title": "Главный Ботанический сад",
+      "publisher": "Институт ботаники и фитоинтродукции",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "name",
+          "value": "Главный Ботанический сад"
+        },
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "address",
+          "value": "Алматы, ул. Тимирязева, 36д, к.2 (северный вход)"
+        },
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "reported_opening_hours",
+          "value": "Ежедневно 09:00–18:00; первый понедельник месяца — санитарный день. У кассы технический перерыв 15:00–15:30."
+        },
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "opening_hours",
+          "value": "Вт–вс 09:00–18:00. Понедельники не нормализованы: первый понедельник месяца санитарный, остальные открыты по общему графику. Кассовый перерыв 15:00–15:30 не меняет часы территории."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "botanical-tariff-2026",
+      "url": "https://www.botsad.kz/en/news/view/vazhnaya_informatsiya_dlya_posetitelei_v_novom_2026_godu",
+      "title": "Важная информация для посетителей в новом 2026 году",
+      "publisher": "Институт ботаники и фитоинтродукции",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-botanical-garden-entry",
+          "field": "reported_tariff",
+          "value": "С 1 января 2026 опубликован взрослый тариф 932,14 KZT; тарифы без тиынов находятся на согласовании. Дата публикации на странице: 01 января 2026; время не указано."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "botanical-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4",
+      "title": "Алматинский ботанический сад",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "coordinates",
+          "value": "43°13′30″ N, 76°54′54″ E; координаты территории, не входа"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "panfilov-visit",
+      "url": "https://visitalmaty.kz/activity/park-im-28-gvardejczev-panfilovczev/",
+      "title": "Парк имени 28 гвардейцев-панфиловцев",
+      "publisher": "Visit Almaty",
+      "checked_at": "2026-11-26T22:28:09+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-panfilov-park",
+          "field": "name",
+          "value": "Парк имени 28 гвардейцев-панфиловцев"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "panfilov-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%BA_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_28_%D0%B3%D0%B2%D0%B0%D1%80%D0%B4%D0%B5%D0%B9%D1%86%D0%B5%D0%B2-%D0%BF%D0%B0%D0%BD%D1%84%D0%B8%D0%BB%D0%BE%D0%B2%D1%86%D0%B5%D0%B2",
+      "title": "Парк имени 28 гвардейцев-панфиловцев",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-panfilov-park",
+          "field": "coordinates",
+          "value": "43°15′32″ N, 76°57′13″ E; точка территории, не входа"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "zoo-citypass",
+      "url": "https://almaty.citypass.kz/ru/attractions/almatinskiy-zoopark",
+      "title": "Алматинский Зоопарк",
+      "publisher": "CityPass",
+      "checked_at": "2026-11-26T22:28:09+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-zoo",
+          "field": "name",
+          "value": "Алматинский зоопарк"
+        },
+        {
+          "entity_id": "almaty-zoo",
+          "field": "address",
+          "value": "Алматы, ул. Есенберлина, 166"
+        },
+        {
+          "entity_id": "almaty-zoo",
+          "field": "reported_opening_hours",
+          "value": "Ежедневно 09:00–19:30; расходится с зимним сообщением от 12.11.2026. Бесплатность указана только для владельцев CityPass, не для всех."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "zoo-winter-news",
+      "url": "https://kz.kursiv.media/2026-11-12/devy-almatinskii-zoopark-sokrashhaet-vremya-raboty-radi-zhivotnyh/",
+      "title": "Алматинский зоопарк: зимний график",
+      "publisher": "Kursiv LifeStyle",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-zoo",
+          "field": "reported_opening_hours",
+          "value": "Сообщение 12.11.2026: зимние часы 09:00–17:00, касса до 16:00; CityPass ещё показывает 19:30. Прямой сайт оператора вернул 502; конфликт не закрыт."
+        },
+        {
+          "entity_id": "almaty-zoo-entry",
+          "field": "amount_kzt",
+          "value": "Взрослый вход 1427 KZT; детский 562 KZT. Издание ссылается на администрацию зоопарка и изменение с 15 января 2026."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "zoo-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%BE%D0%BE%D0%BF%D0%B0%D1%80%D0%BA",
+      "title": "Алматинский зоопарк",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-zoo",
+          "field": "coordinates",
+          "value": "43°15′48″ N, 76°58′27″ E; территория зоопарка, не точка кассы."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "green-bazaar-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/404",
+      "title": "Зелёный базар",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "name",
+          "value": "Зелёный базар"
+        },
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "address",
+          "value": "Алматы, ул. Жибек Жолы, 53"
+        },
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "coordinates",
+          "value": "43.26320, 76.95520; точка рынка, не маршрута."
+        },
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "reported_opening_hours",
+          "value": "09:00–19:00 указано рядом с адресом; дни недели не уточнены. Цены покупок/питания и цена входа не указаны."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "kok-tobe-official",
+      "url": "https://koktobe.com/public/operating-mode",
+      "title": "Кок-Тобе: режим работы",
+      "publisher": "Кок-Тобе",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kok-tobe",
+          "field": "name",
+          "value": "Кок-Тобе"
+        },
+        {
+          "entity_id": "almaty-kok-tobe",
+          "field": "address",
+          "value": "Алматы, ул. Омаровой, 41 (один из адресов доступа)"
+        },
+        {
+          "entity_id": "almaty-kok-tobe",
+          "field": "reported_opening_hours",
+          "value": "Канатная дорога: пн/ср/чт/вс 10:00–22:00, вт 13:00–22:00, пт/сб/праздники 10:00–23:00. Это часы транспорта, не подтверждённые часы всей прогулочной зоны."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "kok-tobe-prices",
+      "url": "https://koktobe.com/public/price-list",
+      "title": "Кок-Тобе: прайс",
+      "publisher": "Кок-Тобе",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kok-tobe-entry",
+          "field": "reported_transport_tariff",
+          "value": "Канатная дорога: 6000 KZT в одну сторону, 10000 KZT туда-обратно на одного человека. Это проезд, а не entry_price; стоимость входа в прогулочную зону не установлена, аттракционы отдельно."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "kok-tobe-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BA-%D0%A2%D0%BE%D0%B1%D0%B5",
+      "title": "Кок-Тобе",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kok-tobe",
+          "field": "coordinates",
+          "value": "43°13′59″ N, 76°58′34″ E; точка горы, не нижняя станция канатной дороги."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-park-official",
+      "url": "https://almatycentralpark.kz/",
+      "title": "Центральный парк отдыха города Алматы",
+      "publisher": "Центральный парк отдыха города Алматы",
+      "checked_at": "2026-11-26T22:25:58+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-park",
+          "field": "name",
+          "value": "Центральный парк отдыха города Алматы"
+        },
+        {
+          "entity_id": "almaty-central-park",
+          "field": "reported_opening_hours",
+          "value": "Территория доступна круглосуточно. Режим 10:00–18:00 относится к аттракционам; не заменяет часы прогулочной территории. Полные сутки не представимы текущим TimeInterval."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-park-rizz",
+      "url": "https://rizz.kz/stati/centralnyj-park-almaty/",
+      "title": "Центральный парк Алматы",
+      "publisher": "RIZZ",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-park",
+          "field": "address",
+          "value": "Алматы, ул. Гоголя, 1"
+        },
+        {
+          "entity_id": "almaty-central-park-entry",
+          "field": "amount_kzt",
+          "value": "Прогулочный вход бесплатный; аттракционы, аквапарк, лодки и прочие услуги оплачиваются отдельно. Материал датирован 10.10.2026."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-park-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B_%D0%B8_%D0%BE%D1%82%D0%B4%D1%8B%D1%85%D0%B0_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_(%D0%90%D0%BB%D0%BC%D0%B0-%D0%90%D1%82%D0%B0)",
+      "title": "Центральный парк отдыха Алматы",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-park",
+          "field": "coordinates",
+          "value": "43°15′44″ N, 76°58′09″ E; точка территории."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "independence-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/411",
+      "title": "Монумент независимости",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-independence-monument",
+          "field": "name",
+          "value": "Монумент независимости"
+        },
+        {
+          "entity_id": "almaty-independence-monument",
+          "field": "address",
+          "value": "Алматы, площадь Республики"
+        },
+        {
+          "entity_id": "almaty-independence-monument",
+          "field": "coordinates",
+          "value": "43.23860, 76.94530; точка монумента, не вход/переход."
+        },
+        {
+          "entity_id": "almaty-independence-monument",
+          "field": "reported_opening_hours",
+          "value": "Круглосуточное публичное пространство; 24:00 не представляется текущим TimeInterval."
+        },
+        {
+          "entity_id": "almaty-independence-monument-entry",
+          "field": "amount_kzt",
+          "value": "Посещение монумента бесплатно; мероприятия и транспорт не включены."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "arbat-sxodim",
+      "url": "https://sxodim.com/almaty/place/almatinskij-arbat",
+      "title": "Алматинский Арбат",
+      "publisher": "Sxodim",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-arbat",
+          "field": "name",
+          "value": "Алматинский Арбат"
+        },
+        {
+          "entity_id": "almaty-arbat",
+          "field": "address",
+          "value": "Алматы, пешеходная часть ул. Жибек Жолы между Кунаева и Абылай Хана"
+        },
+        {
+          "entity_id": "almaty-arbat",
+          "field": "reported_opening_hours",
+          "value": "Публичная улица доступна круглосуточно; часы отдельных магазинов и кафе иные. Числовая точка улицы не подтверждена."
+        },
+        {
+          "entity_id": "almaty-arbat-entry",
+          "field": "amount_kzt",
+          "value": "Свободная прогулка по улице бесплатна. Покупки, кафе и платные мероприятия отдельно; не путать с ценой экскурсии."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "science-saturday-official",
+      "url": "https://gylymordasy.gov.kz/ru/news/muzeyler-endi-senbi-k-nderi-de-zh-mys-isteydi/",
+      "title": "Музеи теперь открыты и по субботам!",
+      "publisher": "РГП «Ғылым ордасы»",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-nature-museum",
+          "field": "address",
+          "value": "Алматы, ул. Шевченко, 28, РГП «Ғылым ордасы»"
+        },
+        {
+          "entity_id": "almaty-nature-museum",
+          "field": "opening_hours",
+          "value": "Объявление от 04.11.2026: с 07.11 суббота 10:00–17:00. Старый общий footer показывает субботу до 14:00; использован явно датированный новый график. Воскресенье закрыто; будни уточняются отдельным источником."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "science-sxodim",
+      "url": "https://sxodim.com/almaty/place/muzeynyy-kompleks-v-rgp-ylym-ordasy",
+      "title": "Музейный комплекс в РГП «Ғылым ордасы»",
+      "publisher": "Sxodim",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-nature-museum",
+          "field": "opening_hours",
+          "value": "Пн–чт 09:00–13:00/14:00–18:00; пт неизвестно: последняя пятница санитарная."
+        },
+        {
+          "entity_id": "almaty-nature-museum-entry",
+          "field": "reported_tariff",
+          "value": "Билет комплекса: взрослый 1000 KZT, детский 500. Состав по отдельным музеям не определён."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "nature-museum-official",
+      "url": "https://gylymordasy.gov.kz/ru/museum/muzey-prirody/",
+      "title": "Музей природы",
+      "publisher": "РГП «Ғылым ордасы»",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-nature-museum",
+          "field": "name",
+          "value": "Музей природы"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-qaganat-rozybakiyev-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/qaganat-rozybakiyev",
+      "title": "Qaganat Розыбакиева: опубликованное меню доставки Wolt",
+      "publisher": "Wolt, меню Qaganat Розыбакиева",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-food-meal-reserve-v1",
+          "field": "reported_component_price",
+          "value": "В открытом меню готовые манты с мясом и картофелем стоят 2420 KZT; описание количества обрывается на '(5ш'. ASU без газа 0,5 л стоит 570 KZT. Меню доставки; это отдельные компоненты, не опубликованная цена полного набора и не цена в зале."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-tagam-altynsarin-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-altynsarin",
+      "title": "Тагам Алтынсарина: опубликованное меню доставки Wolt",
+      "publisher": "Wolt, меню Тагам Алтынсарина",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-food-meal-reserve-v1",
+          "field": "reported_component_price",
+          "value": "При первом открытии меню готовая порция мясных мантов, 5 шт., указана за 2200 KZT. Последующие обращения для проверки напитка завершились таймаутом. Полный набор этого филиала и цена в зале не подтверждены."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-tagam-panfilov-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-1-microdistrict",
+      "title": "Тагам Панфилова: опубликованное меню доставки Wolt",
+      "publisher": "Wolt, меню Тагам Панфилова",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-food-meal-reserve-v1",
+          "field": "reported_component_price",
+          "value": "Меню филиала Панфилова содержит минеральную воду 0,5 л за 550 KZT. Это другой филиал: его цена не подтверждает стоимость напитка у Тагам Алтынсарина. Степень газирования в названии не установлена."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-aet-bus-cashless-fare",
+      "url": "https://aet.kz/ru/passengers/",
+      "title": "Алматыэлектротранс: тарифы и оплата проезда",
+      "publisher": "ТОО «Алматыэлектротранс»",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-local-bus-transfer-reserve-v1",
+          "field": "reported_tariff",
+          "value": "Перевозчик указывает автобусный тариф 120 KZT за поездку при оплате транспортной картой, мобильным приложением или через оператора связи; перечислены ONAY и Avtobys. Страница отдельно ограничивает упомянутое постановление автобусами и безналичной оплатой. Резерв 240 KZT и число поездок страница не устанавливает."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    }
+  ],
+  "checks": {
+    "dates": "pass",
+    "known_hours": "unknown",
+    "unknown_hours": [
+      {
+        "code": "UNKNOWN_OPENING_HOURS",
+        "message": "Часы на эту дату неизвестны.",
+        "date": "2026-12-02",
+        "activity_id": "d0-v0"
+      }
+    ],
+    "unknown_transfers": [
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "d0-v1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "d0-meal"
+      }
+    ],
+    "schedule": "unknown",
+    "budget": "unknown",
+    "unknown_costs": [
+      "[\"2026-12-02\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-botanical-garden-entry\"]",
+      "[\"2026-12-02\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]"
+    ],
+    "source_links": "pass",
+    "arithmetic": "pass",
+    "full_success": false
+  }
+}

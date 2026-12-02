@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.1-draft",
+  "status": "partial",
+  "message": "Маршрут проверен частично: неизвестные данные перечислены в проверках.",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-01",
+    "budget_kzt": 8000,
+    "interests": [
+      "history"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "itinerary": [
+    {
+      "date": "2026-12-01",
+      "activities": [
+        {
+          "start_time": "10:00",
+          "end_time": "11:30",
+          "activity_id": "act-1",
+          "kind": "visit",
+          "place_id": "almaty-city-museum",
+          "reason": "Выбрано по интересам: history.",
+          "source_ids": [
+            "city-museum-official"
+          ],
+          "cost_basis_ids": [
+            "almaty-city-museum-entry"
+          ],
+          "place_name": "Музей Алматы",
+          "cost_item_ids": [
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"act-1\"],\"almaty-city-museum-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"act-1\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"act-1\\\"]\"]"
+          ]
+        }
+      ],
+      "transfers": [],
+      "known_subtotal_kzt": 0,
+      "total_estimate_kzt": null
+    }
+  ],
+  "budget": {
+    "currency": "KZT",
+    "limit_kzt": 8000,
+    "items": [
+      {
+        "cost_item_id": "[\"2026-12-01\",\"entry\",[\"activity\",\"act-1\"],\"almaty-city-museum-entry\"]",
+        "date": "2026-12-01",
+        "activity_id": "act-1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-city-museum-entry",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+      },
+      {
+        "cost_item_id": "[\"2026-12-01\",\"food\",[\"activity\",\"act-1\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"act-1\\\"]\"]",
+        "date": "2026-12-01",
+        "activity_id": "act-1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "food",
+        "basis_id": "missing:[\"food\",\"2026-12-01\",\"act-1\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      }
+    ],
+    "known_subtotal_kzt": 0,
+    "unknown_cost_item_ids": [
+      "[\"2026-12-01\",\"entry\",[\"activity\",\"act-1\"],\"almaty-city-museum-entry\"]",
+      "[\"2026-12-01\",\"food\",[\"activity\",\"act-1\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"act-1\\\"]\"]"
+    ],
+    "total_estimate_kzt": null,
+    "budget_status": "unknown",
+    "remaining_kzt": null,
+    "issues": [
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-city-museum-entry has an unknown amount.",
+        "date": "2026-12-01",
+        "activity_id": "act-1"
+      },
+      {
+        "code": "MISSING_DAILY_MEAL",
+        "message": "No meal activity is planned for this day; daily food cost is unknown.",
+        "date": "2026-12-01",
+        "activity_id": "act-1"
+      }
+    ]
+  },
+  "schedule_check": {
+    "status": "unknown",
+    "issues": [
+      {
+        "code": "UNKNOWN_OPENING_HOURS",
+        "message": "Часы на эту дату неизвестны.",
+        "date": "2026-12-01",
+        "activity_id": "act-1"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "city-museum-official",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-almaty",
+      "title": "Музей Алматы",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-city-museum",
+          "field": "name",
+          "value": "Музей Алматы"
+        },
+        {
+          "entity_id": "almaty-city-museum",
+          "field": "address",
+          "value": "Алматы, ул. Кабанбай батыра, 132"
+        },
+        {
+          "entity_id": "almaty-city-museum",
+          "field": "reported_opening_hours",
+          "value": "Карточка: вт–вс 10:00–00:00; FAQ: вт–вс 10:00–19:00, пн санитарный. Противоречие не разрешено."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    }
+  ],
+  "warnings": [
+    {
+      "code": "CATALOG_SNAPSHOT",
+      "message": "Каталог является снимком: будущие цены и часы работы не гарантированы."
+    },
+    {
+      "code": "FOOD_COVERAGE_UNVERIFIED",
+      "message": "Стоимость meal относится к одному приёму пищи; полнота питания за день не подтверждена."
+    },
+    {
+      "code": "UNKNOWN_OPENING_HOURS",
+      "message": "Часы на эту дату неизвестны."
+    },
+    {
+      "code": "MISSING_COST",
+      "message": "Cost basis almaty-city-museum-entry has an unknown amount."
+    },
+    {
+      "code": "MISSING_DAILY_MEAL",
+      "message": "No meal activity is planned for this day; daily food cost is unknown."
+    }
+  ],
+  "errors": [],
+  "metadata": {
+    "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+    "prompt_version": "gemini-trip-service-costs-v2",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": 2,
+    "mode": "ai"
+  }
+}

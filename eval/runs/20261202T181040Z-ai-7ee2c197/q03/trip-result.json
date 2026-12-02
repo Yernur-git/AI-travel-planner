@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.1-draft",
+  "status": "partial",
+  "message": "Маршрут проверен частично: неизвестные данные перечислены в проверках.",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-12-02",
+    "end_date": "2026-12-02",
+    "budget_kzt": 5000,
+    "interests": [
+      "nature",
+      "walking"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "itinerary": [
+    {
+      "date": "2026-12-02",
+      "activities": [
+        {
+          "start_time": "09:00",
+          "end_time": "10:30",
+          "activity_id": "act-1",
+          "kind": "visit",
+          "place_id": "almaty-botanical-garden",
+          "reason": "Выбрано по интересам: nature, walking.",
+          "source_ids": [
+            "botanical-official",
+            "botanical-wikipedia"
+          ],
+          "cost_basis_ids": [
+            "almaty-botanical-garden-entry"
+          ],
+          "place_name": "Главный Ботанический сад",
+          "cost_item_ids": [
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"act-1\"],\"almaty-botanical-garden-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"act-1\"],\"missing:[\\\"food\\\",\\\"2026-12-02\\\",\\\"act-1\\\"]\"]"
+          ]
+        },
+        {
+          "start_time": "10:30",
+          "end_time": "11:00",
+          "activity_id": "act-2",
+          "kind": "break",
+          "place_id": null,
+          "reason": "Перерыв.",
+          "source_ids": [],
+          "cost_basis_ids": [],
+          "place_name": null,
+          "cost_item_ids": []
+        },
+        {
+          "start_time": "11:00",
+          "end_time": "13:00",
+          "activity_id": "act-3",
+          "kind": "visit",
+          "place_id": "almaty-zoo",
+          "reason": "Выбрано по интересам: nature, walking.",
+          "source_ids": [
+            "zoo-citypass",
+            "zoo-wikipedia"
+          ],
+          "cost_basis_ids": [
+            "almaty-zoo-entry"
+          ],
+          "place_name": "Алматинский зоопарк",
+          "cost_item_ids": [
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"act-3\"],\"almaty-zoo-entry\"]"
+          ]
+        }
+      ],
+      "transfers": [
+        {
+          "from_activity_id": "act-1",
+          "to_activity_id": "act-2",
+          "duration_minutes": null,
+          "method": "unknown",
+          "cost_basis_ids": [
+            "almaty-local-bus-transfer-reserve-v1"
+          ]
+        },
+        {
+          "from_activity_id": "act-2",
+          "to_activity_id": "act-3",
+          "duration_minutes": null,
+          "method": "unknown",
+          "cost_basis_ids": [
+            "almaty-local-bus-transfer-reserve-v1"
+          ]
+        }
+      ],
+      "known_subtotal_kzt": 1907,
+      "total_estimate_kzt": null
+    }
+  ],
+  "budget": {
+    "currency": "KZT",
+    "limit_kzt": 5000,
+    "items": [
+      {
+        "cost_item_id": "[\"2026-12-02\",\"entry\",[\"activity\",\"act-1\"],\"almaty-botanical-garden-entry\"]",
+        "date": "2026-12-02",
+        "activity_id": "act-1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-botanical-garden-entry",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": "Опубликовано 932,14 KZT. Целочисленный CostBasis не представляет эту цену точно; округление не согласовано. Исходный тариф сохранён в botanical-tariff-2026; amount_kzt=null не означает бесплатно."
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"entry\",[\"activity\",\"act-3\"],\"almaty-zoo-entry\"]",
+        "date": "2026-12-02",
+        "activity_id": "act-3",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-zoo-entry",
+        "quantity": 1,
+        "unit_amount_kzt": 1427,
+        "amount_kzt": 1427,
+        "kind": "published_price",
+        "source_ids": [
+          "zoo-winter-news"
+        ],
+        "assumption": "Взрослый входной билет 1427 KZT по сообщению СМИ от 12.11.2026 со ссылкой на администрацию; прямой тариф оператора не открыт (502). Условия льгот/возрастной границы взрослого билета уточнить; CityPass не предполагается."
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"food\",[\"activity\",\"act-1\"],\"missing:[\\\"food\\\",\\\"2026-12-02\\\",\\\"act-1\\\"]\"]",
+        "date": "2026-12-02",
+        "activity_id": "act-1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "food",
+        "basis_id": "missing:[\"food\",\"2026-12-02\",\"act-1\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"transport\",[\"transfer\",\"act-1\",\"act-2\"],\"almaty-local-bus-transfer-reserve-v1\"]",
+        "date": "2026-12-02",
+        "activity_id": null,
+        "from_activity_id": "act-1",
+        "to_activity_id": "act-2",
+        "category": "transport",
+        "basis_id": "almaty-local-bus-transfer-reserve-v1",
+        "quantity": 1,
+        "unit_amount_kzt": 240,
+        "amount_kzt": 240,
+        "kind": "editorial_estimate",
+        "source_ids": [
+          "cost-aet-bus-cashless-fare"
+        ],
+        "assumption": "Редакционный резерв Ернура от 2026-11-30: на один соседний участок PlanDraft одного взрослого заложены две отдельно оплачиваемые городские автобусные поездки, 2 × 120 = 240 KZT, без округления. Способ оплаты: мобильное приложение ONAY с достаточным балансом; перевозчик публикует тариф 120 KZT при оплате приложением и указывает ONAY среди систем оплаты. Две поездки и одна пересадка являются редакционным допущением, не фактом маршрута и не опубликованной ценой участка. Не покрывает такси, метро, троллейбусы, пригородные/специальные тарифы, дополнительные пересадки, связь/интернет и подключение способа оплаты. Доступ к приложению у путешественника, наличие маршрута, пешие подходы и время не проверены. Это не гарантированный верхний предел расходов и не подтверждение расписания. Источник проверен 2026-11-30."
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"transport\",[\"transfer\",\"act-2\",\"act-3\"],\"almaty-local-bus-transfer-reserve-v1\"]",
+        "date": "2026-12-02",
+        "activity_id": null,
+        "from_activity_id": "act-2",
+        "to_activity_id": "act-3",
+        "category": "transport",
+        "basis_id": "almaty-local-bus-transfer-reserve-v1",
+        "quantity": 1,
+        "unit_amount_kzt": 240,
+        "amount_kzt": 240,
+        "kind": "editorial_estimate",
+        "source_ids": [
+          "cost-aet-bus-cashless-fare"
+        ],
+        "assumption": "Редакционный резерв Ернура от 2026-11-30: на один соседний участок PlanDraft одного взрослого заложены две отдельно оплачиваемые городские автобусные поездки, 2 × 120 = 240 KZT, без округления. Способ оплаты: мобильное приложение ONAY с достаточным балансом; перевозчик публикует тариф 120 KZT при оплате приложением и указывает ONAY среди систем оплаты. Две поездки и одна пересадка являются редакционным допущением, не фактом маршрута и не опубликованной ценой участка. Не покрывает такси, метро, троллейбусы, пригородные/специальные тарифы, дополнительные пересадки, связь/интернет и подключение способа оплаты. Доступ к приложению у путешественника, наличие маршрута, пешие подходы и время не проверены. Это не гарантированный верхний предел расходов и не подтверждение расписания. Источник проверен 2026-11-30."
+      }
+    ],
+    "known_subtotal_kzt": 1907,
+    "unknown_cost_item_ids": [
+      "[\"2026-12-02\",\"entry\",[\"activity\",\"act-1\"],\"almaty-botanical-garden-entry\"]",
+      "[\"2026-12-02\",\"food\",[\"activity\",\"act-1\"],\"missing:[\\\"food\\\",\\\"2026-12-02\\\",\\\"act-1\\\"]\"]"
+    ],
+    "total_estimate_kzt": null,
+    "budget_status": "unknown",
+    "remaining_kzt": null,
+    "issues": [
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-botanical-garden-entry has an unknown amount.",
+        "date": "2026-12-02",
+        "activity_id": "act-1"
+      },
+      {
+        "code": "MISSING_DAILY_MEAL",
+        "message": "No meal activity is planned for this day; daily food cost is unknown.",
+        "date": "2026-12-02",
+        "activity_id": "act-1"
+      }
+    ]
+  },
+  "schedule_check": {
+    "status": "unknown",
+    "issues": [
+      {
+        "code": "UNKNOWN_OPENING_HOURS",
+        "message": "Часы на эту дату неизвестны.",
+        "date": "2026-12-02",
+        "activity_id": "act-3"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "act-2"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "act-3"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "botanical-official",
+      "url": "https://botsad.kz/ru",
+      "title": "Главный Ботанический сад",
+      "publisher": "Институт ботаники и фитоинтродукции",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "name",
+          "value": "Главный Ботанический сад"
+        },
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "address",
+          "value": "Алматы, ул. Тимирязева, 36д, к.2 (северный вход)"
+        },
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "reported_opening_hours",
+          "value": "Ежедневно 09:00–18:00; первый понедельник месяца — санитарный день. У кассы технический перерыв 15:00–15:30."
+        },
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "opening_hours",
+          "value": "Вт–вс 09:00–18:00. Понедельники не нормализованы: первый понедельник месяца санитарный, остальные открыты по общему графику. Кассовый перерыв 15:00–15:30 не меняет часы территории."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "botanical-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4",
+      "title": "Алматинский ботанический сад",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "coordinates",
+          "value": "43°13′30″ N, 76°54′54″ E; координаты территории, не входа"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "zoo-citypass",
+      "url": "https://almaty.citypass.kz/ru/attractions/almatinskiy-zoopark",
+      "title": "Алматинский Зоопарк",
+      "publisher": "CityPass",
+      "checked_at": "2026-11-26T22:28:09+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-zoo",
+          "field": "name",
+          "value": "Алматинский зоопарк"
+        },
+        {
+          "entity_id": "almaty-zoo",
+          "field": "address",
+          "value": "Алматы, ул. Есенберлина, 166"
+        },
+        {
+          "entity_id": "almaty-zoo",
+          "field": "reported_opening_hours",
+          "value": "Ежедневно 09:00–19:30; расходится с зимним сообщением от 12.11.2026. Бесплатность указана только для владельцев CityPass, не для всех."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "zoo-winter-news",
+      "url": "https://kz.kursiv.media/2026-11-12/devy-almatinskii-zoopark-sokrashhaet-vremya-raboty-radi-zhivotnyh/",
+      "title": "Алматинский зоопарк: зимний график",
+      "publisher": "Kursiv LifeStyle",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-zoo",
+          "field": "reported_opening_hours",
+          "value": "Сообщение 12.11.2026: зимние часы 09:00–17:00, касса до 16:00; CityPass ещё показывает 19:30. Прямой сайт оператора вернул 502; конфликт не закрыт."
+        },
+        {
+          "entity_id": "almaty-zoo-entry",
+          "field": "amount_kzt",
+          "value": "Взрослый вход 1427 KZT; детский 562 KZT. Издание ссылается на администрацию зоопарка и изменение с 15 января 2026."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "zoo-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%BE%D0%BE%D0%BF%D0%B0%D1%80%D0%BA",
+      "title": "Алматинский зоопарк",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-zoo",
+          "field": "coordinates",
+          "value": "43°15′48″ N, 76°58′27″ E; территория зоопарка, не точка кассы."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-aet-bus-cashless-fare",
+      "url": "https://aet.kz/ru/passengers/",
+      "title": "Алматыэлектротранс: тарифы и оплата проезда",
+      "publisher": "ТОО «Алматыэлектротранс»",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-local-bus-transfer-reserve-v1",
+          "field": "reported_tariff",
+          "value": "Перевозчик указывает автобусный тариф 120 KZT за поездку при оплате транспортной картой, мобильным приложением или через оператора связи; перечислены ONAY и Avtobys. Страница отдельно ограничивает упомянутое постановление автобусами и безналичной оплатой. Резерв 240 KZT и число поездок страница не устанавливает."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    }
+  ],
+  "warnings": [
+    {
+      "code": "CATALOG_SNAPSHOT",
+      "message": "Каталог является снимком: будущие цены и часы работы не гарантированы."
+    },
+    {
+      "code": "FOOD_COVERAGE_UNVERIFIED",
+      "message": "Стоимость meal относится к одному приёму пищи; полнота питания за день не подтверждена."
+    },
+    {
+      "code": "TRANSPORT_RESERVE",
+      "message": "Редакционный транспортный резерв применим только к сценарию из основания; это не гарантированный максимум, цена такси/метро или проверка времени перехода."
+    },
+    {
+      "code": "UNKNOWN_OPENING_HOURS",
+      "message": "Часы на эту дату неизвестны."
+    },
+    {
+      "code": "UNKNOWN_TRANSFER_TIME",
+      "message": "Нет независимой оценки времени перехода; число модели не подтверждает его."
+    },
+    {
+      "code": "UNKNOWN_TRANSFER_TIME",
+      "message": "Нет независимой оценки времени перехода; число модели не подтверждает его."
+    },
+    {
+      "code": "MISSING_COST",
+      "message": "Cost basis almaty-botanical-garden-entry has an unknown amount."
+    },
+    {
+      "code": "MISSING_DAILY_MEAL",
+      "message": "No meal activity is planned for this day; daily food cost is unknown."
+    }
+  ],
+  "errors": [],
+  "metadata": {
+    "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+    "prompt_version": "gemini-trip-service-costs-v2",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": 2,
+    "mode": "ai"
+  }
+}

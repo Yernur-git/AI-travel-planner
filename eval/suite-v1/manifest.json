@@ -1,0 +1,14 @@
+{
+  "suite_id": "almaty-eval-v1",
+  "frozen_at": "2026-12-02T17:56:04.702883+00:00",
+  "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+  "sha256": {
+    "catalog/cost-bases.json": "27d66bde1d008ad1a2e84f582f15937bb377c835cc967111f20770ad237d3665",
+    "catalog/cost-basis-sources.json": "3affa39283c87aec702c36a40f914736cda2ecd82d04f2f995e3fa4e05d4f5a2",
+    "catalog/places.json": "8a03b1501d47c59e9d73d6e756c7feebeaf7873cc2a116ae8f65b3dd0cc117aa",
+    "catalog/sources.json": "a77abfa46631afa51f1e141b64906d31b2a2ef43f9774b7f4a352f8c85ae8767",
+    "requests.json": "e11e93c9c68ab9d7a2e0a42d7fdf2dab6beb42a2aba3bf46ed3f9f217fb51058",
+    "rubric.md": "5771c25122f55de6bf15846f1d9bf061ae7afb56f2a10b2a55c2aaa59260666c"
+  },
+  "notes": "Frozen before evaluation. No new Gemini calls. Historical snapshot, no claim of complete feasibility. q09/q10 are valid boundary/uncertainty requests."
+}

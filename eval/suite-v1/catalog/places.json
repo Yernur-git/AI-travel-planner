@@ -1,0 +1,1448 @@
+[
+  {
+    "place_id": "almaty-kasteev-museum",
+    "name": "Национальный музей искусств Республики Казахстан имени Абылхана Кастеева",
+    "interest_tags": [
+      "culture"
+    ],
+    "address": "Алматы, микрорайон Коктем-3, 22/1",
+    "coordinates": null,
+    "visit_duration_minutes": 90,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-kasteev-museum-entry",
+      "category": "entry",
+      "amount_kzt": 2000,
+      "kind": "published_price",
+      "source_ids": [
+        "kasteev-tourism"
+      ],
+      "assumption": "Опубликованный взрослый тариф 2000 KZT, не тариф для иностранных граждан (5000 KZT). Категорию посетителя необходимо уточнить до расчёта; экскурсии и дополнительные услуги не включены."
+    },
+    "fact_source_ids": {
+      "name": [
+        "kasteev-wikipedia"
+      ],
+      "address": [
+        "kasteev-wikipedia",
+        "kasteev-tourism"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-botanical-garden",
+    "name": "Главный Ботанический сад",
+    "interest_tags": [
+      "nature",
+      "walking"
+    ],
+    "address": "Алматы, ул. Тимирязева, 36д, к.2 (северный вход)",
+    "coordinates": {
+      "latitude": 43.225,
+      "longitude": 76.915
+    },
+    "visit_duration_minutes": 90,
+    "opening_hours": {
+      "weekly": {
+        "mon": null,
+        "tue": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "botanical-official"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-botanical-garden-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Опубликовано 932,14 KZT. Целочисленный CostBasis не представляет эту цену точно; округление не согласовано. Исходный тариф сохранён в botanical-tariff-2026; amount_kzt=null не означает бесплатно."
+    },
+    "fact_source_ids": {
+      "name": [
+        "botanical-official"
+      ],
+      "address": [
+        "botanical-official"
+      ],
+      "coordinates": [
+        "botanical-wikipedia"
+      ],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-ykhlas-museum",
+    "name": "Музей народных музыкальных инструментов им.Ыхласа",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": "Алматы, улица Зенкова, 24а",
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-ykhlas-museum-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Цена не подтверждена открытой страницей оператора; Ticketon вернул 403. Поисковый фрагмент не используется как проверенная цена."
+    },
+    "fact_source_ids": {
+      "name": [
+        "ykhlas-official"
+      ],
+      "address": [
+        "ykhlas-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-panfilov-park",
+    "name": "Парк имени 28 гвардейцев-панфиловцев",
+    "interest_tags": [
+      "history",
+      "nature",
+      "walking"
+    ],
+    "address": null,
+    "coordinates": {
+      "latitude": 43.258889,
+      "longitude": 76.953611
+    },
+    "visit_duration_minutes": 60,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-panfilov-park-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Плата за вход не подтверждена просмотренными источниками. Не считать нулевой стоимостью."
+    },
+    "fact_source_ids": {
+      "name": [
+        "panfilov-visit"
+      ],
+      "address": [],
+      "coordinates": [
+        "panfilov-wikipedia"
+      ],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-central-museum",
+    "name": "Қазақстан Республикасы Ұлттық орталық музейі",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": "Алматы, микрорайон Самал-1, 44",
+    "coordinates": {
+      "latitude": 43.23583,
+      "longitude": 76.95083
+    },
+    "visit_duration_minutes": 90,
+    "opening_hours": {
+      "weekly": {
+        "mon": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "tue": [],
+        "wed": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "09:00",
+            "end_time": "18:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "central-contacts"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-central-museum-entry",
+      "category": "entry",
+      "amount_kzt": 1500,
+      "kind": "published_price",
+      "source_ids": [
+        "central-tickets"
+      ],
+      "assumption": "Взрослый билет в основную экспозицию (залы 1–4); не тариф для иностранных граждан (5000 KZT во все залы). Категорию посетителя уточнить до расчёта; дополнительные залы и экскурсии не включены."
+    },
+    "fact_source_ids": {
+      "name": [
+        "central-contacts"
+      ],
+      "address": [
+        "central-contacts"
+      ],
+      "coordinates": [
+        "central-wikipedia"
+      ],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-city-museum",
+    "name": "Музей Алматы",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": "Алматы, ул. Кабанбай батыра, 132",
+    "coordinates": null,
+    "visit_duration_minutes": 90,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-city-museum-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+    },
+    "fact_source_ids": {
+      "name": [
+        "city-museum-official"
+      ],
+      "address": [
+        "city-museum-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-kunayev-museum",
+    "name": "Музей Д.А.Кунаева",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": "Алматы, ул. Тулебаева, 117",
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": [],
+        "tue": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "kunayev-official"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-kunayev-museum-entry",
+      "category": "entry",
+      "amount_kzt": 1000,
+      "kind": "published_price",
+      "source_ids": [
+        "kunayev-tourism"
+      ],
+      "assumption": "Опубликованный взрослый билет по адресу Тулебаева, 117; не комбинированный билет с квартирой. Гражданство, льготы и дополнительные услуги не уточнены источником; применимость проверить до расчёта."
+    },
+    "fact_source_ids": {
+      "name": [
+        "kunayev-official"
+      ],
+      "address": [
+        "kunayev-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-kunayev-apartment",
+    "name": "Мемориальная музей-квартира Д.А. Кунаева",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": "Алматы, ул. Тулебаева, 119",
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": null,
+        "tue": null,
+        "wed": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "thu": null,
+        "fri": null,
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sun": null
+      },
+      "exceptions": {},
+      "source_ids": [
+        "kunayev-apartment-official"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-kunayev-apartment-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+    },
+    "fact_source_ids": {
+      "name": [
+        "kunayev-apartment-official"
+      ],
+      "address": [
+        "kunayev-apartment-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-tlendiev-museum",
+    "name": "Мемориальный музей Н.Тлендиева",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": null,
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": [],
+        "tue": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "tlendiev-official"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-tlendiev-museum-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+    },
+    "fact_source_ids": {
+      "name": [
+        "tlendiev-official"
+      ],
+      "address": [],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-musrepov-museum",
+    "name": "Литературно-мемориальный музей Г. Мусрепова",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": null,
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": [],
+        "tue": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "musrepov-official"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-musrepov-museum-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+    },
+    "fact_source_ids": {
+      "name": [
+        "musrepov-official"
+      ],
+      "address": [],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-baitursynuly-museum",
+    "name": "Дом-музей Ахмета Байтурсынулы",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": "Алматы, ул. Байтурсынова, 60",
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": [],
+        "tue": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "baitursynuly-official"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-baitursynuly-museum-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+    },
+    "fact_source_ids": {
+      "name": [
+        "baitursynuly-official"
+      ],
+      "address": [
+        "baitursynuly-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-traditional-music-center",
+    "name": "Мультимедийный центр традиционной музыки",
+    "interest_tags": [
+      "culture"
+    ],
+    "address": "Алматы, микрорайон Нуркент, 5/11",
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": [],
+        "tue": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "traditional-music-official"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-traditional-music-center-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+    },
+    "fact_source_ids": {
+      "name": [
+        "traditional-music-official"
+      ],
+      "address": [
+        "traditional-music-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-observatorium",
+    "name": "Музей «Observatorium»",
+    "interest_tags": [
+      "culture"
+    ],
+    "address": null,
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": null,
+        "tue": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "thu": null,
+        "fri": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "19:00"
+          }
+        ],
+        "sun": null
+      },
+      "exceptions": {},
+      "source_ids": [
+        "observatorium-official"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-observatorium-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+    },
+    "fact_source_ids": {
+      "name": [
+        "observatorium-official"
+      ],
+      "address": [],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-museum-of-arts",
+    "name": "Almaty Museum of Arts",
+    "interest_tags": [
+      "culture"
+    ],
+    "address": "Алматы, ул. Аль-Фараби, 28; главный вход со стороны пр. Назарбаева",
+    "coordinates": null,
+    "visit_duration_minutes": 90,
+    "opening_hours": {
+      "weekly": {
+        "mon": [],
+        "tue": [
+          {
+            "start_time": "11:00",
+            "end_time": "20:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "11:00",
+            "end_time": "20:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "11:00",
+            "end_time": "20:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "11:00",
+            "end_time": "20:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "11:00",
+            "end_time": "20:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "11:00",
+            "end_time": "20:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "museum-of-arts-official"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-museum-of-arts-entry",
+      "category": "entry",
+      "amount_kzt": 3000,
+      "kind": "published_price",
+      "source_ids": [
+        "museum-of-arts-official"
+      ],
+      "assumption": "Стандартный входной билет на одного посетителя по сеансу; экскурсия, аренда устройства медиагида, парковка и покупки отдельно. Последний вход за час до закрытия по странице билетов."
+    },
+    "fact_source_ids": {
+      "name": [
+        "museum-of-arts-official"
+      ],
+      "address": [
+        "museum-of-arts-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-zoo",
+    "name": "Алматинский зоопарк",
+    "interest_tags": [
+      "nature",
+      "walking"
+    ],
+    "address": "Алматы, ул. Есенберлина, 166",
+    "coordinates": {
+      "latitude": 43.263333,
+      "longitude": 76.974167
+    },
+    "visit_duration_minutes": 120,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-zoo-entry",
+      "category": "entry",
+      "amount_kzt": 1427,
+      "kind": "published_price",
+      "source_ids": [
+        "zoo-winter-news"
+      ],
+      "assumption": "Взрослый входной билет 1427 KZT по сообщению СМИ от 12.11.2026 со ссылкой на администрацию; прямой тариф оператора не открыт (502). Условия льгот/возрастной границы взрослого билета уточнить; CityPass не предполагается."
+    },
+    "fact_source_ids": {
+      "name": [
+        "zoo-citypass"
+      ],
+      "address": [
+        "zoo-citypass"
+      ],
+      "coordinates": [
+        "zoo-wikipedia"
+      ],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-green-bazaar",
+    "name": "Зелёный базар",
+    "interest_tags": [
+      "food",
+      "culture",
+      "walking"
+    ],
+    "address": "Алматы, ул. Жибек Жолы, 53",
+    "coordinates": {
+      "latitude": 43.2632,
+      "longitude": 76.9552
+    },
+    "visit_duration_minutes": 60,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-green-bazaar-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+    },
+    "fact_source_ids": {
+      "name": [
+        "green-bazaar-tourism"
+      ],
+      "address": [
+        "green-bazaar-tourism"
+      ],
+      "coordinates": [
+        "green-bazaar-tourism"
+      ],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-kok-tobe",
+    "name": "Кок-Тобе",
+    "interest_tags": [
+      "nature",
+      "walking"
+    ],
+    "address": "Алматы, ул. Омаровой, 41 (один из адресов доступа)",
+    "coordinates": {
+      "latitude": 43.233056,
+      "longitude": 76.976111
+    },
+    "visit_duration_minutes": 90,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-kok-tobe-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Цена входа в прогулочную зону неизвестна. Опубликованный проезд по канатной дороге — отдельный транспортный расход, он не переносится в entry_price и не считается здесь."
+    },
+    "fact_source_ids": {
+      "name": [
+        "kok-tobe-official"
+      ],
+      "address": [
+        "kok-tobe-official"
+      ],
+      "coordinates": [
+        "kok-tobe-wikipedia"
+      ],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-central-park",
+    "name": "Центральный парк отдыха города Алматы",
+    "interest_tags": [
+      "nature",
+      "walking"
+    ],
+    "address": "Алматы, ул. Гоголя, 1",
+    "coordinates": {
+      "latitude": 43.262222,
+      "longitude": 76.969167
+    },
+    "visit_duration_minutes": 90,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-central-park-entry",
+      "category": "entry",
+      "amount_kzt": 0,
+      "kind": "published_price",
+      "source_ids": [
+        "central-park-rizz"
+      ],
+      "assumption": "Только бесплатная прогулка по территории по опубликованным сведениям RIZZ; любые аттракционы, аквапарк, прокат, еда и транспорт отдельно."
+    },
+    "fact_source_ids": {
+      "name": [
+        "central-park-official"
+      ],
+      "address": [
+        "central-park-rizz"
+      ],
+      "coordinates": [
+        "central-park-wikipedia"
+      ],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-ascension-cathedral",
+    "name": "Вознесенский кафедральный собор",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": "Алматы, ул. Гоголя, 40В",
+    "coordinates": null,
+    "visit_duration_minutes": 45,
+    "opening_hours": {
+      "weekly": {
+        "mon": null,
+        "tue": null,
+        "wed": null,
+        "thu": null,
+        "fri": null,
+        "sat": null,
+        "sun": [
+          {
+            "start_time": "06:00",
+            "end_time": "18:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "ascension-tourism"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-ascension-cathedral-entry",
+      "category": "entry",
+      "amount_kzt": 0,
+      "kind": "published_price",
+      "source_ids": [
+        "ascension-tourism"
+      ],
+      "assumption": "Бесплатный самостоятельный вход по туристическому порталу; действующий храм, посещение может ограничиваться службами. Пожертвования/экскурсии отдельно."
+    },
+    "fact_source_ids": {
+      "name": [
+        "ascension-tourism"
+      ],
+      "address": [
+        "ascension-tourism"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-central-mosque",
+    "name": "Центральная мечеть Алматы",
+    "interest_tags": [
+      "culture"
+    ],
+    "address": "Алматы, ул. Пушкина, 16",
+    "coordinates": null,
+    "visit_duration_minutes": 45,
+    "opening_hours": {
+      "weekly": {
+        "mon": [
+          {
+            "start_time": "05:00",
+            "end_time": "22:00"
+          }
+        ],
+        "tue": [
+          {
+            "start_time": "05:00",
+            "end_time": "22:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "05:00",
+            "end_time": "22:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "05:00",
+            "end_time": "22:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "05:00",
+            "end_time": "22:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "05:00",
+            "end_time": "22:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "05:00",
+            "end_time": "22:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "central-mosque-hours"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-central-mosque-entry",
+      "category": "entry",
+      "amount_kzt": 0,
+      "kind": "published_price",
+      "source_ids": [
+        "central-mosque-tourism"
+      ],
+      "assumption": "Бесплатный вход по туристическому порталу; доступ посетителей зависит от молитв и правил одежды, экскурсии/пожертвования не включены."
+    },
+    "fact_source_ids": {
+      "name": [
+        "central-mosque-tourism"
+      ],
+      "address": [
+        "central-mosque-tourism"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-independence-monument",
+    "name": "Монумент независимости",
+    "interest_tags": [
+      "history",
+      "walking"
+    ],
+    "address": "Алматы, площадь Республики",
+    "coordinates": {
+      "latitude": 43.2386,
+      "longitude": 76.9453
+    },
+    "visit_duration_minutes": 30,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-independence-monument-entry",
+      "category": "entry",
+      "amount_kzt": 0,
+      "kind": "published_price",
+      "source_ids": [
+        "independence-tourism"
+      ],
+      "assumption": "Бесплатный осмотр монумента на площади по туристическому порталу; возможные ограничения доступа при мероприятиях не проверены."
+    },
+    "fact_source_ids": {
+      "name": [
+        "independence-tourism"
+      ],
+      "address": [
+        "independence-tourism"
+      ],
+      "coordinates": [
+        "independence-tourism"
+      ],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-arbat",
+    "name": "Алматинский Арбат",
+    "interest_tags": [
+      "culture",
+      "walking"
+    ],
+    "address": "Алматы, пешеходная часть ул. Жибек Жолы между Кунаева и Абылай Хана",
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": null,
+    "entry_price": {
+      "basis_id": "almaty-arbat-entry",
+      "category": "entry",
+      "amount_kzt": 0,
+      "kind": "published_price",
+      "source_ids": [
+        "arbat-sxodim"
+      ],
+      "assumption": "Только самостоятельная прогулка по общественной улице; не билет на экскурсию и не стоимость питания/покупок."
+    },
+    "fact_source_ids": {
+      "name": [
+        "arbat-sxodim"
+      ],
+      "address": [
+        "arbat-sxodim"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-archaeology-museum",
+    "name": "Музей археологии",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": "Алматы, ул. Шевченко, 28, РГП «Ғылым ордасы»",
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "tue": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "fri": null,
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "17:00"
+          }
+        ],
+        "sun": []
+      },
+      "exceptions": {},
+      "source_ids": [
+        "science-saturday-official",
+        "science-sxodim"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-archaeology-museum-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Цена отдельного посещения неизвестна: опубликован взрослый билет комплекса 1000 KZT без однозначного состава. Не считать три музея тремя одинаковыми платными билетами; состав и льготы уточнить."
+    },
+    "fact_source_ids": {
+      "name": [
+        "archaeology-museum-official"
+      ],
+      "address": [
+        "science-saturday-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-rare-books-museum",
+    "name": "Музей редких книг",
+    "interest_tags": [
+      "culture",
+      "history"
+    ],
+    "address": "Алматы, ул. Шевченко, 28, РГП «Ғылым ордасы»",
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "tue": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "fri": null,
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "17:00"
+          }
+        ],
+        "sun": []
+      },
+      "exceptions": {},
+      "source_ids": [
+        "science-saturday-official",
+        "science-sxodim"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-rare-books-museum-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Цена отдельного посещения неизвестна: опубликован взрослый билет комплекса 1000 KZT без однозначного состава. Не считать три музея тремя одинаковыми платными билетами; состав и льготы уточнить."
+    },
+    "fact_source_ids": {
+      "name": [
+        "rare-books-museum-official"
+      ],
+      "address": [
+        "science-saturday-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  },
+  {
+    "place_id": "almaty-nature-museum",
+    "name": "Музей природы",
+    "interest_tags": [
+      "nature",
+      "culture"
+    ],
+    "address": "Алматы, ул. Шевченко, 28, РГП «Ғылым ордасы»",
+    "coordinates": null,
+    "visit_duration_minutes": 60,
+    "opening_hours": {
+      "weekly": {
+        "mon": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "tue": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "09:00",
+            "end_time": "13:00"
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "18:00"
+          }
+        ],
+        "fri": null,
+        "sat": [
+          {
+            "start_time": "10:00",
+            "end_time": "17:00"
+          }
+        ],
+        "sun": []
+      },
+      "exceptions": {},
+      "source_ids": [
+        "science-saturday-official",
+        "science-sxodim"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-nature-museum-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Цена отдельного посещения неизвестна: опубликован взрослый билет комплекса 1000 KZT без однозначного состава. Не считать три музея тремя одинаковыми платными билетами; состав и льготы уточнить."
+    },
+    "fact_source_ids": {
+      "name": [
+        "nature-museum-official"
+      ],
+      "address": [
+        "science-saturday-official"
+      ],
+      "coordinates": [],
+      "visit_duration_minutes": []
+    }
+  }
+]

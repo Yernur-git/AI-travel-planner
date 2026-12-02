@@ -1,0 +1,966 @@
+{
+  "case_id": "q01",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-11-30",
+    "end_date": "2026-11-30",
+    "budget_kzt": 15000,
+    "interests": [
+      "culture"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "mode": "baseline",
+  "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+  "model": null,
+  "prompt_version": "catalog-id-order-v1",
+  "status": "partial",
+  "errors": [],
+  "generations": 0,
+  "duration_seconds": 0.0,
+  "draft": {
+    "days": [
+      {
+        "date": "2026-11-30",
+        "activities": [
+          {
+            "start_time": "10:00",
+            "end_time": "11:00",
+            "activity_id": "d0-v0",
+            "kind": "visit",
+            "place_id": "almaty-arbat",
+            "reason": "Совпадение тегов интересов; фиксированный порядок ID.",
+            "source_ids": [
+              "arbat-sxodim"
+            ],
+            "cost_basis_ids": [
+              "almaty-arbat-entry"
+            ]
+          },
+          {
+            "start_time": "12:00",
+            "end_time": "13:00",
+            "activity_id": "d0-v1",
+            "kind": "visit",
+            "place_id": "almaty-archaeology-museum",
+            "reason": "Совпадение тегов интересов; фиксированный порядок ID.",
+            "source_ids": [
+              "archaeology-museum-official"
+            ],
+            "cost_basis_ids": [
+              "almaty-archaeology-museum-entry"
+            ]
+          },
+          {
+            "start_time": "14:00",
+            "end_time": "14:45",
+            "activity_id": "d0-meal",
+            "kind": "meal",
+            "place_id": null,
+            "reason": "Один приём пищи без подтверждённого заведения и полноты питания за день.",
+            "source_ids": [
+              "cost-qaganat-rozybakiyev-wolt",
+              "cost-tagam-altynsarin-wolt",
+              "cost-tagam-panfilov-wolt"
+            ],
+            "cost_basis_ids": [
+              "almaty-food-meal-reserve-v1"
+            ]
+          }
+        ],
+        "transfers": [
+          {
+            "from_activity_id": "d0-v0",
+            "to_activity_id": "d0-v1",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": [
+              "almaty-local-bus-transfer-reserve-v1"
+            ]
+          },
+          {
+            "from_activity_id": "d0-v1",
+            "to_activity_id": "d0-meal",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": [
+              "almaty-local-bus-transfer-reserve-v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "assumptions": [
+      "Длительности визитов — редакционные оценки каталога; запас 60 минут не проверяет переходы.",
+      "До двух визитов и один meal в день; питание за весь день не подтверждено.",
+      "Даты относятся к историческому снимку; будущая/прошлая применимость фактов не гарантирована."
+    ]
+  },
+  "schedule": {
+    "status": "unknown",
+    "issues": [
+      {
+        "code": "UNKNOWN_OPENING_HOURS",
+        "message": "Часы на эту дату неизвестны.",
+        "date": "2026-11-30",
+        "activity_id": "d0-v0"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "d0-v1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "d0-meal"
+      }
+    ]
+  },
+  "budget": {
+    "currency": "KZT",
+    "limit_kzt": 15000,
+    "items": [
+      {
+        "cost_item_id": "[\"2026-11-30\",\"entry\",[\"activity\",\"d0-v0\"],\"almaty-arbat-entry\"]",
+        "date": "2026-11-30",
+        "activity_id": "d0-v0",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-arbat-entry",
+        "quantity": 1,
+        "unit_amount_kzt": 0,
+        "amount_kzt": 0,
+        "kind": "published_price",
+        "source_ids": [
+          "arbat-sxodim"
+        ],
+        "assumption": "Только самостоятельная прогулка по общественной улице; не билет на экскурсию и не стоимость питания/покупок."
+      },
+      {
+        "cost_item_id": "[\"2026-11-30\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-archaeology-museum-entry\"]",
+        "date": "2026-11-30",
+        "activity_id": "d0-v1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-archaeology-museum-entry",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": "Цена отдельного посещения неизвестна: опубликован взрослый билет комплекса 1000 KZT без однозначного состава. Не считать три музея тремя одинаковыми платными билетами; состав и льготы уточнить."
+      },
+      {
+        "cost_item_id": "[\"2026-11-30\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]",
+        "date": "2026-11-30",
+        "activity_id": "d0-meal",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "food",
+        "basis_id": "almaty-food-meal-reserve-v1",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [
+          "cost-qaganat-rozybakiyev-wolt",
+          "cost-tagam-altynsarin-wolt",
+          "cost-tagam-panfilov-wolt"
+        ],
+        "assumption": "Единица: один приём пищи одного взрослого, не весь день. Метод Ернура, подготовлен 2026-11-30: максимум стоимости полного набора из готовых мясных мантов (5 шт.) и одной бутылки воды 0,5 л по каждому проверенному меню Алматы. Пока unknown: у Qaganat описание количества обрывается на '(5ш'; у Tagam Алтынсарина подтверждена порция мантов, но не полный набор с водой при повторном открытии. Вода другого филиала Tagam не переносится в этот набор. Цены Wolt относятся к меню доставки, цена в зале, сборы, упаковка и доступность не установлены. Не смешивать компоненты разных филиалов, не выводить общегородскую среднюю и не обещать полноту дневного питания. Источники проверены 2026-11-30."
+      },
+      {
+        "cost_item_id": "[\"2026-11-30\",\"transport\",[\"transfer\",\"d0-v0\",\"d0-v1\"],\"almaty-local-bus-transfer-reserve-v1\"]",
+        "date": "2026-11-30",
+        "activity_id": null,
+        "from_activity_id": "d0-v0",
+        "to_activity_id": "d0-v1",
+        "category": "transport",
+        "basis_id": "almaty-local-bus-transfer-reserve-v1",
+        "quantity": 1,
+        "unit_amount_kzt": 240,
+        "amount_kzt": 240,
+        "kind": "editorial_estimate",
+        "source_ids": [
+          "cost-aet-bus-cashless-fare"
+        ],
+        "assumption": "Редакционный резерв Ернура от 2026-11-30: на один соседний участок PlanDraft одного взрослого заложены две отдельно оплачиваемые городские автобусные поездки, 2 × 120 = 240 KZT, без округления. Способ оплаты: мобильное приложение ONAY с достаточным балансом; перевозчик публикует тариф 120 KZT при оплате приложением и указывает ONAY среди систем оплаты. Две поездки и одна пересадка являются редакционным допущением, не фактом маршрута и не опубликованной ценой участка. Не покрывает такси, метро, троллейбусы, пригородные/специальные тарифы, дополнительные пересадки, связь/интернет и подключение способа оплаты. Доступ к приложению у путешественника, наличие маршрута, пешие подходы и время не проверены. Это не гарантированный верхний предел расходов и не подтверждение расписания. Источник проверен 2026-11-30."
+      },
+      {
+        "cost_item_id": "[\"2026-11-30\",\"transport\",[\"transfer\",\"d0-v1\",\"d0-meal\"],\"almaty-local-bus-transfer-reserve-v1\"]",
+        "date": "2026-11-30",
+        "activity_id": null,
+        "from_activity_id": "d0-v1",
+        "to_activity_id": "d0-meal",
+        "category": "transport",
+        "basis_id": "almaty-local-bus-transfer-reserve-v1",
+        "quantity": 1,
+        "unit_amount_kzt": 240,
+        "amount_kzt": 240,
+        "kind": "editorial_estimate",
+        "source_ids": [
+          "cost-aet-bus-cashless-fare"
+        ],
+        "assumption": "Редакционный резерв Ернура от 2026-11-30: на один соседний участок PlanDraft одного взрослого заложены две отдельно оплачиваемые городские автобусные поездки, 2 × 120 = 240 KZT, без округления. Способ оплаты: мобильное приложение ONAY с достаточным балансом; перевозчик публикует тариф 120 KZT при оплате приложением и указывает ONAY среди систем оплаты. Две поездки и одна пересадка являются редакционным допущением, не фактом маршрута и не опубликованной ценой участка. Не покрывает такси, метро, троллейбусы, пригородные/специальные тарифы, дополнительные пересадки, связь/интернет и подключение способа оплаты. Доступ к приложению у путешественника, наличие маршрута, пешие подходы и время не проверены. Это не гарантированный верхний предел расходов и не подтверждение расписания. Источник проверен 2026-11-30."
+      }
+    ],
+    "known_subtotal_kzt": 480,
+    "unknown_cost_item_ids": [
+      "[\"2026-11-30\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-archaeology-museum-entry\"]",
+      "[\"2026-11-30\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]"
+    ],
+    "total_estimate_kzt": null,
+    "budget_status": "unknown",
+    "remaining_kzt": null,
+    "issues": [
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-archaeology-museum-entry has an unknown amount.",
+        "date": "2026-11-30",
+        "activity_id": "d0-v1"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-food-meal-reserve-v1 has an unknown amount.",
+        "date": "2026-11-30",
+        "activity_id": "d0-meal"
+      }
+    ]
+  },
+  "daily_costs": [
+    {
+      "date": "2026-11-30",
+      "known_subtotal_kzt": 480,
+      "total_estimate_kzt": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "kasteev-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8_%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%90%D0%B1%D1%8B%D0%BB%D1%85%D0%B0%D0%BD%D0%B0_%D0%9A%D0%B0%D1%81%D1%82%D0%B5%D0%B5%D0%B2%D0%B0",
+      "title": "Национальный музей искусств Республики Казахстан имени Абылхана Кастеева",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kasteev-museum",
+          "field": "name",
+          "value": "Национальный музей искусств Республики Казахстан имени Абылхана Кастеева"
+        },
+        {
+          "entity_id": "almaty-kasteev-museum",
+          "field": "address",
+          "value": "Алматы, микрорайон Коктем-3, 22/1"
+        },
+        {
+          "entity_id": "almaty-kasteev-museum",
+          "field": "reported_coordinates",
+          "value": "43°14′08″ N, 76°55′10″ E; расходится с Kazakhstan.travel"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "kasteev-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/413",
+      "title": "Музей искусств им. А. Кастеева",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kasteev-museum",
+          "field": "address",
+          "value": "Алматы, микрорайон Коктем-3, 22/1"
+        },
+        {
+          "entity_id": "almaty-kasteev-museum",
+          "field": "reported_coordinates",
+          "value": "43.23600, 76.93080; расходится с Википедией"
+        },
+        {
+          "entity_id": "almaty-kasteev-museum",
+          "field": "reported_opening_hours",
+          "value": "10:00–18:00; дни недели не указаны"
+        },
+        {
+          "entity_id": "almaty-kasteev-museum-entry",
+          "field": "amount_kzt",
+          "value": "2000; взрослый билет. Иностранным гражданам указан отдельный тариф 5000 KZT."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "ykhlas-official",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-yhlasa",
+      "title": "Музей народных музыкальных инструментов им.Ыхласа",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-ykhlas-museum",
+          "field": "name",
+          "value": "Музей народных музыкальных инструментов им.Ыхласа"
+        },
+        {
+          "entity_id": "almaty-ykhlas-museum",
+          "field": "address",
+          "value": "Алматы, улица Зенкова, 24а"
+        },
+        {
+          "entity_id": "almaty-ykhlas-museum",
+          "field": "reported_opening_hours",
+          "value": "Карточка: вторник–воскресенье 10:00–00:00. FAQ этой же страницы: вторник–воскресенье 10:00–19:00, понедельник — санитарный день. Расхождение не разрешено."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "ykhlas-hours-announcement",
+      "url": "https://almatymuseums.kz/obyavleniya/obyavlenie-8",
+      "title": "Новый режим работы музея Ыхласа с 1 марта 2026",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-ykhlas-museum",
+          "field": "reported_opening_hours",
+          "value": "С 1 марта 2026: вторник–суббота 10:00–00:00, понедельник — санитарный день. Воскресенье не указано; карточка музея указывает вторник–воскресенье."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "ykhlas-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85_%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%AB%D0%BA%D1%8B%D0%BB%D0%B0%D1%81%D0%B0",
+      "title": "Музей музыкальных инструментов имени Ыкыласа",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-ykhlas-museum",
+          "field": "reported_coordinates",
+          "value": "43°15′34″ N, 76°57′25″ E"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-contacts",
+      "url": "https://csmrk.kz/category/contacts",
+      "title": "Байланыс",
+      "publisher": "Национальный центральный музей РК",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "name",
+          "value": "Қазақстан Республикасы Ұлттық орталық музейі"
+        },
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "address",
+          "value": "Алматы, микрорайон Самал-1, 44"
+        },
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "opening_hours",
+          "value": "09:00–18:00; вторник — выходной. Касса до 17:30."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-tickets",
+      "url": "https://csmrk.kz/tickets",
+      "title": "Музейге кіру құны",
+      "publisher": "Национальный центральный музей РК",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-museum-entry",
+          "field": "amount_kzt",
+          "value": "1500; взрослые, основная экспозиция, залы 1–4. Для иностранных граждан отдельный билет 5000 KZT во все залы без экскурсовода."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Central_State_Museum_of_Kazakhstan",
+      "title": "Central State Museum of Kazakhstan",
+      "publisher": "Wikipedia contributors",
+      "checked_at": "2026-11-16T22:53:58+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "coordinates",
+          "value": "43°14′09″ N, 76°57′03″ E / 43.23583, 76.95083"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "ykhlas-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/407",
+      "title": "Музей народных музыкальных инструментов им. Ыхласа",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-ykhlas-museum",
+          "field": "reported_coordinates",
+          "value": "43.25690, 76.95370; отличается от 43°15′34″ N, 76°57′25″ E в Википедии; нормализованная точка не выбрана."
+        },
+        {
+          "entity_id": "almaty-ykhlas-museum",
+          "field": "reported_opening_hours",
+          "value": "10:00–19:00, понедельник закрыто; у оператора также есть несовпадающие часы до полуночи."
+        },
+        {
+          "entity_id": "almaty-ykhlas-museum-entry",
+          "field": "reported_tariff",
+          "value": "Диапазон 300–1500 KZT без однозначного взрослого тарифа. Не использовать минимум или максимум как цену входа."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "city-museum-official",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-almaty",
+      "title": "Музей Алматы",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-city-museum",
+          "field": "name",
+          "value": "Музей Алматы"
+        },
+        {
+          "entity_id": "almaty-city-museum",
+          "field": "address",
+          "value": "Алматы, ул. Кабанбай батыра, 132"
+        },
+        {
+          "entity_id": "almaty-city-museum",
+          "field": "reported_opening_hours",
+          "value": "Карточка: вт–вс 10:00–00:00; FAQ: вт–вс 10:00–19:00, пн санитарный. Противоречие не разрешено."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "city-museum-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/405",
+      "title": "Музей Алматы",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-city-museum",
+          "field": "reported_coordinates",
+          "value": "43.25570, 76.94560; отличается от координат Википедии 43°14′55″ N, 76°56′10″ E."
+        },
+        {
+          "entity_id": "almaty-city-museum-entry",
+          "field": "reported_tariff",
+          "value": "300–1000 KZT, категории не разделены; точная цена взрослого билета неизвестна."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "city-museum-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B",
+      "title": "Музей Алматы",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-city-museum",
+          "field": "reported_coordinates",
+          "value": "43°14′55″ N, 76°56′10″ E; конфликт с Kazakhstan.travel; coordinates=null."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "kunayev-apartment-official",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-kvartiry-kunaeva",
+      "title": "Мемориальная музей-квартира Д.А. Кунаева",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-11-26T22:25:58+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kunayev-apartment",
+          "field": "name",
+          "value": "Мемориальная музей-квартира Д.А. Кунаева"
+        },
+        {
+          "entity_id": "almaty-kunayev-apartment",
+          "field": "address",
+          "value": "Алматы, ул. Тулебаева, 119"
+        },
+        {
+          "entity_id": "almaty-kunayev-apartment",
+          "field": "opening_hours",
+          "value": "Среда и суббота 10:00–19:00 совпадают в карточке и FAQ. Остальные дни неизвестны из-за расхождения расписаний."
+        },
+        {
+          "entity_id": "almaty-kunayev-apartment",
+          "field": "reported_opening_hours",
+          "value": "Карточка: вт–сб 10:00–19:00; FAQ: только ср и сб 10:00–19:00. Ссылка на карту ведёт к тому же ID, что музей на Тулебаева, 117; координаты квартиры не подтверждены."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "observatorium-official",
+      "url": "https://almatymuseums.kz/muzey-observatorium",
+      "title": "Музей «Observatorium»",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-11-26T22:24:18+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-observatorium",
+          "field": "name",
+          "value": "Музей «Observatorium»"
+        },
+        {
+          "entity_id": "almaty-observatorium",
+          "field": "reported_address",
+          "value": "Основная карточка: Сейфуллина, 599Б; контактный блок: Достык, 44. Точка объекта не подтверждена; адрес=null."
+        },
+        {
+          "entity_id": "almaty-observatorium",
+          "field": "opening_hours",
+          "value": "Вт, ср, пт, сб 10:00–19:00. Четверг оставлен неизвестным: опубликовано 16:00–00:00. Пн/вс явно не описаны."
+        },
+        {
+          "entity_id": "almaty-observatorium",
+          "field": "reported_opening_hours",
+          "value": "Вт–сб 10:00–19:00; отдельная строка четверга 16:00–00:00. Не усекать до 23:59."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "green-bazaar-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/404",
+      "title": "Зелёный базар",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "name",
+          "value": "Зелёный базар"
+        },
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "address",
+          "value": "Алматы, ул. Жибек Жолы, 53"
+        },
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "coordinates",
+          "value": "43.26320, 76.95520; точка рынка, не маршрута."
+        },
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "reported_opening_hours",
+          "value": "09:00–19:00 указано рядом с адресом; дни недели не уточнены. Цены покупок/питания и цена входа не указаны."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "ascension-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/403",
+      "title": "Вознесенский кафедральный собор",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-ascension-cathedral",
+          "field": "name",
+          "value": "Вознесенский кафедральный собор"
+        },
+        {
+          "entity_id": "almaty-ascension-cathedral",
+          "field": "address",
+          "value": "Алматы, ул. Гоголя, 40В"
+        },
+        {
+          "entity_id": "almaty-ascension-cathedral",
+          "field": "reported_coordinates",
+          "value": "43.25894, 76.95711; отличается от Википедии 43°15′31″ N, 76°57′12″ E."
+        },
+        {
+          "entity_id": "almaty-ascension-cathedral",
+          "field": "opening_hours",
+          "value": "Точно указано воскресенье 06:00–18:00. Пн–сб 07:00–18:00/19:00: конец неоднозначен, эти дни оставлены неизвестными."
+        },
+        {
+          "entity_id": "almaty-ascension-cathedral-entry",
+          "field": "amount_kzt",
+          "value": "Бесплатный вход в действующий храм; экскурсии и пожертвования не включены."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "ascension-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%90%D0%BB%D0%BC%D0%B0-%D0%90%D1%82%D0%B0)",
+      "title": "Вознесенский собор",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-ascension-cathedral",
+          "field": "reported_coordinates",
+          "value": "43°15′31″ N, 76°57′12″ E; координаты конфликтуют с туристическим порталом, coordinates=null."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-mosque-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/415",
+      "title": "Центральная мечеть Алматы",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "name",
+          "value": "Центральная мечеть Алматы"
+        },
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "address",
+          "value": "Алматы, ул. Пушкина, 16"
+        },
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "reported_coordinates",
+          "value": "43.26810, 76.95280; другая карточка того же объекта указывает 43.26831, 76.95324. Точка входа не проверена, coordinates=null."
+        },
+        {
+          "entity_id": "almaty-central-mosque-entry",
+          "field": "amount_kzt",
+          "value": "Посещение бесплатно; действующая мечеть, туристический вход и доступ к залам уточнять с учётом молитв."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-mosque-hours",
+      "url": "https://kazakhstan.travel/ru/attractions/492",
+      "title": "Алматинская центральная городская мечеть",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "opening_hours",
+          "value": "Ежедневно 05:00–22:00. Это часы объекта, не отдельное разрешение туристу посещать все помещения во время молитв."
+        },
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "reported_coordinates",
+          "value": "43.26831, 76.95324; отличается от карточки 415; отдельным новым местом не считается."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "arbat-sxodim",
+      "url": "https://sxodim.com/almaty/place/almatinskij-arbat",
+      "title": "Алматинский Арбат",
+      "publisher": "Sxodim",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-arbat",
+          "field": "name",
+          "value": "Алматинский Арбат"
+        },
+        {
+          "entity_id": "almaty-arbat",
+          "field": "address",
+          "value": "Алматы, пешеходная часть ул. Жибек Жолы между Кунаева и Абылай Хана"
+        },
+        {
+          "entity_id": "almaty-arbat",
+          "field": "reported_opening_hours",
+          "value": "Публичная улица доступна круглосуточно; часы отдельных магазинов и кафе иные. Числовая точка улицы не подтверждена."
+        },
+        {
+          "entity_id": "almaty-arbat-entry",
+          "field": "amount_kzt",
+          "value": "Свободная прогулка по улице бесплатна. Покупки, кафе и платные мероприятия отдельно; не путать с ценой экскурсии."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "science-saturday-official",
+      "url": "https://gylymordasy.gov.kz/ru/news/muzeyler-endi-senbi-k-nderi-de-zh-mys-isteydi/",
+      "title": "Музеи теперь открыты и по субботам!",
+      "publisher": "РГП «Ғылым ордасы»",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-archaeology-museum",
+          "field": "address",
+          "value": "Алматы, ул. Шевченко, 28, РГП «Ғылым ордасы»"
+        },
+        {
+          "entity_id": "almaty-archaeology-museum",
+          "field": "opening_hours",
+          "value": "Объявление от 04.11.2026: с 07.11 суббота 10:00–17:00. Старый общий footer показывает субботу до 14:00; использован явно датированный новый график. Воскресенье закрыто; будни уточняются отдельным источником."
+        },
+        {
+          "entity_id": "almaty-rare-books-museum",
+          "field": "address",
+          "value": "Алматы, ул. Шевченко, 28, РГП «Ғылым ордасы»"
+        },
+        {
+          "entity_id": "almaty-rare-books-museum",
+          "field": "opening_hours",
+          "value": "Объявление от 04.11.2026: с 07.11 суббота 10:00–17:00. Старый общий footer показывает субботу до 14:00; использован явно датированный новый график. Воскресенье закрыто; будни уточняются отдельным источником."
+        },
+        {
+          "entity_id": "almaty-nature-museum",
+          "field": "address",
+          "value": "Алматы, ул. Шевченко, 28, РГП «Ғылым ордасы»"
+        },
+        {
+          "entity_id": "almaty-nature-museum",
+          "field": "opening_hours",
+          "value": "Объявление от 04.11.2026: с 07.11 суббота 10:00–17:00. Старый общий footer показывает субботу до 14:00; использован явно датированный новый график. Воскресенье закрыто; будни уточняются отдельным источником."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "science-sxodim",
+      "url": "https://sxodim.com/almaty/place/muzeynyy-kompleks-v-rgp-ylym-ordasy",
+      "title": "Музейный комплекс в РГП «Ғылым ордасы»",
+      "publisher": "Sxodim",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-archaeology-museum",
+          "field": "opening_hours",
+          "value": "Пн–чт 09:00–13:00/14:00–18:00; пт неизвестно: последняя пятница санитарная."
+        },
+        {
+          "entity_id": "almaty-archaeology-museum-entry",
+          "field": "reported_tariff",
+          "value": "Билет комплекса: взрослый 1000 KZT, детский 500. Состав по отдельным музеям не определён."
+        },
+        {
+          "entity_id": "almaty-rare-books-museum",
+          "field": "opening_hours",
+          "value": "Пн–чт 09:00–13:00/14:00–18:00; пт неизвестно: последняя пятница санитарная."
+        },
+        {
+          "entity_id": "almaty-rare-books-museum-entry",
+          "field": "reported_tariff",
+          "value": "Билет комплекса: взрослый 1000 KZT, детский 500. Состав по отдельным музеям не определён."
+        },
+        {
+          "entity_id": "almaty-nature-museum",
+          "field": "opening_hours",
+          "value": "Пн–чт 09:00–13:00/14:00–18:00; пт неизвестно: последняя пятница санитарная."
+        },
+        {
+          "entity_id": "almaty-nature-museum-entry",
+          "field": "reported_tariff",
+          "value": "Билет комплекса: взрослый 1000 KZT, детский 500. Состав по отдельным музеям не определён."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "archaeology-museum-official",
+      "url": "https://gylymordasy.gov.kz/ru/museum/muzey-arkheologii/",
+      "title": "Музей археологии",
+      "publisher": "РГП «Ғылым ордасы»",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-archaeology-museum",
+          "field": "name",
+          "value": "Музей археологии"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "rare-books-museum-official",
+      "url": "https://gylymordasy.gov.kz/ru/museum/muzey-redkikh-knig/",
+      "title": "Музей редких книг",
+      "publisher": "РГП «Ғылым ордасы»",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-rare-books-museum",
+          "field": "name",
+          "value": "Музей редких книг"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "nature-museum-official",
+      "url": "https://gylymordasy.gov.kz/ru/museum/muzey-prirody/",
+      "title": "Музей природы",
+      "publisher": "РГП «Ғылым ордасы»",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-nature-museum",
+          "field": "name",
+          "value": "Музей природы"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-qaganat-rozybakiyev-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/qaganat-rozybakiyev",
+      "title": "Qaganat Розыбакиева: опубликованное меню доставки Wolt",
+      "publisher": "Wolt, меню Qaganat Розыбакиева",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-food-meal-reserve-v1",
+          "field": "reported_component_price",
+          "value": "В открытом меню готовые манты с мясом и картофелем стоят 2420 KZT; описание количества обрывается на '(5ш'. ASU без газа 0,5 л стоит 570 KZT. Меню доставки; это отдельные компоненты, не опубликованная цена полного набора и не цена в зале."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-tagam-altynsarin-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-altynsarin",
+      "title": "Тагам Алтынсарина: опубликованное меню доставки Wolt",
+      "publisher": "Wolt, меню Тагам Алтынсарина",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-food-meal-reserve-v1",
+          "field": "reported_component_price",
+          "value": "При первом открытии меню готовая порция мясных мантов, 5 шт., указана за 2200 KZT. Последующие обращения для проверки напитка завершились таймаутом. Полный набор этого филиала и цена в зале не подтверждены."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-tagam-panfilov-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-1-microdistrict",
+      "title": "Тагам Панфилова: опубликованное меню доставки Wolt",
+      "publisher": "Wolt, меню Тагам Панфилова",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-food-meal-reserve-v1",
+          "field": "reported_component_price",
+          "value": "Меню филиала Панфилова содержит минеральную воду 0,5 л за 550 KZT. Это другой филиал: его цена не подтверждает стоимость напитка у Тагам Алтынсарина. Степень газирования в названии не установлена."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-aet-bus-cashless-fare",
+      "url": "https://aet.kz/ru/passengers/",
+      "title": "Алматыэлектротранс: тарифы и оплата проезда",
+      "publisher": "ТОО «Алматыэлектротранс»",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-local-bus-transfer-reserve-v1",
+          "field": "reported_tariff",
+          "value": "Перевозчик указывает автобусный тариф 120 KZT за поездку при оплате транспортной картой, мобильным приложением или через оператора связи; перечислены ONAY и Avtobys. Страница отдельно ограничивает упомянутое постановление автобусами и безналичной оплатой. Резерв 240 KZT и число поездок страница не устанавливает."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    }
+  ],
+  "checks": {
+    "dates": "pass",
+    "known_hours": "unknown",
+    "unknown_hours": [
+      {
+        "code": "UNKNOWN_OPENING_HOURS",
+        "message": "Часы на эту дату неизвестны.",
+        "date": "2026-11-30",
+        "activity_id": "d0-v0"
+      }
+    ],
+    "unknown_transfers": [
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "d0-v1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "d0-meal"
+      }
+    ],
+    "schedule": "unknown",
+    "budget": "unknown",
+    "unknown_costs": [
+      "[\"2026-11-30\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-archaeology-museum-entry\"]",
+      "[\"2026-11-30\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]"
+    ],
+    "source_links": "pass",
+    "arithmetic": "pass",
+    "full_success": false
+  }
+}
