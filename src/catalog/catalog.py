@@ -9,7 +9,8 @@ from typing import Literal, get_args
 
 from pydantic import TypeAdapter, ValidationError
 
-from src.contracts.models import Interest, Place, Source, parse_date
+from src.contracts.models import CostBasis, Interest, Place, Source, parse_date
+from .cost_registry import CostRegistryError, load_cost_registry, validate_cost_registry
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
@@ -24,6 +25,7 @@ class CatalogSelection:
     places: tuple[Place, ...]
     sources: tuple[Source, ...]
     catalog_version: str
+    cost_bases: tuple[CostBasis, ...] = ()
 
 
 def _unique(items, attribute):
@@ -37,13 +39,15 @@ def _unique(items, attribute):
 
 
 class Catalog:
-    def __init__(self, places: list[Place], sources: list[Source], version: str):
+    def __init__(self, places: list[Place], sources: list[Source], version: str, *,
+                 cost_bases: tuple[CostBasis, ...] = ()):
         self._places = tuple(places)
         self._sources = tuple(sources)
+        self._cost_bases = tuple(cost_bases)
         self.version = version
         place_index = _unique(places, "place_id")
         source_index = _unique(sources, "source_id")
-        basis_index = _unique([p.entry_price for p in places], "basis_id")
+        basis_index = _unique([p.entry_price for p in places] + list(cost_bases), "basis_id")
         if place_index.keys() & basis_index.keys():
             raise CatalogError("Place and cost basis IDs must not collide")
         entities = place_index.keys() | basis_index.keys()
@@ -51,6 +55,12 @@ class Catalog:
             for fact in source.supports:
                 if fact.entity_id not in entities:
                     raise CatalogError(f"Unknown supported entity: {fact.entity_id}")
+        extra_ids = {b.basis_id for b in cost_bases}
+        extra_sources = [s for s in sources if any(f.entity_id in extra_ids for f in s.supports)]
+        try:
+            validate_cost_registry(cost_bases, extra_sources)
+        except CostRegistryError as exc:
+            raise CatalogError(str(exc)) from exc
 
         def check_refs(ids, entity_id, field, required=False):
             if len(ids) != len(set(ids)):
@@ -139,12 +149,15 @@ class Catalog:
                 continue
             if available(place):
                 selected.append(place)
-        entities = {p.place_id for p in selected} | {p.entry_price.basis_id for p in selected}
+        bases = self._cost_bases if selected else ()
+        entities = ({p.place_id for p in selected} | {p.entry_price.basis_id for p in selected}
+                    | {b.basis_id for b in bases})
         # Raw evidence also contains caveats that cannot fit normalized fields.
         sources = [s.model_copy(update={"supports": [f.model_copy(deep=True) for f in s.supports
                                                     if f.entity_id in entities]}, deep=True)
                    for s in self._sources if any(f.entity_id in entities for f in s.supports)]
-        return CatalogSelection(tuple(p.model_copy(deep=True) for p in selected), tuple(sources), self.version)
+        return CatalogSelection(tuple(p.model_copy(deep=True) for p in selected), tuple(sources), self.version,
+                                tuple(b.model_copy(deep=True) for b in bases))
 
 
 def _no_duplicate_keys(pairs):
@@ -171,5 +184,21 @@ def load_catalog(data_dir: str | Path = DATA_DIR) -> Catalog:
             raise CatalogError(f"Cannot load {path.name}: {exc}") from exc
         payloads.append(payload)
         parsed.append(values)
+    registry_files = [root / name for name in ("cost-bases.json", "cost-basis-sources.json")]
+    present = []
+    try:
+        for path in registry_files:
+            try:
+                path.lstat()
+                present.append(True)
+            except FileNotFoundError:
+                present.append(False)
+        bases = ()
+        if any(present):
+            bases, cost_sources = load_cost_registry(root)
+            payloads.extend(path.read_bytes() for path in registry_files)
+            parsed[1].extend(cost_sources)
+    except (CostRegistryError, OSError) as exc:
+        raise CatalogError(f"Cannot load cost registry: {exc}") from exc
     version = "sha256:" + hashlib.sha256(b"\0".join(payloads)).hexdigest()
-    return Catalog(*parsed, version)
+    return Catalog(*parsed, version, cost_bases=bases)

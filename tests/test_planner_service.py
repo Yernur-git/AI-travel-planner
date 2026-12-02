@@ -76,7 +76,7 @@ def test_default_loaders_partial_and_links(context):
 def test_unknown_hours_stop(context):
     request, catalog, raw = context
     places = [p.model_copy(update={"opening_hours": None}) for p in catalog._places]
-    synthetic = Catalog(places, list(catalog._sources), "synthetic-hours")
+    synthetic = Catalog(places, list(catalog._sources), "synthetic-hours", cost_bases=catalog._cost_bases)
     result, calls = run(context, [raw], catalog=synthetic)
     assert result.status == "partial" and len(calls) == 1
     assert result.schedule_check.status == "unknown"

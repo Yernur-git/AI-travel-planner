@@ -16,11 +16,13 @@ from src.contracts.models import PlanDraft, ResultMetadata, TripRequest
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = "gemini-3.5-flash-lite"
-PROMPT_VERSION = "gemini-catalog-v1"
+PROMPT_VERSION = "gemini-catalog-costs-v2"
 ASSUMPTIONS = [
     "Черновик Gemini: бюджет не рассчитан; питание и транспорт требуют проверки.",
     "Время визитов предложено моделью; неизвестные часы и переходы не проверены.",
     "Данные каталога являются снимком; будущие цены и часы не гарантированы.",
+    "Основание food относится к одному приёму пищи, не подтверждает питание за весь день.",
+    "Транспортные основания задают только описанный в assumption сценарий; резерв не гарантирует максимальную цену и время.",
 ]
 
 
@@ -78,6 +80,10 @@ def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, 
         raise PlannerError("INVALID_RESPONSE")
     places = {p.place_id: p for p in selection.places}
     sources = {s.source_id: s for s in selection.sources}
+    bases = {b.basis_id: b for b in selection.cost_bases}
+
+    def valid_cost_ids(ids, category):
+        return len(ids) <= 1 and all(bid in bases and bases[bid].category == category for bid in ids)
     visited = set()
     for day in draft.days:
         if len(day.activities) > 12 or not any(a.kind == "visit" for a in day.activities):
@@ -90,9 +96,21 @@ def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, 
                 raise PlannerError("INVALID_RESPONSE")
             previous_end = activity.end_time
             if activity.kind != "visit":
-                if activity.place_id is not None or activity.source_ids or activity.cost_basis_ids:
+                if activity.place_id is not None:
                     raise PlannerError("INVALID_RESPONSE")
-                activity.reason = "Питание: стоимость неизвестна." if activity.kind == "meal" else "Перерыв."
+                if activity.kind == "break":
+                    if activity.source_ids or activity.cost_basis_ids:
+                        raise PlannerError("INVALID_RESPONSE")
+                    activity.reason = "Перерыв."
+                    continue
+                if not valid_cost_ids(activity.cost_basis_ids, "food"):
+                    raise PlannerError("INVALID_RESPONSE")
+                allowed_sources = {sid for bid in activity.cost_basis_ids for sid in bases[bid].source_ids}
+                if (len(activity.source_ids) != len(set(activity.source_ids))
+                        or not set(activity.source_ids) <= allowed_sources
+                        or any(sid not in sources for sid in activity.source_ids)):
+                    raise PlannerError("INVALID_RESPONSE")
+                activity.reason = "Один приём пищи; полнота питания за день не подтверждена."
                 continue
             place = places.get(activity.place_id)
             if place is None or (not defer_schedule and place.place_id in visited):
@@ -126,7 +144,8 @@ def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, 
         if [(t.from_activity_id, t.to_activity_id) for t in day.transfers] != pairs:
             raise PlannerError("INVALID_RESPONSE")
         for transfer in day.transfers:
-            if transfer.method != "unknown" or transfer.duration_minutes is not None or transfer.cost_basis_ids:
+            if (transfer.method != "unknown" or transfer.duration_minutes is not None
+                    or not valid_cost_ids(transfer.cost_basis_ids, "transport")):
                 raise PlannerError("INVALID_RESPONSE")
     draft.assumptions = ASSUMPTIONS.copy()
     return draft
@@ -135,6 +154,7 @@ def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, 
 def build_prompt(request: TripRequest, selection: CatalogSelection, correction: bool) -> str:
     payload = {"request": request.model_dump(mode="json"),
                "places": [p.model_dump(mode="json") for p in selection.places],
+               "cost_bases": [b.model_dump(mode="json") for b in selection.cost_bases],
                "sources": [{"source_id": s.source_id,
                             "supports_entities": sorted({f.entity_id for f in s.supports})}
                            for s in selection.sources]}
@@ -144,9 +164,16 @@ def build_prompt(request: TripRequest, selection: CatalogSelection, correction: 
         "На каждый день нужен хотя бы один visit, место не повторяй за поездку. "
         "Выбирай места с пересечением интересов. Соблюдай известные часы, даты, длительности "
         "и порядок без пересечений. У каждого visit cost_basis_ids=[его entry_price.basis_id], "
-        "source_ids включает источник названия. У meal/break place_id=null, оба списка ID пустые. "
+        "source_ids включает источник названия. У meal place_id=null, cost_basis_ids=[] или один "
+        "ID категории food из cost_bases; source_ids только источники выбранного основания, можно []. "
+        "У break place_id=null, оба списка ID пустые. Основание еды относится к одному приёму пищи, "
+        "не ко всему дню; не объявляй полноту дневного питания по одному обеду. "
         "У каждой пары соседних активностей ровно один transfer по порядку: method=unknown, "
-        "duration_minutes=null, cost_basis_ids=[]. В каталоге нет оценок переходов. "
+        "duration_minutes=null, cost_basis_ids=[] или один ID категории transport из cost_bases. "
+        "Соблюдай единицу, способ оплаты и ограничения assumption. Автобусный резерв с ONAY "
+        "обозначает условный автобусный сценарий, не такси, метро или гарантированный максимум. "
+        "Не переименовывай его в цену другого транспорта. Цена не подтверждает маршрут и время. "
+        "В каталоге нет независимых оценок времени переходов. "
         "Не придумывай цены, часы открытия, ссылки, источники или суммы. Время визита это предложение, "
         "не часы работы. reason только связь с интересами, assumptions=[]. "
         "activity_id содержит только латинские буквы, цифры, дефис, подчёркивание, до 64 символов. "
