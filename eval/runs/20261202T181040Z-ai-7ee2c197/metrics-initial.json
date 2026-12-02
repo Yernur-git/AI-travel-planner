@@ -1,0 +1,103 @@
+{
+  "run": "20261202T181040Z-ai-7ee2c197",
+  "completed": true,
+  "denominator": 10,
+  "full_success": 0,
+  "generations": 21,
+  "errors": [
+    {
+      "case_id": "q04",
+      "errors": [
+        "SERVICE_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "q06",
+      "errors": [
+        "PLANNING_ATTEMPTS_EXHAUSTED"
+      ]
+    },
+    {
+      "case_id": "q09",
+      "errors": [
+        "SERVICE_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "q10",
+      "errors": [
+        "PLANNING_ATTEMPTS_EXHAUSTED"
+      ]
+    }
+  ],
+  "statuses": {
+    "partial": 6,
+    "service_error": 4
+  },
+  "checks": {
+    "dates": {
+      "pass": 6,
+      "fail": 0,
+      "not_evaluated": 4
+    },
+    "known_hours": {
+      "pass": 0,
+      "fail": 0,
+      "unknown": 6,
+      "not_evaluated": 4
+    },
+    "budget": {
+      "within_budget": 0,
+      "over_budget": 0,
+      "unknown": 6,
+      "not_evaluated": 4
+    },
+    "source_links": {
+      "pass": 6,
+      "fail": 0,
+      "not_evaluated": 4
+    },
+    "arithmetic": {
+      "pass": 6,
+      "fail": 0,
+      "not_evaluated": 4
+    }
+  },
+  "human": {
+    "interests": {
+      "filled": 0,
+      "expected": 20,
+      "mean": null,
+      "complete": false,
+      "disagreements": []
+    },
+    "pace": {
+      "filled": 0,
+      "expected": 20,
+      "mean": null,
+      "complete": false,
+      "disagreements": []
+    }
+  },
+  "facts": {
+    "total": 41,
+    "supported": 0,
+    "pending": 41,
+    "unverifiable": 0,
+    "unsupported": 0,
+    "support_rate": 0.0,
+    "complete": false
+  },
+  "boundary_cases": {
+    "q09": {
+      "group": "low_budget_boundary",
+      "status": "service_error",
+      "refusal_correctness": "pending_manual_review"
+    },
+    "q10": {
+      "group": "catalog_uncertainty",
+      "status": "service_error",
+      "refusal_correctness": "pending_manual_review"
+    }
+  }
+}

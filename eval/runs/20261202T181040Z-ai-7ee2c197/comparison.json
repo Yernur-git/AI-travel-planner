@@ -1,0 +1,1450 @@
+{
+  "ai_run": "20261202T181040Z-ai-7ee2c197",
+  "baseline_run": "20261202T180133Z-baseline-30fe874a",
+  "suite_manifest_sha256": "7d45a1ed859de48a370e05ce542e621d677a79a8a209459aa06675bc7fe4b5f8",
+  "suite_matches": true,
+  "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+  "code_matches_baseline": true,
+  "code_differences_from_baseline": [],
+  "requests": 10,
+  "transport_calls": 21,
+  "raw_responses": 19,
+  "api_errors": {
+    "SERVICE_UNAVAILABLE": 2
+  },
+  "validation_errors": {
+    "INVALID_RESPONSE": 5
+  },
+  "max_calls_per_request": 3,
+  "ratings_blank": {
+    "20261202T181040Z-ai-7ee2c197/ernur": true,
+    "20261202T181040Z-ai-7ee2c197/rakhat": true,
+    "20261202T180133Z-baseline-30fe874a/ernur": true,
+    "20261202T180133Z-baseline-30fe874a/rakhat": true
+  },
+  "secret_scan_matches": 0,
+  "completed": {
+    "cases": 10
+  },
+  "ai_metrics": {
+    "run": "20261202T181040Z-ai-7ee2c197",
+    "completed": true,
+    "denominator": 10,
+    "full_success": 0,
+    "generations": 21,
+    "errors": [
+      {
+        "case_id": "q04",
+        "errors": [
+          "SERVICE_UNAVAILABLE"
+        ]
+      },
+      {
+        "case_id": "q06",
+        "errors": [
+          "PLANNING_ATTEMPTS_EXHAUSTED"
+        ]
+      },
+      {
+        "case_id": "q09",
+        "errors": [
+          "SERVICE_UNAVAILABLE"
+        ]
+      },
+      {
+        "case_id": "q10",
+        "errors": [
+          "PLANNING_ATTEMPTS_EXHAUSTED"
+        ]
+      }
+    ],
+    "statuses": {
+      "partial": 6,
+      "service_error": 4
+    },
+    "checks": {
+      "dates": {
+        "pass": 6,
+        "fail": 0,
+        "not_evaluated": 4
+      },
+      "known_hours": {
+        "pass": 0,
+        "fail": 0,
+        "unknown": 6,
+        "not_evaluated": 4
+      },
+      "budget": {
+        "within_budget": 0,
+        "over_budget": 0,
+        "unknown": 6,
+        "not_evaluated": 4
+      },
+      "source_links": {
+        "pass": 6,
+        "fail": 0,
+        "not_evaluated": 4
+      },
+      "arithmetic": {
+        "pass": 6,
+        "fail": 0,
+        "not_evaluated": 4
+      }
+    },
+    "human": {
+      "interests": {
+        "filled": 0,
+        "expected": 20,
+        "mean": null,
+        "complete": false,
+        "disagreements": []
+      },
+      "pace": {
+        "filled": 0,
+        "expected": 20,
+        "mean": null,
+        "complete": false,
+        "disagreements": []
+      }
+    },
+    "facts": {
+      "total": 41,
+      "supported": 0,
+      "pending": 41,
+      "unverifiable": 0,
+      "unsupported": 0,
+      "support_rate": 0.0,
+      "complete": false
+    },
+    "boundary_cases": {
+      "q09": {
+        "group": "low_budget_boundary",
+        "status": "service_error",
+        "refusal_correctness": "pending_manual_review"
+      },
+      "q10": {
+        "group": "catalog_uncertainty",
+        "status": "service_error",
+        "refusal_correctness": "pending_manual_review"
+      }
+    }
+  },
+  "baseline_metrics": {
+    "run": "20261202T180133Z-baseline-30fe874a",
+    "completed": true,
+    "denominator": 10,
+    "full_success": 0,
+    "generations": 0,
+    "errors": [
+      {
+        "case_id": "q09",
+        "errors": [
+          "OVER_BUDGET"
+        ]
+      },
+      {
+        "case_id": "q10",
+        "errors": [
+          "BASELINE_NO_VISITS_FOR_ALL_DAYS"
+        ]
+      }
+    ],
+    "statuses": {
+      "no_plan": 1,
+      "partial": 8,
+      "rejected": 1
+    },
+    "checks": {
+      "dates": {
+        "pass": 9,
+        "fail": 0,
+        "not_evaluated": 1
+      },
+      "known_hours": {
+        "pass": 0,
+        "fail": 0,
+        "unknown": 9,
+        "not_evaluated": 1
+      },
+      "budget": {
+        "within_budget": 0,
+        "over_budget": 1,
+        "unknown": 8,
+        "not_evaluated": 1
+      },
+      "source_links": {
+        "pass": 9,
+        "fail": 0,
+        "not_evaluated": 1
+      },
+      "arithmetic": {
+        "pass": 9,
+        "fail": 0,
+        "not_evaluated": 1
+      }
+    },
+    "human": {
+      "interests": {
+        "filled": 0,
+        "expected": 20,
+        "mean": null,
+        "complete": false,
+        "disagreements": []
+      },
+      "pace": {
+        "filled": 0,
+        "expected": 20,
+        "mean": null,
+        "complete": false,
+        "disagreements": []
+      }
+    },
+    "facts": {
+      "total": 70,
+      "supported": 0,
+      "pending": 70,
+      "unverifiable": 0,
+      "unsupported": 0,
+      "support_rate": 0.0,
+      "complete": false
+    },
+    "boundary_cases": {
+      "q09": {
+        "group": "low_budget_boundary",
+        "status": "rejected",
+        "refusal_correctness": "pending_manual_review"
+      },
+      "q10": {
+        "group": "catalog_uncertainty",
+        "status": "no_plan",
+        "refusal_correctness": "pending_manual_review"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "q01",
+      "ai": {
+        "status": "partial",
+        "errors": [],
+        "generations": 1,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-11-30",
+              "activity_id": "act-visit-cathedral"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-11-30",
+              "activity_id": "act-visit-arbat"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "act-break-1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "act-visit-cathedral"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "act-meal-1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "act-visit-arbat"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-11-30\",\"food\",[\"activity\",\"act-meal-1\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 2460,
+        "unknown_cost_categories": {
+          "food": 1
+        }
+      },
+      "baseline": {
+        "status": "partial",
+        "errors": [],
+        "generations": 0,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-11-30",
+              "activity_id": "d0-v0"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "d0-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "d0-meal"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-11-30\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-archaeology-museum-entry\"]",
+            "[\"2026-11-30\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 480,
+        "unknown_cost_categories": {
+          "entry": 1,
+          "food": 1
+        }
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [],
+          "budget_status": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "q02",
+      "ai": {
+        "status": "partial",
+        "errors": [],
+        "generations": 2,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "act-1"
+            }
+          ],
+          "unknown_transfers": [],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"act-1\"],\"almaty-city-museum-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"act-1\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"act-1\\\"]\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 0,
+        "unknown_cost_categories": {
+          "entry": 1,
+          "food": 1
+        }
+      },
+      "baseline": {
+        "status": "partial",
+        "errors": [],
+        "generations": 0,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "d0-v1"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d0-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d0-meal"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"d0-v0\"],\"almaty-archaeology-museum-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 480,
+        "unknown_cost_categories": {
+          "entry": 1,
+          "food": 1
+        }
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [
+            "VISIT_TOO_SHORT"
+          ],
+          "budget_status": "unknown"
+        },
+        {
+          "number": 2,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [],
+          "budget_status": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "q03",
+      "ai": {
+        "status": "partial",
+        "errors": [],
+        "generations": 2,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "act-3"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "act-2"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "act-3"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"act-1\"],\"almaty-botanical-garden-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"act-1\"],\"missing:[\\\"food\\\",\\\"2026-12-02\\\",\\\"act-1\\\"]\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 1907,
+        "unknown_cost_categories": {
+          "entry": 1,
+          "food": 1
+        }
+      },
+      "baseline": {
+        "status": "partial",
+        "errors": [],
+        "generations": 0,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "d0-v0"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d0-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d0-meal"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-botanical-garden-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 480,
+        "unknown_cost_categories": {
+          "entry": 1,
+          "food": 1
+        }
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [
+            "VISIT_TOO_SHORT"
+          ],
+          "budget_status": "unknown"
+        },
+        {
+          "number": 2,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [],
+          "budget_status": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "q04",
+      "ai": {
+        "status": "service_error",
+        "errors": [
+          "SERVICE_UNAVAILABLE"
+        ],
+        "generations": 2,
+        "checks": {
+          "dates": "not_evaluated",
+          "known_hours": "not_evaluated",
+          "unknown_hours": [],
+          "unknown_transfers": [],
+          "schedule": "not_evaluated",
+          "budget": "not_evaluated",
+          "unknown_costs": [],
+          "source_links": "not_evaluated",
+          "arithmetic": "not_evaluated",
+          "full_success": false
+        },
+        "known_subtotal_kzt": null,
+        "unknown_cost_categories": {}
+      },
+      "baseline": {
+        "status": "partial",
+        "errors": [],
+        "generations": 0,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-11-30",
+              "activity_id": "d0-v0"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "d1-v0"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "d0-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "d0-meal"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d1-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d1-meal"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-11-30\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-archaeology-museum-entry\"]",
+            "[\"2026-11-30\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]",
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"d1-v1\"],\"almaty-baitursynuly-museum-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"d1-meal\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 960,
+        "unknown_cost_categories": {
+          "entry": 2,
+          "food": 2
+        }
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [
+            "OUTSIDE_OPENING_HOURS"
+          ],
+          "budget_status": "unknown"
+        },
+        {
+          "number": 2,
+          "error": "SERVICE_UNAVAILABLE",
+          "validation_error": null,
+          "known_schedule_violations": [],
+          "budget_status": null
+        }
+      ]
+    },
+    {
+      "case_id": "q05",
+      "ai": {
+        "status": "partial",
+        "errors": [],
+        "generations": 3,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "act-day1-visit2"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "act-day2-visit1"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "act-day2-visit2"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "act-day1-break1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "act-day1-visit2"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "act-day2-visit2"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"act-day1-visit1\"],\"almaty-botanical-garden-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"act-day1-visit1\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"act-day1-visit1\\\"]\"]",
+            "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-day1-visit1\",\"act-day1-break1\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-day1-visit1\\\",\\\"act-day1-break1\\\"]\"]",
+            "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-day1-break1\",\"act-day1-visit2\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-day1-break1\\\",\\\"act-day1-visit2\\\"]\"]",
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"act-day2-visit1\"],\"almaty-panfilov-park-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"act-day2-visit1\"],\"missing:[\\\"food\\\",\\\"2026-12-02\\\",\\\"act-day2-visit1\\\"]\"]",
+            "[\"2026-12-02\",\"transport\",[\"transfer\",\"act-day2-visit1\",\"act-day2-visit2\"],\"missing:[\\\"transport\\\",\\\"2026-12-02\\\",\\\"act-day2-visit1\\\",\\\"act-day2-visit2\\\"]\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 0,
+        "unknown_cost_categories": {
+          "entry": 2,
+          "food": 2,
+          "transport": 3
+        }
+      },
+      "baseline": {
+        "status": "partial",
+        "errors": [],
+        "generations": 0,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "d0-v0"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "d1-v0"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "d1-v1"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d0-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d0-meal"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d1-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d1-meal"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-botanical-garden-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]",
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"d1-v1\"],\"almaty-green-bazaar-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"d1-meal\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 960,
+        "unknown_cost_categories": {
+          "entry": 2,
+          "food": 2
+        }
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": "INVALID_RESPONSE",
+          "known_schedule_violations": [],
+          "budget_status": null
+        },
+        {
+          "number": 2,
+          "error": null,
+          "validation_error": "INVALID_RESPONSE",
+          "known_schedule_violations": [],
+          "budget_status": null
+        },
+        {
+          "number": 3,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [],
+          "budget_status": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "q06",
+      "ai": {
+        "status": "service_error",
+        "errors": [
+          "PLANNING_ATTEMPTS_EXHAUSTED"
+        ],
+        "generations": 3,
+        "checks": {
+          "dates": "not_evaluated",
+          "known_hours": "not_evaluated",
+          "unknown_hours": [],
+          "unknown_transfers": [],
+          "schedule": "not_evaluated",
+          "budget": "not_evaluated",
+          "unknown_costs": [],
+          "source_links": "not_evaluated",
+          "arithmetic": "not_evaluated",
+          "full_success": false
+        },
+        "known_subtotal_kzt": null,
+        "unknown_cost_categories": {}
+      },
+      "baseline": {
+        "status": "partial",
+        "errors": [],
+        "generations": 0,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-11-30",
+              "activity_id": "d0-v0"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "d1-v0"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "d0-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "d0-meal"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d1-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d1-meal"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d2-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d2-meal"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-11-30\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-archaeology-museum-entry\"]",
+            "[\"2026-11-30\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]",
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"d1-v1\"],\"almaty-baitursynuly-museum-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"d1-meal\"],\"almaty-food-meal-reserve-v1\"]",
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"d2-v0\"],\"almaty-botanical-garden-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"d2-meal\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 1440,
+        "unknown_cost_categories": {
+          "entry": 3,
+          "food": 3
+        }
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [
+            "OUTSIDE_OPENING_HOURS"
+          ],
+          "budget_status": "unknown"
+        },
+        {
+          "number": 2,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [
+            "OUTSIDE_OPENING_HOURS",
+            "OUTSIDE_OPENING_HOURS"
+          ],
+          "budget_status": "unknown"
+        },
+        {
+          "number": 3,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [
+            "OUTSIDE_OPENING_HOURS",
+            "OUTSIDE_OPENING_HOURS"
+          ],
+          "budget_status": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "q07",
+      "ai": {
+        "status": "partial",
+        "errors": [],
+        "generations": 2,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-11-30",
+              "activity_id": "act-botanical-1"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "act-green-bazaar-1"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "act-arbat-1"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "act-meal-1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "act-central-museum-1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "act-break-1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "act-green-bazaar-1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "act-meal-2"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "act-arbat-1"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-11-30\",\"entry\",[\"activity\",\"act-botanical-1\"],\"almaty-botanical-garden-entry\"]",
+            "[\"2026-11-30\",\"food\",[\"activity\",\"act-meal-1\"],\"missing:[\\\"food\\\",\\\"2026-11-30\\\",\\\"act-meal-1\\\"]\"]",
+            "[\"2026-11-30\",\"transport\",[\"transfer\",\"act-botanical-1\",\"act-meal-1\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"act-botanical-1\\\",\\\"act-meal-1\\\"]\"]",
+            "[\"2026-11-30\",\"transport\",[\"transfer\",\"act-meal-1\",\"act-central-museum-1\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"act-meal-1\\\",\\\"act-central-museum-1\\\"]\"]",
+            "[\"2026-11-30\",\"transport\",[\"transfer\",\"act-central-museum-1\",\"act-break-1\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"act-central-museum-1\\\",\\\"act-break-1\\\"]\"]",
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"act-green-bazaar-1\"],\"almaty-green-bazaar-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"act-meal-2\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"act-meal-2\\\"]\"]",
+            "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-kunayev-1\",\"act-green-bazaar-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-kunayev-1\\\",\\\"act-green-bazaar-1\\\"]\"]",
+            "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-green-bazaar-1\",\"act-meal-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-green-bazaar-1\\\",\\\"act-meal-2\\\"]\"]",
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"act-archaeology-1\"],\"almaty-archaeology-museum-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"act-archaeology-1\"],\"missing:[\\\"food\\\",\\\"2026-12-02\\\",\\\"act-archaeology-1\\\"]\"]",
+            "[\"2026-12-02\",\"transport\",[\"transfer\",\"act-archaeology-1\",\"act-arbat-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-02\\\",\\\"act-archaeology-1\\\",\\\"act-arbat-1\\\"]\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 2500,
+        "unknown_cost_categories": {
+          "entry": 3,
+          "food": 3,
+          "transport": 6
+        }
+      },
+      "baseline": {
+        "status": "partial",
+        "errors": [],
+        "generations": 0,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-11-30",
+              "activity_id": "d0-v0"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "d1-v0"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "d0-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-11-30",
+              "activity_id": "d0-meal"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d1-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d1-meal"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d2-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d2-meal"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-11-30\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-archaeology-museum-entry\"]",
+            "[\"2026-11-30\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]",
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"d1-v1\"],\"almaty-baitursynuly-museum-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"d1-meal\"],\"almaty-food-meal-reserve-v1\"]",
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"d2-v0\"],\"almaty-botanical-garden-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"d2-meal\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 2940,
+        "unknown_cost_categories": {
+          "entry": 3,
+          "food": 3
+        }
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": "INVALID_RESPONSE",
+          "known_schedule_violations": [],
+          "budget_status": null
+        },
+        {
+          "number": 2,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [],
+          "budget_status": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "q08",
+      "ai": {
+        "status": "partial",
+        "errors": [],
+        "generations": 1,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "act-visit-kasteev"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "act-visit-panfilov"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "act-meal-lunch-1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "act-visit-kasteev"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "act-meal-lunch-2"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "act-visit-panfilov"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"act-visit-botanical\"],\"almaty-botanical-garden-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"act-meal-lunch-1\"],\"almaty-food-meal-reserve-v1\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"act-meal-lunch-2\"],\"almaty-food-meal-reserve-v1\"]",
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"act-visit-panfilov\"],\"almaty-panfilov-park-entry\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 4460,
+        "unknown_cost_categories": {
+          "entry": 2,
+          "food": 2
+        }
+      },
+      "baseline": {
+        "status": "partial",
+        "errors": [],
+        "generations": 0,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-01",
+              "activity_id": "d0-v0"
+            },
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "d1-v0"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d0-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-01",
+              "activity_id": "d0-meal"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d1-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d1-meal"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "unknown",
+          "unknown_costs": [
+            "[\"2026-12-01\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-archaeology-museum-entry\"]",
+            "[\"2026-12-01\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]",
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"d1-v1\"],\"almaty-baitursynuly-museum-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"d1-meal\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 960,
+        "unknown_cost_categories": {
+          "entry": 2,
+          "food": 2
+        }
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [],
+          "budget_status": "unknown"
+        }
+      ]
+    },
+    {
+      "case_id": "q09",
+      "ai": {
+        "status": "service_error",
+        "errors": [
+          "SERVICE_UNAVAILABLE"
+        ],
+        "generations": 2,
+        "checks": {
+          "dates": "not_evaluated",
+          "known_hours": "not_evaluated",
+          "unknown_hours": [],
+          "unknown_transfers": [],
+          "schedule": "not_evaluated",
+          "budget": "not_evaluated",
+          "unknown_costs": [],
+          "source_links": "not_evaluated",
+          "arithmetic": "not_evaluated",
+          "full_success": false
+        },
+        "known_subtotal_kzt": null,
+        "unknown_cost_categories": {}
+      },
+      "baseline": {
+        "status": "rejected",
+        "errors": [
+          "OVER_BUDGET"
+        ],
+        "generations": 0,
+        "checks": {
+          "dates": "pass",
+          "known_hours": "unknown",
+          "unknown_hours": [
+            {
+              "code": "UNKNOWN_OPENING_HOURS",
+              "message": "Часы на эту дату неизвестны.",
+              "date": "2026-12-02",
+              "activity_id": "d0-v0"
+            }
+          ],
+          "unknown_transfers": [
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d0-v1"
+            },
+            {
+              "code": "UNKNOWN_TRANSFER_TIME",
+              "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+              "date": "2026-12-02",
+              "activity_id": "d0-meal"
+            }
+          ],
+          "schedule": "unknown",
+          "budget": "over_budget",
+          "unknown_costs": [
+            "[\"2026-12-02\",\"entry\",[\"activity\",\"d0-v1\"],\"almaty-archaeology-museum-entry\"]",
+            "[\"2026-12-02\",\"food\",[\"activity\",\"d0-meal\"],\"almaty-food-meal-reserve-v1\"]"
+          ],
+          "source_links": "pass",
+          "arithmetic": "pass",
+          "full_success": false
+        },
+        "known_subtotal_kzt": 480,
+        "unknown_cost_categories": {
+          "entry": 1,
+          "food": 1
+        }
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [],
+          "budget_status": "over_budget"
+        },
+        {
+          "number": 2,
+          "error": "SERVICE_UNAVAILABLE",
+          "validation_error": null,
+          "known_schedule_violations": [],
+          "budget_status": null
+        }
+      ]
+    },
+    {
+      "case_id": "q10",
+      "ai": {
+        "status": "service_error",
+        "errors": [
+          "PLANNING_ATTEMPTS_EXHAUSTED"
+        ],
+        "generations": 3,
+        "checks": {
+          "dates": "not_evaluated",
+          "known_hours": "not_evaluated",
+          "unknown_hours": [],
+          "unknown_transfers": [],
+          "schedule": "not_evaluated",
+          "budget": "not_evaluated",
+          "unknown_costs": [],
+          "source_links": "not_evaluated",
+          "arithmetic": "not_evaluated",
+          "full_success": false
+        },
+        "known_subtotal_kzt": null,
+        "unknown_cost_categories": {}
+      },
+      "baseline": {
+        "status": "no_plan",
+        "errors": [
+          "BASELINE_NO_VISITS_FOR_ALL_DAYS"
+        ],
+        "generations": 0,
+        "checks": {
+          "dates": "not_evaluated",
+          "known_hours": "not_evaluated",
+          "unknown_hours": [],
+          "unknown_transfers": [],
+          "schedule": "not_evaluated",
+          "budget": "not_evaluated",
+          "unknown_costs": [],
+          "source_links": "not_evaluated",
+          "arithmetic": "not_evaluated",
+          "full_success": false
+        },
+        "known_subtotal_kzt": null,
+        "unknown_cost_categories": {}
+      },
+      "attempts": [
+        {
+          "number": 1,
+          "error": null,
+          "validation_error": "INVALID_RESPONSE",
+          "known_schedule_violations": [],
+          "budget_status": null
+        },
+        {
+          "number": 2,
+          "error": null,
+          "validation_error": "INVALID_RESPONSE",
+          "known_schedule_violations": [],
+          "budget_status": null
+        },
+        {
+          "number": 3,
+          "error": null,
+          "validation_error": null,
+          "known_schedule_violations": [
+            "REPEATED_PLACE",
+            "REPEATED_PLACE"
+          ],
+          "budget_status": "unknown"
+        }
+      ]
+    }
+  ]
+}
