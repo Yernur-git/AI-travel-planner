@@ -1,0 +1,22 @@
+{
+  "result": "passed",
+  "checks": [
+    "TripResult revalidation",
+    "requested date/budget/interests",
+    "catalog names and source objects",
+    "item multiplication and subtotal",
+    "daily subtotal",
+    "unknown IDs and null totals",
+    "one call each to service, Gemini, validation, schedule, budget"
+  ],
+  "call_counts": {
+    "plan_trip": 1,
+    "gemini_transport": 1,
+    "validate_draft": 1,
+    "check_schedule": 1,
+    "calculate_budget": 1
+  },
+  "known_subtotal_kzt": 2500,
+  "unknown_items": 5,
+  "editorial_transport_items": 0
+}
