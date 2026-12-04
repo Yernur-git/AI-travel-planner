@@ -1,0 +1,10 @@
+{"time_utc": "2026-12-02T12:31:02.080184+00:00", "event": "call", "function": "plan_trip"}
+{"time_utc": "2026-12-02T12:31:02.138186+00:00", "event": "call", "function": "gemini_transport"}
+{"time_utc": "2026-12-02T12:31:08.222402+00:00", "event": "return", "function": "gemini_transport", "returned_text": true}
+{"time_utc": "2026-12-02T12:31:08.223408+00:00", "event": "call", "function": "validate_draft"}
+{"time_utc": "2026-12-02T12:31:08.225412+00:00", "event": "return", "function": "validate_draft", "returned_model": true}
+{"time_utc": "2026-12-02T12:31:08.225412+00:00", "event": "call", "function": "check_schedule"}
+{"time_utc": "2026-12-02T12:31:08.226414+00:00", "event": "return", "function": "check_schedule", "returned_model": true, "status": "unknown"}
+{"time_utc": "2026-12-02T12:31:08.232714+00:00", "event": "call", "function": "calculate_budget"}
+{"time_utc": "2026-12-02T12:31:08.233708+00:00", "event": "return", "function": "calculate_budget", "returned_model": true}
+{"time_utc": "2026-12-02T12:31:08.233708+00:00", "event": "return", "function": "plan_trip", "status": "partial", "attempts": 1}
