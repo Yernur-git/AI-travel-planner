@@ -10,6 +10,12 @@ from streamlit.testing.v1 import AppTest
 import src.planner.service as planner_service
 from src.contracts.models import TripRequest, TripResult
 from src.demo import build_demo
+from src.ui.results import (
+    ISSUE_MESSAGES,
+    NOTICE_MESSAGES,
+    UNKNOWN_ISSUE_MESSAGE,
+    UNKNOWN_WARNING_MESSAGE,
+)
 
 
 def _result_fixture(status):
@@ -203,7 +209,10 @@ def _cost_kinds_fixture():
         unit_amount_kzt=250,
         amount_kzt=250,
         kind="editorial_estimate",
-        assumption="Синтетическое допущение AppTest: 250 KZT за приём пищи.",
+        assumption=(
+            "Синтетическое допущение AppTest: условная оценка 250 KZT за один приём пищи; "
+            "фактическая цена не подтверждена."
+        ),
     )
     budget = payload["budget"]
     budget.update(
@@ -218,6 +227,12 @@ def _cost_kinds_fixture():
             }
         ],
     )
+    payload["warnings"] = [
+        {"code": "CATALOG_SNAPSHOT", "message": "Future published rates are not guaranteed."},
+        {"code": "FOOD_COVERAGE_UNVERIFIED", "message": "Full daily food coverage is unknown."},
+        {"code": "TRANSPORT_RESERVE", "message": "This estimate is not a guaranteed visitor price."},
+        {"code": "UNRECOGNIZED_NOTICE", "message": "Untrusted free-form warning text."},
+    ]
     payload["itinerary"][0].update(known_subtotal_kzt=750)
     payload["sources"] = [
         {
@@ -358,7 +373,8 @@ def test_service_error_replaces_previous_route(monkeypatch):
     assert not app.exception
     assert len(calls) == 2
     assert any(item.value == "Ошибка сервиса" for item in app.subheader)
-    assert any("Синтетическая ошибка" in item.value for item in app.error)
+    assert any("подробности доступны в полном JSON" in item.value for item in app.error)
+    assert not any("Синтетическая ошибка" in item.value for item in app.error)
     assert not any(item.value == "Маршрут по дням" for item in app.markdown)
     assert app.session_state["trip_result"]["status"] == "service_error"
 
@@ -374,6 +390,7 @@ def test_service_error_replaces_previous_route(monkeypatch):
     ],
 )
 def test_app_displays_every_contract_status_as_synthetic_fixture(status, expected_heading):
+    """Synthetic AppTest check for each TripResult status."""
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     app.session_state["trip_result"] = _result_fixture(status)
     app.session_state["test_fixture"] = True
@@ -404,11 +421,12 @@ def test_app_displays_every_contract_status_as_synthetic_fixture(status, expecte
             for item in [*app.caption, *app.markdown]
         )
     if status in {"infeasible", "invalid_request", "service_error"}:
-        assert any("Синтетическая ошибка" in item.value for item in app.error)
+        assert any("подробности доступны в полном JSON" in item.value for item in app.error)
         assert not any(item.value == "Маршрут по дням" for item in app.markdown)
 
 
-def test_app_displays_cost_kinds_and_editorial_assumption():
+def test_synthetic_app_displays_cost_kinds_and_editorial_assumption():
+    """Synthetic AppTest check for estimates, assumptions, and warning localization."""
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
     app.session_state["trip_result"] = _cost_kinds_fixture()
     app.session_state["test_fixture"] = True
@@ -420,5 +438,164 @@ def test_app_displays_cost_kinds_and_editorial_assumption():
     assert any("500 KZT · Опубликованная цена" in line for line in expense_lines)
     assert any("250 KZT · Редакционная оценка" in line for line in expense_lines)
     assert any("Основание: Синтетическое допущение AppTest" in caption for caption in captions)
+    assert any("фактическая цена не подтверждена" in caption for caption in captions)
     assert any("неизвестна · Сумма неизвестна" in line for line in expense_lines)
     assert any("https://example.invalid/published-price" in line for line in expense_lines)
+    warnings = [item.value for item in app.warning]
+    assert any("будущие цены и часы работы не гарантированы" in text for text in warnings)
+    assert any("полнота питания за день не подтверждена" in text for text in warnings)
+    assert any("гарантированной ценой для посетителя" in text for text in warnings)
+    assert any("цену такси или метро" in text for text in warnings)
+    assert any("подробности доступны в полном JSON" in text for text in warnings)
+    assert not any("Future published rates" in text for text in warnings)
+    assert not any("Untrusted free-form warning text" in text for text in warnings)
+
+
+def test_synthetic_app_localizes_checks_and_never_renders_activity_ids():
+    """Synthetic AppTest check that unknown codes and activity IDs stay out of visible UI."""
+    payload = _cost_kinds_fixture()
+    activity = payload["itinerary"][0]["activities"][0]
+    activity_id = activity["activity_id"]
+    issue_message = f"The activity {activity_id} is outside opening hours."
+    payload["schedule_check"]["issues"] = [
+        {
+            "code": "OUTSIDE_OPENING_HOURS",
+            "message": issue_message,
+            "date": payload["itinerary"][0]["date"],
+            "activity_id": activity_id,
+        },
+        {
+            "code": "UNRECOGNIZED_CHECK",
+            "message": "Untrusted free-form check details.",
+            "date": payload["itinerary"][0]["date"],
+            "activity_id": "unknown_private_activity_id",
+        },
+    ]
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = payload
+    app.session_state["test_fixture"] = True
+    app.run()
+
+    assert not app.exception
+    visible = "\n".join(
+        str(element.value)
+        for collection in (
+            app.markdown,
+            app.get("write"),
+            app.warning,
+            app.error,
+            app.caption,
+        )
+        for element in collection
+    )
+    assert "Активность не укладывается в известные часы работы." in visible
+    assert f"{payload['itinerary'][0]['date']} · Посещение — Условное место" in visible
+    assert "Проверка обнаружила замечание; подробности доступны в полном JSON." in visible
+    assert "UNRECOGNIZED_CHECK" not in visible
+    assert "Untrusted free-form check details." not in visible
+    assert "unknown_private_activity_id" not in visible
+    assert activity_id not in visible
+
+    full_json = app.json[0].value
+    assert "UNRECOGNIZED_CHECK" in full_json
+    assert "Untrusted free-form check details." in full_json
+    assert activity_id in full_json
+
+
+def test_saved_result_renders_localized_details_without_changing_frozen_json():
+    """Saved-result AppTest check; reads the frozen eval JSON without modifying it."""
+    saved_path = (
+        Path(__file__).resolve().parents[1]
+        / "eval"
+        / "results"
+        / "live-e2e-2026-12-02"
+        / "trip-result.json"
+    )
+    saved_payload = json.loads(saved_path.read_text(encoding="utf-8"))
+    result = TripResult.model_validate(saved_payload)
+    warning_codes = {notice.code for notice in result.warnings}
+    issue_codes = {
+        issue.code
+        for issue in (
+            *(result.schedule_check.issues if result.schedule_check else []),
+            *result.budget.issues,
+        )
+    }
+    codes = warning_codes | issue_codes
+
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.run()
+
+    assert not app.exception
+    visible = "\n".join(
+        str(element.value)
+        for collection in (
+            app.markdown,
+            app.get("write"),
+            app.warning,
+            app.error,
+            app.caption,
+        )
+        for element in collection
+    )
+    for code in codes:
+        expected = NOTICE_MESSAGES.get(
+            code, ISSUE_MESSAGES.get(code, UNKNOWN_WARNING_MESSAGE)
+        )
+        assert expected in visible
+    if warning_codes - set(NOTICE_MESSAGES) - set(ISSUE_MESSAGES):
+        assert UNKNOWN_WARNING_MESSAGE in visible
+    if issue_codes - set(ISSUE_MESSAGES):
+        assert UNKNOWN_ISSUE_MESSAGE in visible
+
+    for day in result.itinerary or []:
+        for activity in day.activities:
+            assert activity.activity_id not in visible
+            expected_name = activity.place_name or (
+                "Приём пищи" if activity.kind == "meal" else "Перерыв"
+            )
+            if activity.kind == "visit" and activity.place_name is None:
+                expected_name = "Место не указано"
+            assert expected_name in visible
+
+    unknown_items = [item for item in result.budget.items if item.amount_kzt is None]
+    assert unknown_items
+    assert visible.count("неизвестна · Сумма неизвестна") >= len(unknown_items)
+    assert "Итоговая оценка: неизвестна" in visible
+    assert "Итоговая оценка: 0 KZT" not in visible
+    for line in visible.splitlines():
+        if "Сумма неизвестна" in line:
+            assert "0 KZT" not in line
+
+    for item in result.budget.items:
+        if item.kind == "published_price":
+            assert "Опубликованная цена" in visible
+            assert f"{item.amount_kzt:,}".replace(",", " ") in visible
+        if item.kind == "editorial_estimate":
+            assert "Редакционная оценка" in visible
+            if item.assumption:
+                assert item.assumption in visible
+    for item in result.budget.items:
+        if item.assumption:
+            assert item.assumption in visible
+    transport_estimates = [
+        item
+        for item in result.budget.items
+        if item.kind == "editorial_estimate" and item.category == "transport"
+    ]
+    if transport_estimates:
+        assert "гарантированной ценой для посетителя" in visible
+    else:
+        transport_items = [
+            item for item in result.budget.items if item.category == "transport"
+        ]
+        assert transport_items
+        assert all(item.amount_kzt is None for item in transport_items)
+
+    full_json = app.json[0].value
+    for code in codes:
+        assert code in full_json
+    for day in result.itinerary or []:
+        for activity in day.activities:
+            assert activity.activity_id in full_json
