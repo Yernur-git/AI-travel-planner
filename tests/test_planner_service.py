@@ -32,6 +32,11 @@ def context(monkeypatch):
         "source_ids": place.fact_source_ids["name"],
         "cost_basis_ids": [place.entry_price.basis_id],
     }], "transfers": []}], "assumptions": []}
+    day = raw["days"][0]
+    day["activities"].append(dict(day["activities"][0], activity_id="meal", kind="meal",
+        place_id=None, start_time="12:00", end_time="12:30", source_ids=[], cost_basis_ids=[]))
+    day["transfers"] = [{"from_activity_id": "a1", "to_activity_id": "meal",
+        "method": "unknown", "duration_minutes": None, "cost_basis_ids": []}]
     monkeypatch.setattr(service, "load_catalog", lambda: catalog)
     monkeypatch.setattr(service, "load_settings", lambda: Settings("synthetic"))
     return request, catalog, raw
@@ -57,7 +62,7 @@ def run(context, responses, **kwargs):
 def test_default_loaders_partial_and_links(context):
     result, calls = run(context, [context[2]])
     assert result.status == "partial" and len(calls) == 1
-    assert result.schedule_check.status == "valid"
+    assert result.schedule_check.status == "unknown"
     assert result.budget.total_estimate_kzt is None
     assert any(item.category == "food" and item.amount_kzt is None for item in result.budget.items)
     activity = result.itinerary[0].activities[0]
@@ -65,7 +70,8 @@ def test_default_loaders_partial_and_links(context):
     assert activity.place_name == place.name
     assert "untrusted" not in activity.reason
     assert set(activity.source_ids) <= {s.source_id for s in result.sources}
-    assert set(activity.cost_item_ids) == {item.cost_item_id for item in result.budget.items}
+    assert set(activity.cost_item_ids) == {item.cost_item_id for item in result.budget.items
+                                             if item.activity_id == activity.activity_id}
     assert {s.source_id: str(s.url) for s in result.sources}.items() <= {
         s.source_id: str(s.url) for s in context[1]._sources}.items()
     assert result.itinerary[0].known_subtotal_kzt == result.budget.known_subtotal_kzt
@@ -95,6 +101,11 @@ def test_schedule_repair(context, code, times):
     feedback = json.loads(calls[1].splitlines()[-1])["previous_checks"]
     issue = next(i for i in feedback["known_violations"] if i["code"] == code)
     assert issue["activity_id"] == "a1" and issue["date"] == str(context[0].start_date)
+    if code == "OUTSIDE_OPENING_HOURS":
+        assert issue["place_id"] == "almaty-central-museum"
+        assert issue["status"] == "open"
+        assert issue["allowed_intervals"] == [{"start_time": "09:00", "end_time": "18:00"}]
+        assert issue["proposed_visit"] == {"start_time": times[0], "end_time": times[1]}
     assert feedback["budget"]["total_estimate_kzt"] is None
     assert "synthetic" not in calls[1]
 
@@ -194,6 +205,7 @@ def test_assembly_complete_budget_and_daily_totals(context):
         "start_time": "12:00", "end_time": "12:30"})
     # A meal-only draft isolates assembly from the current catalogue limitations.
     draft.days[0].activities = [meal]
+    draft.days[0].transfers = []
     budget = calculate_budget(request, draft, [food])
     result = service._assemble(request, selection, draft, ScheduleCheck(status="valid", issues=[]),
         budget, ResultMetadata(mode="ai", model="synthetic", attempts=1,
@@ -214,8 +226,11 @@ def test_three_days_sums_sources_and_input_unchanged(context):
         day = deepcopy(template)
         day["date"] = str(request.start_date + timedelta(days=index))
         day["activities"][0].update(
-            activity_id=f"visit_{index}", place_id=place.place_id,
+            place_id=place.place_id,
             source_ids=place.fact_source_ids["name"], cost_basis_ids=[place.entry_price.basis_id])
+        day["activities"][0]["activity_id"] = f"visit_{index}"
+        day["activities"][1]["activity_id"] = f"meal_{index}"
+        day["transfers"][0].update(from_activity_id=f"visit_{index}", to_activity_id=f"meal_{index}")
         raw["days"].append(day)
     before = deepcopy((request, catalog.search(), raw))
     result, _ = run((request, catalog, raw), [raw])
@@ -235,10 +250,6 @@ def test_three_days_sums_sources_and_input_unchanged(context):
 def test_unknown_transfer_and_meal_costs(context):
     raw = deepcopy(context[2])
     day = raw["days"][0]
-    day["activities"].append(dict(day["activities"][0], activity_id="meal", kind="meal",
-        place_id=None, start_time="12:00", end_time="12:30", source_ids=[], cost_basis_ids=[]))
-    day["transfers"] = [{"from_activity_id": "a1", "to_activity_id": "meal",
-        "method": "unknown", "duration_minutes": None, "cost_basis_ids": []}]
     result, calls = run(context, [raw])
     assert result.status == "partial" and len(calls) == 1
     assert "UNKNOWN_TRANSFER_TIME" in {i.code for i in result.schedule_check.issues}
@@ -254,4 +265,4 @@ def test_empty_selection_is_data_error_without_provider_call(context):
     empty = Catalog([], [], "empty-test")
     result, calls = run(context, [], catalog=empty)
     assert result.status == "service_error" and calls == []
-    assert result.errors[0].code == "EMPTY_CATALOG_SELECTION"
+    assert result.errors[0].code == "INSUFFICIENT_CATALOG_COVERAGE"

@@ -9,8 +9,9 @@ from src.ai.gemini import PlannerError, Settings, gemini_transport, generate
 from src.catalog import CatalogSelection
 from src.contracts.models import PlanDraft, ResultMetadata, ScheduleCheck, TripRequest
 from src.schedule import TransferEstimate, check_schedule
+from src.schedule.availability import schedule_feedback
 
-PROMPT_VERSION = "gemini-schedule-loop-v1"
+PROMPT_VERSION = "gemini-schedule-loop-reliability-v2"
 UNKNOWN_CODES = frozenset({"UNKNOWN_OPENING_HOURS", "UNKNOWN_TRANSFER_TIME"})
 
 
@@ -45,11 +46,13 @@ def plan_with_schedule(
     estimates = dict(transfer_estimates or {})
     feedback = None
     response_error = None
+    response_diagnostics = []
 
     def planning_transport(provider_settings, prompt, schema):
         context = {
             "previous_schedule": feedback,
             "response_error": response_error,
+            "response_diagnostics": response_diagnostics,
             "transfer_estimates": [
                 {"from_place_id": left, "to_place_id": right,
                  "duration_minutes": estimate.duration_minutes,
@@ -76,8 +79,10 @@ def plan_with_schedule(
             total = attempt - 1 + exc.attempts
             if exc.code == "INVALID_RESPONSE" and attempt < max_attempts:
                 response_error = exc.code
+                response_diagnostics = exc.diagnostics
+                feedback = None
                 continue
-            raise PlannerError(exc.code, total) from None
+            raise PlannerError(exc.code, total, exc.diagnostics) from None
 
         check = check_schedule(request, draft, selection, transfer_estimates=estimates)
         metadata = metadata.model_copy(update={"attempts": attempt, "prompt_version": PROMPT_VERSION})
@@ -88,11 +93,12 @@ def plan_with_schedule(
             return PlanningResult("attempts_exhausted", draft, check, metadata)
         feedback = {
             "draft": draft.model_dump(mode="json"),
-            "known_violations": [issue.model_dump(mode="json") for issue in check.issues
+            "known_violations": [schedule_feedback(issue, draft, selection) for issue in check.issues
                                  if issue.code not in UNKNOWN_CODES],
             "unknown_facts": [issue.model_dump(mode="json") for issue in check.issues
                               if issue.code in UNKNOWN_CODES],
         }
         response_error = None
+        response_diagnostics = []
 
     raise AssertionError("unreachable")
