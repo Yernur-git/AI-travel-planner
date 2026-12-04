@@ -140,10 +140,16 @@ def render_trip_result(result: TripResult, *, test_fixture: bool = False) -> Non
     activity_names: dict[str, str] = {}
     for day in result.itinerary or []:
         for activity in day.activities:
-            name = activity.place_name or (
-                KIND_LABELS[activity.kind] if activity.kind != "visit" else "Место не указано"
-            )
-            activity_names[activity.activity_id] = f"{KIND_LABELS[activity.kind]} — {name}"
+            if activity.place_name:
+                activity_names[activity.activity_id] = (
+                    f"{KIND_LABELS[activity.kind]} — {activity.place_name}"
+                )
+            else:
+                activity_names[activity.activity_id] = (
+                    KIND_LABELS[activity.kind]
+                    if activity.kind != "visit"
+                    else "Место не указано"
+                )
 
     if test_fixture:
         st.warning("ТЕСТОВЫЙ ПРИМЕР: синтетические данные только для проверки отображения.")
