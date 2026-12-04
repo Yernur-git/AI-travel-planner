@@ -1,0 +1,643 @@
+{
+  "case_id": "q08",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-02",
+    "budget_kzt": 30000,
+    "interests": [
+      "culture",
+      "history",
+      "nature",
+      "food",
+      "walking"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "mode": "ai",
+  "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "gemini-trip-service-reliability-v3",
+  "status": "partial",
+  "errors": [],
+  "generations": 1,
+  "duration_seconds": 3.764999999955762,
+  "draft": {
+    "days": [
+      {
+        "date": "2026-12-01",
+        "activities": [
+          {
+            "start_time": "10:00",
+            "end_time": "11:30",
+            "activity_id": "visit-botanical-garden-1",
+            "kind": "visit",
+            "place_id": "almaty-botanical-garden",
+            "reason": "Выбрано по интересам: nature, walking.",
+            "source_ids": [
+              "botanical-official",
+              "botanical-wikipedia"
+            ],
+            "cost_basis_ids": [
+              "almaty-botanical-garden-entry"
+            ]
+          },
+          {
+            "start_time": "12:00",
+            "end_time": "13:00",
+            "activity_id": "meal-lunch-1",
+            "kind": "meal",
+            "place_id": null,
+            "reason": "Один приём пищи; полнота питания за день не подтверждена.",
+            "source_ids": [],
+            "cost_basis_ids": []
+          },
+          {
+            "start_time": "13:30",
+            "end_time": "15:00",
+            "activity_id": "visit-kunayev-museum-1",
+            "kind": "visit",
+            "place_id": "almaty-kunayev-museum",
+            "reason": "Выбрано по интересам: culture, history.",
+            "source_ids": [
+              "kunayev-official"
+            ],
+            "cost_basis_ids": [
+              "almaty-kunayev-museum-entry"
+            ]
+          }
+        ],
+        "transfers": [
+          {
+            "from_activity_id": "visit-botanical-garden-1",
+            "to_activity_id": "meal-lunch-1",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          },
+          {
+            "from_activity_id": "meal-lunch-1",
+            "to_activity_id": "visit-kunayev-museum-1",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          }
+        ]
+      },
+      {
+        "date": "2026-12-02",
+        "activities": [
+          {
+            "start_time": "10:00",
+            "end_time": "11:30",
+            "activity_id": "visit-central-museum-2",
+            "kind": "visit",
+            "place_id": "almaty-central-museum",
+            "reason": "Выбрано по интересам: culture, history.",
+            "source_ids": [
+              "central-contacts",
+              "central-wikipedia"
+            ],
+            "cost_basis_ids": [
+              "almaty-central-museum-entry"
+            ]
+          },
+          {
+            "start_time": "12:00",
+            "end_time": "13:00",
+            "activity_id": "meal-lunch-2",
+            "kind": "meal",
+            "place_id": null,
+            "reason": "Один приём пищи; полнота питания за день не подтверждена.",
+            "source_ids": [],
+            "cost_basis_ids": []
+          },
+          {
+            "start_time": "13:30",
+            "end_time": "15:00",
+            "activity_id": "visit-museum-of-arts-2",
+            "kind": "visit",
+            "place_id": "almaty-museum-of-arts",
+            "reason": "Выбрано по интересам: culture.",
+            "source_ids": [
+              "museum-of-arts-official"
+            ],
+            "cost_basis_ids": [
+              "almaty-museum-of-arts-entry"
+            ]
+          }
+        ],
+        "transfers": [
+          {
+            "from_activity_id": "visit-central-museum-2",
+            "to_activity_id": "meal-lunch-2",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          },
+          {
+            "from_activity_id": "meal-lunch-2",
+            "to_activity_id": "visit-museum-of-arts-2",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          }
+        ]
+      }
+    ],
+    "assumptions": []
+  },
+  "schedule": {
+    "status": "unknown",
+    "issues": [
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-01",
+        "activity_id": "meal-lunch-1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-01",
+        "activity_id": "visit-kunayev-museum-1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "meal-lunch-2"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "visit-museum-of-arts-2"
+      }
+    ]
+  },
+  "budget": {
+    "currency": "KZT",
+    "limit_kzt": 30000,
+    "items": [
+      {
+        "cost_item_id": "[\"2026-12-01\",\"entry\",[\"activity\",\"visit-botanical-garden-1\"],\"almaty-botanical-garden-entry\"]",
+        "date": "2026-12-01",
+        "activity_id": "visit-botanical-garden-1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-botanical-garden-entry",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": "Опубликовано 932,14 KZT. Целочисленный CostBasis не представляет эту цену точно; округление не согласовано. Исходный тариф сохранён в botanical-tariff-2026; amount_kzt=null не означает бесплатно."
+      },
+      {
+        "cost_item_id": "[\"2026-12-01\",\"food\",[\"activity\",\"meal-lunch-1\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"meal-lunch-1\\\"]\"]",
+        "date": "2026-12-01",
+        "activity_id": "meal-lunch-1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "food",
+        "basis_id": "missing:[\"food\",\"2026-12-01\",\"meal-lunch-1\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-12-01\",\"entry\",[\"activity\",\"visit-kunayev-museum-1\"],\"almaty-kunayev-museum-entry\"]",
+        "date": "2026-12-01",
+        "activity_id": "visit-kunayev-museum-1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-kunayev-museum-entry",
+        "quantity": 1,
+        "unit_amount_kzt": 1000,
+        "amount_kzt": 1000,
+        "kind": "published_price",
+        "source_ids": [
+          "kunayev-tourism"
+        ],
+        "assumption": "Опубликованный взрослый билет по адресу Тулебаева, 117; не комбинированный билет с квартирой. Гражданство, льготы и дополнительные услуги не уточнены источником; применимость проверить до расчёта."
+      },
+      {
+        "cost_item_id": "[\"2026-12-01\",\"transport\",[\"transfer\",\"visit-botanical-garden-1\",\"meal-lunch-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"visit-botanical-garden-1\\\",\\\"meal-lunch-1\\\"]\"]",
+        "date": "2026-12-01",
+        "activity_id": null,
+        "from_activity_id": "visit-botanical-garden-1",
+        "to_activity_id": "meal-lunch-1",
+        "category": "transport",
+        "basis_id": "missing:[\"transport\",\"2026-12-01\",\"visit-botanical-garden-1\",\"meal-lunch-1\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-12-01\",\"transport\",[\"transfer\",\"meal-lunch-1\",\"visit-kunayev-museum-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"meal-lunch-1\\\",\\\"visit-kunayev-museum-1\\\"]\"]",
+        "date": "2026-12-01",
+        "activity_id": null,
+        "from_activity_id": "meal-lunch-1",
+        "to_activity_id": "visit-kunayev-museum-1",
+        "category": "transport",
+        "basis_id": "missing:[\"transport\",\"2026-12-01\",\"meal-lunch-1\",\"visit-kunayev-museum-1\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"entry\",[\"activity\",\"visit-central-museum-2\"],\"almaty-central-museum-entry\"]",
+        "date": "2026-12-02",
+        "activity_id": "visit-central-museum-2",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-central-museum-entry",
+        "quantity": 1,
+        "unit_amount_kzt": 1500,
+        "amount_kzt": 1500,
+        "kind": "published_price",
+        "source_ids": [
+          "central-tickets"
+        ],
+        "assumption": "Взрослый билет в основную экспозицию (залы 1–4); не тариф для иностранных граждан (5000 KZT во все залы). Категорию посетителя уточнить до расчёта; дополнительные залы и экскурсии не включены."
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"food\",[\"activity\",\"meal-lunch-2\"],\"missing:[\\\"food\\\",\\\"2026-12-02\\\",\\\"meal-lunch-2\\\"]\"]",
+        "date": "2026-12-02",
+        "activity_id": "meal-lunch-2",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "food",
+        "basis_id": "missing:[\"food\",\"2026-12-02\",\"meal-lunch-2\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"entry\",[\"activity\",\"visit-museum-of-arts-2\"],\"almaty-museum-of-arts-entry\"]",
+        "date": "2026-12-02",
+        "activity_id": "visit-museum-of-arts-2",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-museum-of-arts-entry",
+        "quantity": 1,
+        "unit_amount_kzt": 3000,
+        "amount_kzt": 3000,
+        "kind": "published_price",
+        "source_ids": [
+          "museum-of-arts-official"
+        ],
+        "assumption": "Стандартный входной билет на одного посетителя по сеансу; экскурсия, аренда устройства медиагида, парковка и покупки отдельно. Последний вход за час до закрытия по странице билетов."
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"transport\",[\"transfer\",\"visit-central-museum-2\",\"meal-lunch-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-02\\\",\\\"visit-central-museum-2\\\",\\\"meal-lunch-2\\\"]\"]",
+        "date": "2026-12-02",
+        "activity_id": null,
+        "from_activity_id": "visit-central-museum-2",
+        "to_activity_id": "meal-lunch-2",
+        "category": "transport",
+        "basis_id": "missing:[\"transport\",\"2026-12-02\",\"visit-central-museum-2\",\"meal-lunch-2\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-12-02\",\"transport\",[\"transfer\",\"meal-lunch-2\",\"visit-museum-of-arts-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-02\\\",\\\"meal-lunch-2\\\",\\\"visit-museum-of-arts-2\\\"]\"]",
+        "date": "2026-12-02",
+        "activity_id": null,
+        "from_activity_id": "meal-lunch-2",
+        "to_activity_id": "visit-museum-of-arts-2",
+        "category": "transport",
+        "basis_id": "missing:[\"transport\",\"2026-12-02\",\"meal-lunch-2\",\"visit-museum-of-arts-2\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      }
+    ],
+    "known_subtotal_kzt": 5500,
+    "unknown_cost_item_ids": [
+      "[\"2026-12-01\",\"entry\",[\"activity\",\"visit-botanical-garden-1\"],\"almaty-botanical-garden-entry\"]",
+      "[\"2026-12-01\",\"food\",[\"activity\",\"meal-lunch-1\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"meal-lunch-1\\\"]\"]",
+      "[\"2026-12-01\",\"transport\",[\"transfer\",\"visit-botanical-garden-1\",\"meal-lunch-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"visit-botanical-garden-1\\\",\\\"meal-lunch-1\\\"]\"]",
+      "[\"2026-12-01\",\"transport\",[\"transfer\",\"meal-lunch-1\",\"visit-kunayev-museum-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"meal-lunch-1\\\",\\\"visit-kunayev-museum-1\\\"]\"]",
+      "[\"2026-12-02\",\"food\",[\"activity\",\"meal-lunch-2\"],\"missing:[\\\"food\\\",\\\"2026-12-02\\\",\\\"meal-lunch-2\\\"]\"]",
+      "[\"2026-12-02\",\"transport\",[\"transfer\",\"visit-central-museum-2\",\"meal-lunch-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-02\\\",\\\"visit-central-museum-2\\\",\\\"meal-lunch-2\\\"]\"]",
+      "[\"2026-12-02\",\"transport\",[\"transfer\",\"meal-lunch-2\",\"visit-museum-of-arts-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-02\\\",\\\"meal-lunch-2\\\",\\\"visit-museum-of-arts-2\\\"]\"]"
+    ],
+    "total_estimate_kzt": null,
+    "budget_status": "unknown",
+    "remaining_kzt": null,
+    "issues": [
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-botanical-garden-entry has an unknown amount.",
+        "date": "2026-12-01",
+        "activity_id": "visit-botanical-garden-1"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "food cost is missing for meal-lunch-1.",
+        "date": "2026-12-01",
+        "activity_id": "meal-lunch-1"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for visit-botanical-garden-1 -> meal-lunch-1.",
+        "date": "2026-12-01",
+        "activity_id": "visit-botanical-garden-1"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for meal-lunch-1 -> visit-kunayev-museum-1.",
+        "date": "2026-12-01",
+        "activity_id": "meal-lunch-1"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "food cost is missing for meal-lunch-2.",
+        "date": "2026-12-02",
+        "activity_id": "meal-lunch-2"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for visit-central-museum-2 -> meal-lunch-2.",
+        "date": "2026-12-02",
+        "activity_id": "visit-central-museum-2"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for meal-lunch-2 -> visit-museum-of-arts-2.",
+        "date": "2026-12-02",
+        "activity_id": "meal-lunch-2"
+      }
+    ]
+  },
+  "daily_costs": [
+    {
+      "date": "2026-12-01",
+      "known_subtotal_kzt": 1000,
+      "total_estimate_kzt": null
+    },
+    {
+      "date": "2026-12-02",
+      "known_subtotal_kzt": 4500,
+      "total_estimate_kzt": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "botanical-official",
+      "url": "https://botsad.kz/ru",
+      "title": "Главный Ботанический сад",
+      "publisher": "Институт ботаники и фитоинтродукции",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "name",
+          "value": "Главный Ботанический сад"
+        },
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "address",
+          "value": "Алматы, ул. Тимирязева, 36д, к.2 (северный вход)"
+        },
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "reported_opening_hours",
+          "value": "Ежедневно 09:00–18:00; первый понедельник месяца — санитарный день. У кассы технический перерыв 15:00–15:30."
+        },
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "opening_hours",
+          "value": "Вт–вс 09:00–18:00. Понедельники не нормализованы: первый понедельник месяца санитарный, остальные открыты по общему графику. Кассовый перерыв 15:00–15:30 не меняет часы территории."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "botanical-wikipedia",
+      "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4",
+      "title": "Алматинский ботанический сад",
+      "publisher": "Википедия (участники)",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-botanical-garden",
+          "field": "coordinates",
+          "value": "43°13′30″ N, 76°54′54″ E; координаты территории, не входа"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-contacts",
+      "url": "https://csmrk.kz/category/contacts",
+      "title": "Байланыс",
+      "publisher": "Национальный центральный музей РК",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "name",
+          "value": "Қазақстан Республикасы Ұлттық орталық музейі"
+        },
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "address",
+          "value": "Алматы, микрорайон Самал-1, 44"
+        },
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "opening_hours",
+          "value": "09:00–18:00; вторник — выходной. Касса до 17:30."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-tickets",
+      "url": "https://csmrk.kz/tickets",
+      "title": "Музейге кіру құны",
+      "publisher": "Национальный центральный музей РК",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-museum-entry",
+          "field": "amount_kzt",
+          "value": "1500; взрослые, основная экспозиция, залы 1–4. Для иностранных граждан отдельный билет 5000 KZT во все залы без экскурсовода."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Central_State_Museum_of_Kazakhstan",
+      "title": "Central State Museum of Kazakhstan",
+      "publisher": "Wikipedia contributors",
+      "checked_at": "2026-11-16T22:53:58+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "coordinates",
+          "value": "43°14′09″ N, 76°57′03″ E / 43.23583, 76.95083"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "kunayev-official",
+      "url": "https://almatymuseums.kz/muzei-kunaeva",
+      "title": "Музей Д.А.Кунаева",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kunayev-museum",
+          "field": "name",
+          "value": "Музей Д.А.Кунаева"
+        },
+        {
+          "entity_id": "almaty-kunayev-museum",
+          "field": "address",
+          "value": "Алматы, ул. Тулебаева, 117"
+        },
+        {
+          "entity_id": "almaty-kunayev-museum",
+          "field": "opening_hours",
+          "value": "Вт–вс 10:00–19:00; пн санитарный день."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "kunayev-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/409",
+      "title": "Дом-музей Динмухамеда Кунаева",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kunayev-museum",
+          "field": "reported_coordinates",
+          "value": "43.24330, 76.94890; не совпадает с точкой Wikimedia Commons 43°15′09.76″ N, 76°56′54.42″ E."
+        },
+        {
+          "entity_id": "almaty-kunayev-museum-entry",
+          "field": "amount_kzt",
+          "value": "Взрослый билет 1000 KZT, карточка по адресу Тулебаева, 117. Применимость к иностранным посетителям не уточнена."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "museum-of-arts-official",
+      "url": "https://www.almaty.art/ru/visit-and-tickets",
+      "title": "Almaty Museum of Arts: посетителям",
+      "publisher": "Almaty Museum of Arts",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-museum-of-arts",
+          "field": "name",
+          "value": "Almaty Museum of Arts"
+        },
+        {
+          "entity_id": "almaty-museum-of-arts",
+          "field": "address",
+          "value": "Алматы, ул. Аль-Фараби, 28; главный вход со стороны пр. Назарбаева"
+        },
+        {
+          "entity_id": "almaty-museum-of-arts",
+          "field": "opening_hours",
+          "value": "Вт–вс 11:00–20:00, пн закрыто; последний вход за час до закрытия. Праздничные изменения возможны; вход по сеансам."
+        },
+        {
+          "entity_id": "almaty-museum-of-arts-entry",
+          "field": "amount_kzt",
+          "value": "Стандартный билет 3000 KZT на одного посетителя. Экскурсии и аренда медиагида не включены; льготные категории имеют отдельные условия."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    }
+  ],
+  "checks": {
+    "dates": "pass",
+    "known_hours": "pass",
+    "unknown_hours": [],
+    "unknown_transfers": [
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-01",
+        "activity_id": "meal-lunch-1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-01",
+        "activity_id": "visit-kunayev-museum-1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "meal-lunch-2"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-02",
+        "activity_id": "visit-museum-of-arts-2"
+      }
+    ],
+    "schedule": "unknown",
+    "budget": "unknown",
+    "unknown_costs": [
+      "[\"2026-12-01\",\"entry\",[\"activity\",\"visit-botanical-garden-1\"],\"almaty-botanical-garden-entry\"]",
+      "[\"2026-12-01\",\"food\",[\"activity\",\"meal-lunch-1\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"meal-lunch-1\\\"]\"]",
+      "[\"2026-12-01\",\"transport\",[\"transfer\",\"visit-botanical-garden-1\",\"meal-lunch-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"visit-botanical-garden-1\\\",\\\"meal-lunch-1\\\"]\"]",
+      "[\"2026-12-01\",\"transport\",[\"transfer\",\"meal-lunch-1\",\"visit-kunayev-museum-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"meal-lunch-1\\\",\\\"visit-kunayev-museum-1\\\"]\"]",
+      "[\"2026-12-02\",\"food\",[\"activity\",\"meal-lunch-2\"],\"missing:[\\\"food\\\",\\\"2026-12-02\\\",\\\"meal-lunch-2\\\"]\"]",
+      "[\"2026-12-02\",\"transport\",[\"transfer\",\"visit-central-museum-2\",\"meal-lunch-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-02\\\",\\\"visit-central-museum-2\\\",\\\"meal-lunch-2\\\"]\"]",
+      "[\"2026-12-02\",\"transport\",[\"transfer\",\"meal-lunch-2\",\"visit-museum-of-arts-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-02\\\",\\\"meal-lunch-2\\\",\\\"visit-museum-of-arts-2\\\"]\"]"
+    ],
+    "source_links": "pass",
+    "arithmetic": "pass",
+    "full_success": false
+  }
+}

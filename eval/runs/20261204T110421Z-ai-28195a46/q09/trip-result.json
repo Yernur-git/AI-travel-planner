@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.1-draft",
+  "status": "service_error",
+  "message": "Ошибка генерации маршрута (SERVICE_UNAVAILABLE).",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-12-02",
+    "end_date": "2026-12-02",
+    "budget_kzt": 1,
+    "interests": [
+      "culture"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "itinerary": null,
+  "budget": null,
+  "schedule_check": null,
+  "sources": [],
+  "warnings": [],
+  "errors": [
+    {
+      "code": "SERVICE_UNAVAILABLE",
+      "message": "Ошибка генерации маршрута (SERVICE_UNAVAILABLE).",
+      "field": null,
+      "activity_id": null
+    }
+  ],
+  "metadata": {
+    "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+    "prompt_version": "gemini-trip-service-reliability-v3",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": 1,
+    "mode": "ai"
+  }
+}

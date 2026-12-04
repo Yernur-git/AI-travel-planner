@@ -1,0 +1,336 @@
+{
+  "case_id": "q02",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-01",
+    "budget_kzt": 8000,
+    "interests": [
+      "history"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "mode": "ai",
+  "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "gemini-trip-service-reliability-v3",
+  "status": "partial",
+  "errors": [],
+  "generations": 1,
+  "duration_seconds": 2.327999999979511,
+  "draft": {
+    "days": [
+      {
+        "date": "2026-12-01",
+        "activities": [
+          {
+            "start_time": "10:00",
+            "end_time": "11:00",
+            "activity_id": "act-1",
+            "kind": "visit",
+            "place_id": "almaty-kunayev-museum",
+            "reason": "Выбрано по интересам: history.",
+            "source_ids": [
+              "kunayev-official"
+            ],
+            "cost_basis_ids": [
+              "almaty-kunayev-museum-entry"
+            ]
+          },
+          {
+            "start_time": "11:00",
+            "end_time": "12:00",
+            "activity_id": "act-2",
+            "kind": "meal",
+            "place_id": null,
+            "reason": "Один приём пищи; полнота питания за день не подтверждена.",
+            "source_ids": [],
+            "cost_basis_ids": []
+          },
+          {
+            "start_time": "12:00",
+            "end_time": "13:00",
+            "activity_id": "act-3",
+            "kind": "visit",
+            "place_id": "almaty-tlendiev-museum",
+            "reason": "Выбрано по интересам: history.",
+            "source_ids": [
+              "tlendiev-official"
+            ],
+            "cost_basis_ids": [
+              "almaty-tlendiev-museum-entry"
+            ]
+          }
+        ],
+        "transfers": [
+          {
+            "from_activity_id": "act-1",
+            "to_activity_id": "act-2",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          },
+          {
+            "from_activity_id": "act-2",
+            "to_activity_id": "act-3",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          }
+        ]
+      }
+    ],
+    "assumptions": []
+  },
+  "schedule": {
+    "status": "unknown",
+    "issues": [
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-01",
+        "activity_id": "act-2"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-01",
+        "activity_id": "act-3"
+      }
+    ]
+  },
+  "budget": {
+    "currency": "KZT",
+    "limit_kzt": 8000,
+    "items": [
+      {
+        "cost_item_id": "[\"2026-12-01\",\"entry\",[\"activity\",\"act-1\"],\"almaty-kunayev-museum-entry\"]",
+        "date": "2026-12-01",
+        "activity_id": "act-1",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-kunayev-museum-entry",
+        "quantity": 1,
+        "unit_amount_kzt": 1000,
+        "amount_kzt": 1000,
+        "kind": "published_price",
+        "source_ids": [
+          "kunayev-tourism"
+        ],
+        "assumption": "Опубликованный взрослый билет по адресу Тулебаева, 117; не комбинированный билет с квартирой. Гражданство, льготы и дополнительные услуги не уточнены источником; применимость проверить до расчёта."
+      },
+      {
+        "cost_item_id": "[\"2026-12-01\",\"food\",[\"activity\",\"act-2\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"act-2\\\"]\"]",
+        "date": "2026-12-01",
+        "activity_id": "act-2",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "food",
+        "basis_id": "missing:[\"food\",\"2026-12-01\",\"act-2\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-12-01\",\"entry\",[\"activity\",\"act-3\"],\"almaty-tlendiev-museum-entry\"]",
+        "date": "2026-12-01",
+        "activity_id": "act-3",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-tlendiev-museum-entry",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+      },
+      {
+        "cost_item_id": "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-1\",\"act-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-1\\\",\\\"act-2\\\"]\"]",
+        "date": "2026-12-01",
+        "activity_id": null,
+        "from_activity_id": "act-1",
+        "to_activity_id": "act-2",
+        "category": "transport",
+        "basis_id": "missing:[\"transport\",\"2026-12-01\",\"act-1\",\"act-2\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-2\",\"act-3\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-2\\\",\\\"act-3\\\"]\"]",
+        "date": "2026-12-01",
+        "activity_id": null,
+        "from_activity_id": "act-2",
+        "to_activity_id": "act-3",
+        "category": "transport",
+        "basis_id": "missing:[\"transport\",\"2026-12-01\",\"act-2\",\"act-3\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      }
+    ],
+    "known_subtotal_kzt": 1000,
+    "unknown_cost_item_ids": [
+      "[\"2026-12-01\",\"food\",[\"activity\",\"act-2\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"act-2\\\"]\"]",
+      "[\"2026-12-01\",\"entry\",[\"activity\",\"act-3\"],\"almaty-tlendiev-museum-entry\"]",
+      "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-1\",\"act-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-1\\\",\\\"act-2\\\"]\"]",
+      "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-2\",\"act-3\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-2\\\",\\\"act-3\\\"]\"]"
+    ],
+    "total_estimate_kzt": null,
+    "budget_status": "unknown",
+    "remaining_kzt": null,
+    "issues": [
+      {
+        "code": "MISSING_COST",
+        "message": "food cost is missing for act-2.",
+        "date": "2026-12-01",
+        "activity_id": "act-2"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-tlendiev-museum-entry has an unknown amount.",
+        "date": "2026-12-01",
+        "activity_id": "act-3"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for act-1 -> act-2.",
+        "date": "2026-12-01",
+        "activity_id": "act-1"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for act-2 -> act-3.",
+        "date": "2026-12-01",
+        "activity_id": "act-2"
+      }
+    ]
+  },
+  "daily_costs": [
+    {
+      "date": "2026-12-01",
+      "known_subtotal_kzt": 1000,
+      "total_estimate_kzt": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "kunayev-official",
+      "url": "https://almatymuseums.kz/muzei-kunaeva",
+      "title": "Музей Д.А.Кунаева",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kunayev-museum",
+          "field": "name",
+          "value": "Музей Д.А.Кунаева"
+        },
+        {
+          "entity_id": "almaty-kunayev-museum",
+          "field": "address",
+          "value": "Алматы, ул. Тулебаева, 117"
+        },
+        {
+          "entity_id": "almaty-kunayev-museum",
+          "field": "opening_hours",
+          "value": "Вт–вс 10:00–19:00; пн санитарный день."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "kunayev-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/409",
+      "title": "Дом-музей Динмухамеда Кунаева",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-kunayev-museum",
+          "field": "reported_coordinates",
+          "value": "43.24330, 76.94890; не совпадает с точкой Wikimedia Commons 43°15′09.76″ N, 76°56′54.42″ E."
+        },
+        {
+          "entity_id": "almaty-kunayev-museum-entry",
+          "field": "amount_kzt",
+          "value": "Взрослый билет 1000 KZT, карточка по адресу Тулебаева, 117. Применимость к иностранным посетителям не уточнена."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "tlendiev-official",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-tlendieva",
+      "title": "Мемориальный музей Н.Тлендиева",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-tlendiev-museum",
+          "field": "name",
+          "value": "Мемориальный музей Н.Тлендиева"
+        },
+        {
+          "entity_id": "almaty-tlendiev-museum",
+          "field": "reported_address",
+          "value": "Карточка: Кунаева, 96; контактный блок той же страницы: Тулебаева, 117. Адрес оставлен неизвестным до разрешения конфликта."
+        },
+        {
+          "entity_id": "almaty-tlendiev-museum",
+          "field": "opening_hours",
+          "value": "Вт–вс 10:00–19:00, пн санитарный; оба блока страницы совпадают. Числовая геометрия объекта не опубликована, центр карты не принят за координаты."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    }
+  ],
+  "checks": {
+    "dates": "pass",
+    "known_hours": "pass",
+    "unknown_hours": [],
+    "unknown_transfers": [
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-01",
+        "activity_id": "act-2"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-12-01",
+        "activity_id": "act-3"
+      }
+    ],
+    "schedule": "unknown",
+    "budget": "unknown",
+    "unknown_costs": [
+      "[\"2026-12-01\",\"food\",[\"activity\",\"act-2\"],\"missing:[\\\"food\\\",\\\"2026-12-01\\\",\\\"act-2\\\"]\"]",
+      "[\"2026-12-01\",\"entry\",[\"activity\",\"act-3\"],\"almaty-tlendiev-museum-entry\"]",
+      "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-1\",\"act-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-1\\\",\\\"act-2\\\"]\"]",
+      "[\"2026-12-01\",\"transport\",[\"transfer\",\"act-2\",\"act-3\"],\"missing:[\\\"transport\\\",\\\"2026-12-01\\\",\\\"act-2\\\",\\\"act-3\\\"]\"]"
+    ],
+    "source_links": "pass",
+    "arithmetic": "pass",
+    "full_success": false
+  }
+}

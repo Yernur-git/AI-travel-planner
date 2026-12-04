@@ -1,0 +1,139 @@
+{
+  "case_id": "q10",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-11-30",
+    "end_date": "2026-12-02",
+    "budget_kzt": 12000,
+    "interests": [
+      "food"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "mode": "baseline",
+  "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+  "model": null,
+  "prompt_version": "catalog-id-order-v1",
+  "status": "no_plan",
+  "errors": [
+    "BASELINE_NO_VISITS_FOR_ALL_DAYS"
+  ],
+  "generations": 0,
+  "duration_seconds": 0.0,
+  "draft": null,
+  "schedule": null,
+  "budget": null,
+  "daily_costs": [],
+  "sources": [
+    {
+      "source_id": "green-bazaar-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/404",
+      "title": "Зелёный базар",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "name",
+          "value": "Зелёный базар"
+        },
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "address",
+          "value": "Алматы, ул. Жибек Жолы, 53"
+        },
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "coordinates",
+          "value": "43.26320, 76.95520; точка рынка, не маршрута."
+        },
+        {
+          "entity_id": "almaty-green-bazaar",
+          "field": "reported_opening_hours",
+          "value": "09:00–19:00 указано рядом с адресом; дни недели не уточнены. Цены покупок/питания и цена входа не указаны."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-qaganat-rozybakiyev-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/qaganat-rozybakiyev",
+      "title": "Qaganat Розыбакиева: опубликованное меню доставки Wolt",
+      "publisher": "Wolt, меню Qaganat Розыбакиева",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-food-meal-reserve-v1",
+          "field": "reported_component_price",
+          "value": "В открытом меню готовые манты с мясом и картофелем стоят 2420 KZT; описание количества обрывается на '(5ш'. ASU без газа 0,5 л стоит 570 KZT. Меню доставки; это отдельные компоненты, не опубликованная цена полного набора и не цена в зале."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-tagam-altynsarin-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-altynsarin",
+      "title": "Тагам Алтынсарина: опубликованное меню доставки Wolt",
+      "publisher": "Wolt, меню Тагам Алтынсарина",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-food-meal-reserve-v1",
+          "field": "reported_component_price",
+          "value": "При первом открытии меню готовая порция мясных мантов, 5 шт., указана за 2200 KZT. Последующие обращения для проверки напитка завершились таймаутом. Полный набор этого филиала и цена в зале не подтверждены."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-tagam-panfilov-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-1-microdistrict",
+      "title": "Тагам Панфилова: опубликованное меню доставки Wolt",
+      "publisher": "Wolt, меню Тагам Панфилова",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-food-meal-reserve-v1",
+          "field": "reported_component_price",
+          "value": "Меню филиала Панфилова содержит минеральную воду 0,5 л за 550 KZT. Это другой филиал: его цена не подтверждает стоимость напитка у Тагам Алтынсарина. Степень газирования в названии не установлена."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "cost-aet-bus-cashless-fare",
+      "url": "https://aet.kz/ru/passengers/",
+      "title": "Алматыэлектротранс: тарифы и оплата проезда",
+      "publisher": "ТОО «Алматыэлектротранс»",
+      "checked_at": "2026-11-30T22:25:43+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-local-bus-transfer-reserve-v1",
+          "field": "reported_tariff",
+          "value": "Перевозчик указывает автобусный тариф 120 KZT за поездку при оплате транспортной картой, мобильным приложением или через оператора связи; перечислены ONAY и Avtobys. Страница отдельно ограничивает упомянутое постановление автобусами и безналичной оплатой. Резерв 240 KZT и число поездок страница не устанавливает."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    }
+  ],
+  "checks": {
+    "dates": "not_evaluated",
+    "known_hours": "not_evaluated",
+    "unknown_hours": [],
+    "unknown_transfers": [],
+    "schedule": "not_evaluated",
+    "budget": "not_evaluated",
+    "unknown_costs": [],
+    "source_links": "not_evaluated",
+    "arithmetic": "not_evaluated",
+    "full_success": false
+  }
+}
