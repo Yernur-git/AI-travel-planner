@@ -73,6 +73,11 @@ def test_api_errors_persist_without_exception_secrets(tmp_path, code):
         folder = target / case["id"]
         outcome = read(folder / "outcome.json")
         assert outcome["status"] == "service_error"
+        if case["id"] == "q10":
+            assert outcome["errors"] == ["INSUFFICIENT_CATALOG_COVERAGE"]
+            assert outcome["generations"] == 0
+            assert not list(folder.glob("generation-*.json"))
+            continue
         assert outcome["errors"] == [code] and outcome["generations"] == 1
         assert read(folder / "generation-01.json")["error"] == code
     assert summarize(target)["full_success"] == 0
@@ -85,6 +90,11 @@ def test_invalid_responses_preserve_all_generations(tmp_path):
                  transport=lambda *_: "invalid secret-for-test")
     for case in load_suite()[0]:
         folder = target / case["id"]
+        if case["id"] == "q10":
+            assert not list(folder.glob("generation-*.json"))
+            assert read(folder / "outcome.json")["generations"] == 0
+            assert read(folder / "outcome.json")["errors"] == ["INSUFFICIENT_CATALOG_COVERAGE"]
+            continue
         assert len(list(folder.glob("generation-*.json"))) == 3
         assert read(folder / "outcome.json")["generations"] == 3
         assert read(folder / "generation-01.json")["raw"] == "invalid [REDACTED]"

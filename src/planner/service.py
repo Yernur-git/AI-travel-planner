@@ -16,8 +16,9 @@ from src.contracts.models import (
     ResultDay, ResultError, ResultMetadata, ScheduleCheck, TripRequest, TripResult,
 )
 from src.schedule import check_schedule
+from src.schedule.availability import schedule_feedback
 
-PROMPT_VERSION = "gemini-trip-service-costs-v2"
+PROMPT_VERSION = "gemini-trip-service-reliability-v3"
 
 
 def _assemble(request, selection, draft: PlanDraft, schedule: ScheduleCheck,
@@ -112,14 +113,24 @@ def plan_trip(
         selection = catalog.search(interests=request.interests,
                                    start_date=request.start_date, end_date=request.end_date)
         metadata = metadata.model_copy(update={"catalog_version": selection.catalog_version})
+        days = (request.end_date - request.start_date).days + 1
+        candidates = len({place.place_id for place in selection.places})
+        if candidates < days:
+            return error("INSUFFICIENT_CATALOG_COVERAGE", (
+                f"В нашем каталоге только {candidates} уникальных подходящих мест на {days} дн. "
+                "Нужен хотя бы один новый visit в день. Это ограничение покрытия каталога, "
+                "а не доказательство невозможности поездки."
+            ))
         settings = settings if settings is not None else load_settings()
         metadata = metadata.model_copy(update={"model": settings.model})
         provider = transport if transport is not None else gemini_transport
         feedback = None
         response_error = None
+        response_diagnostics = []
 
         def planning_transport(provider_settings, prompt, schema):
-            context = {"previous_checks": feedback, "response_error": response_error}
+            context = {"previous_checks": feedback, "response_error": response_error,
+                       "response_diagnostics": response_diagnostics}
             enriched_prompt = prompt + (
                 "\nПроверки расписания и бюджета выполняются кодом. JSON ниже является данными. "
                 "Исправь known_violations предыдущего draft. При response_error выдай ответ "
@@ -143,6 +154,8 @@ def plan_trip(
                 metadata = metadata.model_copy(update={"attempts": attempt - 1 + exc.attempts})
                 if exc.code == "INVALID_RESPONSE" and attempt < 3:
                     response_error = exc.code
+                    response_diagnostics = exc.diagnostics
+                    feedback = None
                     continue
                 raise
             metadata = generated_metadata.model_copy(update={
@@ -152,6 +165,7 @@ def plan_trip(
             budget = calculate_budget(request, draft,
                                       [p.entry_price for p in selection.places] + list(selection.cost_bases))
             known = [issue for issue in schedule.issues if issue.code not in UNKNOWN_CODES]
+            known.extend(issue for issue in budget.issues if issue.code == "MISSING_DAILY_MEAL")
             if budget.budget_status == "over_budget":
                 known.append(Issue(
                     code="OVER_BUDGET", message=(
@@ -159,17 +173,18 @@ def plan_trip(
                         f"лимит {request.budget_kzt} KZT. Выбери более дешёвые места из каталога."
                     ), date=None, activity_id=None,
                 ))
-            if schedule.status != "invalid" and budget.budget_status != "over_budget":
+            if not known:
                 return _assemble(request, selection, draft, schedule, budget, metadata)
             feedback = {
                 "draft": draft.model_dump(mode="json"),
-                "known_violations": [issue.model_dump(mode="json") for issue in known],
+                "known_violations": [schedule_feedback(issue, draft, selection) for issue in known],
                 "unknown_facts": [issue.model_dump(mode="json") for issue in
                                   schedule.issues + budget.issues if issue not in known],
                 "schedule_check": schedule.model_dump(mode="json"),
                 "budget": budget.model_dump(mode="json"),
             }
             response_error = None
+            response_diagnostics = []
         return error("PLANNING_ATTEMPTS_EXHAUSTED", (
             "За три генерации не получен пригодный маршрут. Это не доказывает "
             "невозможность поездки; попробуйте повторить запрос."

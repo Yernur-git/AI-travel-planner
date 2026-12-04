@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from src.catalog import CatalogSelection
-from src.catalog.catalog import WEEKDAYS
+from .availability import availability
 from src.contracts.models import Issue, PlanDraft, ScheduleCheck, TripRequest
 
 
@@ -92,19 +92,13 @@ def check_schedule(
                 duration = _minutes(activity.end_time) - _minutes(activity.start_time)
                 if duration < place.visit_duration_minutes:
                     report("VISIT_TOO_SHORT", f"На визит нужно минимум {place.visit_duration_minutes} мин. по оценке каталога.", day.date, aid)
-            hours = place.opening_hours
-            intervals = None if hours is None else hours.exceptions.get(
-                day.date, hours.weekly.get(WEEKDAYS[day.date.weekday()]))
+            hours = availability(place, day.date)
+            intervals = hours["allowed_intervals"]
             if intervals is None:
                 report("UNKNOWN_OPENING_HOURS", "Часы на эту дату неизвестны.", day.date, aid, unknown=True)
-            else:
-                # Adjacent intervals form continuous opening time; a lunch gap does not.
-                covered_until = activity.start_time
-                for interval in sorted(intervals, key=lambda item: item.start_time):
-                    if interval.start_time <= covered_until < interval.end_time:
-                        covered_until = interval.end_time
-                if covered_until < activity.end_time:
-                    report("OUTSIDE_OPENING_HOURS", "Активность не помещается в часы работы.", day.date, aid)
+            elif not any(interval["start_time"] <= activity.start_time < activity.end_time <= interval["end_time"]
+                         for interval in intervals):
+                report("OUTSIDE_OPENING_HOURS", "Активность не помещается в часы работы.", day.date, aid)
 
         pairs = [(a.activity_id, b.activity_id) for a, b in zip(day.activities, day.activities[1:])]
         supplied = [(t.from_activity_id, t.to_activity_id) for t in day.transfers]

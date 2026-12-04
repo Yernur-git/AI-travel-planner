@@ -1,0 +1,2 @@
+# Frozen hashes require exact bytes, including the original line endings.
+/eval/suite-v1/** -text whitespace=cr-at-eol
