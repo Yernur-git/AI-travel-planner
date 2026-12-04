@@ -1,0 +1,97 @@
+{
+  "run": "20261204T110421Z-ai-28195a46",
+  "completed": true,
+  "denominator": 10,
+  "full_success": 0,
+  "generations": 10,
+  "errors": [
+    {
+      "case_id": "q06",
+      "errors": [
+        "SERVICE_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "q09",
+      "errors": [
+        "SERVICE_UNAVAILABLE"
+      ]
+    },
+    {
+      "case_id": "q10",
+      "errors": [
+        "INSUFFICIENT_CATALOG_COVERAGE"
+      ]
+    }
+  ],
+  "statuses": {
+    "partial": 7,
+    "service_error": 3
+  },
+  "checks": {
+    "dates": {
+      "pass": 7,
+      "fail": 0,
+      "not_evaluated": 3
+    },
+    "known_hours": {
+      "pass": 6,
+      "fail": 0,
+      "unknown": 1,
+      "not_evaluated": 3
+    },
+    "budget": {
+      "within_budget": 0,
+      "over_budget": 0,
+      "unknown": 7,
+      "not_evaluated": 3
+    },
+    "source_links": {
+      "pass": 7,
+      "fail": 0,
+      "not_evaluated": 3
+    },
+    "arithmetic": {
+      "pass": 7,
+      "fail": 0,
+      "not_evaluated": 3
+    }
+  },
+  "human": {
+    "interests": {
+      "filled": 0,
+      "expected": 20,
+      "mean": null,
+      "complete": false,
+      "disagreements": []
+    },
+    "pace": {
+      "filled": 0,
+      "expected": 20,
+      "mean": null,
+      "complete": false,
+      "disagreements": []
+    }
+  },
+  "facts": {
+    "total": 57,
+    "supported": 0,
+    "pending": 57,
+    "unverifiable": 0,
+    "unsupported": 0,
+    "support_rate": 0.0,
+    "complete": false
+  },
+  "boundary_cases": {
+    "q09": {
+      "group": "low_budget_boundary",
+      "status": "service_error",
+      "refusal_correctness": "pending_manual_review"
+    },
+    "q10": {
+      "group": "catalog_uncertainty",
+      "status": "service_error",
+      "refusal_correctness": "pending_manual_review"
+    }
+  }
+}

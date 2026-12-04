@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.1-draft",
+  "status": "service_error",
+  "message": "В нашем каталоге только 1 уникальных подходящих мест на 3 дн. Нужен хотя бы один новый visit в день. Это ограничение покрытия каталога, а не доказательство невозможности поездки.",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-11-30",
+    "end_date": "2026-12-02",
+    "budget_kzt": 12000,
+    "interests": [
+      "food"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "itinerary": null,
+  "budget": null,
+  "schedule_check": null,
+  "sources": [],
+  "warnings": [],
+  "errors": [
+    {
+      "code": "INSUFFICIENT_CATALOG_COVERAGE",
+      "message": "В нашем каталоге только 1 уникальных подходящих мест на 3 дн. Нужен хотя бы один новый visit в день. Это ограничение покрытия каталога, а не доказательство невозможности поездки.",
+      "field": null,
+      "activity_id": null
+    }
+  ],
+  "metadata": {
+    "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+    "prompt_version": "gemini-trip-service-reliability-v3",
+    "model": null,
+    "attempts": 0,
+    "mode": "ai"
+  }
+}

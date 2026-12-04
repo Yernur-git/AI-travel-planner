@@ -1,0 +1,17 @@
+{
+  "id": "q05",
+  "group": "ordinary",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-02",
+    "budget_kzt": 10000,
+    "interests": [
+      "walking"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  }
+}

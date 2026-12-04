@@ -1,0 +1,421 @@
+{
+  "case_id": "q01",
+  "request": {
+    "schema_version": "1.1-draft",
+    "start_date": "2026-11-30",
+    "end_date": "2026-11-30",
+    "budget_kzt": 15000,
+    "interests": [
+      "culture"
+    ],
+    "city": "Almaty",
+    "currency": "KZT",
+    "travelers": 1,
+    "language": "ru"
+  },
+  "mode": "ai",
+  "catalog_version": "sha256:1ddb77f1a8afa48c2b773a158ec9db3c5c99c51e18adcca4afb3ab5e0fc57eae",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "gemini-trip-service-reliability-v3",
+  "status": "partial",
+  "errors": [],
+  "generations": 1,
+  "duration_seconds": 9.65700000000652,
+  "draft": {
+    "days": [
+      {
+        "date": "2026-11-30",
+        "activities": [
+          {
+            "start_time": "09:00",
+            "end_time": "10:30",
+            "activity_id": "visit-central-museum",
+            "kind": "visit",
+            "place_id": "almaty-central-museum",
+            "reason": "Выбрано по интересам: culture.",
+            "source_ids": [
+              "central-contacts",
+              "central-wikipedia"
+            ],
+            "cost_basis_ids": [
+              "almaty-central-museum-entry"
+            ]
+          },
+          {
+            "start_time": "10:30",
+            "end_time": "11:00",
+            "activity_id": "transfer-break-1",
+            "kind": "break",
+            "place_id": null,
+            "reason": "Перерыв.",
+            "source_ids": [],
+            "cost_basis_ids": []
+          },
+          {
+            "start_time": "11:00",
+            "end_time": "11:45",
+            "activity_id": "visit-central-mosque",
+            "kind": "visit",
+            "place_id": "almaty-central-mosque",
+            "reason": "Выбрано по интересам: culture.",
+            "source_ids": [
+              "central-mosque-tourism",
+              "central-mosque-hours"
+            ],
+            "cost_basis_ids": [
+              "almaty-central-mosque-entry"
+            ]
+          },
+          {
+            "start_time": "11:45",
+            "end_time": "12:30",
+            "activity_id": "meal-lunch",
+            "kind": "meal",
+            "place_id": null,
+            "reason": "Один приём пищи; полнота питания за день не подтверждена.",
+            "source_ids": [],
+            "cost_basis_ids": []
+          }
+        ],
+        "transfers": [
+          {
+            "from_activity_id": "visit-central-museum",
+            "to_activity_id": "transfer-break-1",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          },
+          {
+            "from_activity_id": "transfer-break-1",
+            "to_activity_id": "visit-central-mosque",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          },
+          {
+            "from_activity_id": "visit-central-mosque",
+            "to_activity_id": "meal-lunch",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          }
+        ]
+      }
+    ],
+    "assumptions": []
+  },
+  "schedule": {
+    "status": "unknown",
+    "issues": [
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "transfer-break-1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "visit-central-mosque"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "meal-lunch"
+      }
+    ]
+  },
+  "budget": {
+    "currency": "KZT",
+    "limit_kzt": 15000,
+    "items": [
+      {
+        "cost_item_id": "[\"2026-11-30\",\"entry\",[\"activity\",\"visit-central-museum\"],\"almaty-central-museum-entry\"]",
+        "date": "2026-11-30",
+        "activity_id": "visit-central-museum",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-central-museum-entry",
+        "quantity": 1,
+        "unit_amount_kzt": 1500,
+        "amount_kzt": 1500,
+        "kind": "published_price",
+        "source_ids": [
+          "central-tickets"
+        ],
+        "assumption": "Взрослый билет в основную экспозицию (залы 1–4); не тариф для иностранных граждан (5000 KZT во все залы). Категорию посетителя уточнить до расчёта; дополнительные залы и экскурсии не включены."
+      },
+      {
+        "cost_item_id": "[\"2026-11-30\",\"entry\",[\"activity\",\"visit-central-mosque\"],\"almaty-central-mosque-entry\"]",
+        "date": "2026-11-30",
+        "activity_id": "visit-central-mosque",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "entry",
+        "basis_id": "almaty-central-mosque-entry",
+        "quantity": 1,
+        "unit_amount_kzt": 0,
+        "amount_kzt": 0,
+        "kind": "published_price",
+        "source_ids": [
+          "central-mosque-tourism"
+        ],
+        "assumption": "Бесплатный вход по туристическому порталу; доступ посетителей зависит от молитв и правил одежды, экскурсии/пожертвования не включены."
+      },
+      {
+        "cost_item_id": "[\"2026-11-30\",\"food\",[\"activity\",\"meal-lunch\"],\"missing:[\\\"food\\\",\\\"2026-11-30\\\",\\\"meal-lunch\\\"]\"]",
+        "date": "2026-11-30",
+        "activity_id": "meal-lunch",
+        "from_activity_id": null,
+        "to_activity_id": null,
+        "category": "food",
+        "basis_id": "missing:[\"food\",\"2026-11-30\",\"meal-lunch\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-11-30\",\"transport\",[\"transfer\",\"visit-central-museum\",\"transfer-break-1\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"visit-central-museum\\\",\\\"transfer-break-1\\\"]\"]",
+        "date": "2026-11-30",
+        "activity_id": null,
+        "from_activity_id": "visit-central-museum",
+        "to_activity_id": "transfer-break-1",
+        "category": "transport",
+        "basis_id": "missing:[\"transport\",\"2026-11-30\",\"visit-central-museum\",\"transfer-break-1\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-11-30\",\"transport\",[\"transfer\",\"transfer-break-1\",\"visit-central-mosque\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"transfer-break-1\\\",\\\"visit-central-mosque\\\"]\"]",
+        "date": "2026-11-30",
+        "activity_id": null,
+        "from_activity_id": "transfer-break-1",
+        "to_activity_id": "visit-central-mosque",
+        "category": "transport",
+        "basis_id": "missing:[\"transport\",\"2026-11-30\",\"transfer-break-1\",\"visit-central-mosque\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      },
+      {
+        "cost_item_id": "[\"2026-11-30\",\"transport\",[\"transfer\",\"visit-central-mosque\",\"meal-lunch\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"visit-central-mosque\\\",\\\"meal-lunch\\\"]\"]",
+        "date": "2026-11-30",
+        "activity_id": null,
+        "from_activity_id": "visit-central-mosque",
+        "to_activity_id": "meal-lunch",
+        "category": "transport",
+        "basis_id": "missing:[\"transport\",\"2026-11-30\",\"visit-central-mosque\",\"meal-lunch\"]",
+        "quantity": 1,
+        "unit_amount_kzt": null,
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": null
+      }
+    ],
+    "known_subtotal_kzt": 1500,
+    "unknown_cost_item_ids": [
+      "[\"2026-11-30\",\"food\",[\"activity\",\"meal-lunch\"],\"missing:[\\\"food\\\",\\\"2026-11-30\\\",\\\"meal-lunch\\\"]\"]",
+      "[\"2026-11-30\",\"transport\",[\"transfer\",\"visit-central-museum\",\"transfer-break-1\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"visit-central-museum\\\",\\\"transfer-break-1\\\"]\"]",
+      "[\"2026-11-30\",\"transport\",[\"transfer\",\"transfer-break-1\",\"visit-central-mosque\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"transfer-break-1\\\",\\\"visit-central-mosque\\\"]\"]",
+      "[\"2026-11-30\",\"transport\",[\"transfer\",\"visit-central-mosque\",\"meal-lunch\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"visit-central-mosque\\\",\\\"meal-lunch\\\"]\"]"
+    ],
+    "total_estimate_kzt": null,
+    "budget_status": "unknown",
+    "remaining_kzt": null,
+    "issues": [
+      {
+        "code": "MISSING_COST",
+        "message": "food cost is missing for meal-lunch.",
+        "date": "2026-11-30",
+        "activity_id": "meal-lunch"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for visit-central-museum -> transfer-break-1.",
+        "date": "2026-11-30",
+        "activity_id": "visit-central-museum"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for transfer-break-1 -> visit-central-mosque.",
+        "date": "2026-11-30",
+        "activity_id": "transfer-break-1"
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for visit-central-mosque -> meal-lunch.",
+        "date": "2026-11-30",
+        "activity_id": "visit-central-mosque"
+      }
+    ]
+  },
+  "daily_costs": [
+    {
+      "date": "2026-11-30",
+      "known_subtotal_kzt": 1500,
+      "total_estimate_kzt": null
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "central-contacts",
+      "url": "https://csmrk.kz/category/contacts",
+      "title": "Байланыс",
+      "publisher": "Национальный центральный музей РК",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "name",
+          "value": "Қазақстан Республикасы Ұлттық орталық музейі"
+        },
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "address",
+          "value": "Алматы, микрорайон Самал-1, 44"
+        },
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "opening_hours",
+          "value": "09:00–18:00; вторник — выходной. Касса до 17:30."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-tickets",
+      "url": "https://csmrk.kz/tickets",
+      "title": "Музейге кіру құны",
+      "publisher": "Национальный центральный музей РК",
+      "checked_at": "2026-11-26T22:24:52+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-museum-entry",
+          "field": "amount_kzt",
+          "value": "1500; взрослые, основная экспозиция, залы 1–4. Для иностранных граждан отдельный билет 5000 KZT во все залы без экскурсовода."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Central_State_Museum_of_Kazakhstan",
+      "title": "Central State Museum of Kazakhstan",
+      "publisher": "Wikipedia contributors",
+      "checked_at": "2026-11-16T22:53:58+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-museum",
+          "field": "coordinates",
+          "value": "43°14′09″ N, 76°57′03″ E / 43.23583, 76.95083"
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-mosque-tourism",
+      "url": "https://kazakhstan.travel/ru/attractions/415",
+      "title": "Центральная мечеть Алматы",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "name",
+          "value": "Центральная мечеть Алматы"
+        },
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "address",
+          "value": "Алматы, ул. Пушкина, 16"
+        },
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "reported_coordinates",
+          "value": "43.26810, 76.95280; другая карточка того же объекта указывает 43.26831, 76.95324. Точка входа не проверена, coordinates=null."
+        },
+        {
+          "entity_id": "almaty-central-mosque-entry",
+          "field": "amount_kzt",
+          "value": "Посещение бесплатно; действующая мечеть, туристический вход и доступ к залам уточнять с учётом молитв."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    },
+    {
+      "source_id": "central-mosque-hours",
+      "url": "https://kazakhstan.travel/ru/attractions/492",
+      "title": "Алматинская центральная городская мечеть",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-11-26T22:32:17+05:00",
+      "supports": [
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "opening_hours",
+          "value": "Ежедневно 05:00–22:00. Это часы объекта, не отдельное разрешение туристу посещать все помещения во время молитв."
+        },
+        {
+          "entity_id": "almaty-central-mosque",
+          "field": "reported_coordinates",
+          "value": "43.26831, 76.95324; отличается от карточки 415; отдельным новым местом не считается."
+        }
+      ],
+      "published_at": null,
+      "valid_until": null
+    }
+  ],
+  "checks": {
+    "dates": "pass",
+    "known_hours": "pass",
+    "unknown_hours": [],
+    "unknown_transfers": [
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "transfer-break-1"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "visit-central-mosque"
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+        "date": "2026-11-30",
+        "activity_id": "meal-lunch"
+      }
+    ],
+    "schedule": "unknown",
+    "budget": "unknown",
+    "unknown_costs": [
+      "[\"2026-11-30\",\"food\",[\"activity\",\"meal-lunch\"],\"missing:[\\\"food\\\",\\\"2026-11-30\\\",\\\"meal-lunch\\\"]\"]",
+      "[\"2026-11-30\",\"transport\",[\"transfer\",\"visit-central-museum\",\"transfer-break-1\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"visit-central-museum\\\",\\\"transfer-break-1\\\"]\"]",
+      "[\"2026-11-30\",\"transport\",[\"transfer\",\"transfer-break-1\",\"visit-central-mosque\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"transfer-break-1\\\",\\\"visit-central-mosque\\\"]\"]",
+      "[\"2026-11-30\",\"transport\",[\"transfer\",\"visit-central-mosque\",\"meal-lunch\"],\"missing:[\\\"transport\\\",\\\"2026-11-30\\\",\\\"visit-central-mosque\\\",\\\"meal-lunch\\\"]\"]"
+    ],
+    "source_links": "pass",
+    "arithmetic": "pass",
+    "full_success": false
+  }
+}
