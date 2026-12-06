@@ -1,0 +1,1360 @@
+{
+  "schema_version": "1",
+  "sources": [
+    {
+      "source_id": "details-kasteev-museum",
+      "url": "https://kazakhstan.travel/ru/attractions/413",
+      "title": "Музей искусств им. А. Кастеева",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-kasteev-museum",
+          "fields": [
+            "description",
+            "highlights"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. "
+        }
+      ]
+    },
+    {
+      "source_id": "details-botanical-garden",
+      "url": "https://botsad.kz/ru",
+      "title": "Главный Ботанический сад",
+      "publisher": "Институт ботаники и фитоинтродукции",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-botanical-garden",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website",
+            "notes",
+            "social_links"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. Посещение коллекций зависит от сезона и доступа; описание не подтверждает открытость в выбранную дату. Принадлежность сайта подтверждается страницей самого учреждения/оператора. В HTML официальной страницы проверены прямые исходящие ссылки на аккаунты: https://www.instagram.com/botsadkz/, https://www.facebook.com/botsadkz."
+        }
+      ]
+    },
+    {
+      "source_id": "details-ykhlas-museum",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-yhlasa",
+      "title": "Музей народных музыкальных инструментов им.Ыхласа",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-ykhlas-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-panfilov-park",
+      "url": "https://visitalmaty.kz/activity/park-im-28-gvardejczev-panfilovczev/",
+      "title": "Парк имени 28 гвардейцев-панфиловцев",
+      "publisher": "Visit Almaty",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-panfilov-park",
+          "fields": [
+            "description",
+            "highlights"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. "
+        }
+      ]
+    },
+    {
+      "source_id": "details-central-museum",
+      "url": "https://csmrk.kz/category/contacts",
+      "title": "Байланыс",
+      "publisher": "Национальный центральный музей РК",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-central-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-city-museum",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-almaty",
+      "title": "Музей Алматы",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-city-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-kunayev-museum",
+      "url": "https://almatymuseums.kz/muzei-kunaeva",
+      "title": "Музей Д.А.Кунаева",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-kunayev-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-kunayev-apartment",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-kvartiry-kunaeva",
+      "title": "Мемориальная музей-квартира Д.А. Кунаева",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-kunayev-apartment",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-tlendiev-museum",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-tlendieva",
+      "title": "Мемориальный музей Н.Тлендиева",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-tlendiev-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website",
+            "notes"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. Адрес остаётся неизвестным: основная карточка указывает Кунаева, 96, контактный блок — Тулебаева, 117. Противоречие не разрешено. Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-musrepov-museum",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-musrepova",
+      "title": "Литературно-мемориальный музей Г. Мусрепова",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-musrepov-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website",
+            "notes"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. Адрес остаётся неизвестным: на одной странице указаны Тулебаева, 125 и Тулебаева, 130. Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-baitursynuly-museum",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-baytursynova",
+      "title": "Дом-музей Ахмета Байтурсынулы",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-baitursynuly-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-traditional-music-center",
+      "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-multimediynogo-centra",
+      "title": "Мультимедийный центр традиционной музыки",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-traditional-music-center",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-observatorium",
+      "url": "https://almatymuseums.kz/muzey-observatorium",
+      "title": "Музей «Observatorium»",
+      "publisher": "Объединение музеев города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-observatorium",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website",
+            "notes"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. Адрес остаётся неизвестным: основная карточка указывает Сейфуллина, 599Б, контактный блок — Достык, 44. Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-museum-of-arts",
+      "url": "https://www.almaty.art/ru/visit-and-tickets",
+      "title": "Almaty Museum of Arts: посетителям",
+      "publisher": "Almaty Museum of Arts",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-museum-of-arts",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website",
+            "social_links"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора. В HTML официальной страницы проверены прямые исходящие ссылки на аккаунты: https://www.instagram.com/almatymuseumofarts/."
+        }
+      ]
+    },
+    {
+      "source_id": "details-zoo",
+      "url": "https://almaty.citypass.kz/ru/attractions/almatinskiy-zoopark",
+      "title": "Алматинский Зоопарк",
+      "publisher": "CityPass",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-zoo",
+          "fields": [
+            "description",
+            "highlights"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. "
+        }
+      ]
+    },
+    {
+      "source_id": "details-green-bazaar",
+      "url": "https://kazakhstan.travel/ru/attractions/404",
+      "title": "Зелёный базар",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-green-bazaar",
+          "fields": [
+            "description",
+            "highlights"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. "
+        }
+      ]
+    },
+    {
+      "source_id": "details-kok-tobe",
+      "url": "https://koktobe.com/public/operating-mode",
+      "title": "Кок-Тобе: режим работы",
+      "publisher": "Кок-Тобе",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-kok-tobe",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website",
+            "notes"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. Адрес каталога относится к одному из способов доступа. Описание не включает подъём и развлечения в стоимость входа. Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-central-park",
+      "url": "https://almatycentralpark.kz/",
+      "title": "Центральный парк отдыха города Алматы",
+      "publisher": "Центральный парк отдыха города Алматы",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-central-park",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website",
+            "notes",
+            "social_links"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. Свободный доступ к территории не означает бесплатность аттракционов. Принадлежность сайта подтверждается страницей самого учреждения/оператора. В HTML официальной страницы проверены прямые исходящие ссылки на аккаунты: https://www.instagram.com/almatycentralpark?r=nametag."
+        }
+      ]
+    },
+    {
+      "source_id": "details-ascension-cathedral",
+      "url": "https://kazakhstan.travel/ru/attractions/403",
+      "title": "Вознесенский кафедральный собор",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-ascension-cathedral",
+          "fields": [
+            "description",
+            "highlights",
+            "notes"
+          ],
+          "evidence": "Описание и объекты осмотра — раздел «О месте». Конфликт координат сохранён в исходных Source: ascension-tourism, ascension-wikipedia."
+        }
+      ]
+    },
+    {
+      "source_id": "details-central-mosque",
+      "url": "https://kazakhstan.travel/ru/attractions/415",
+      "title": "Центральная мечеть Алматы",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-central-mosque",
+          "fields": [
+            "description",
+            "highlights",
+            "notes"
+          ],
+          "evidence": "Описание и объекты осмотра — раздел «О месте». Конфликт координат сохранён в исходных Source: central-mosque-tourism, central-mosque-hours."
+        }
+      ]
+    },
+    {
+      "source_id": "details-independence-monument",
+      "url": "https://kazakhstan.travel/ru/attractions/411",
+      "title": "Монумент независимости",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-independence-monument",
+          "fields": [
+            "description",
+            "highlights"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. "
+        }
+      ]
+    },
+    {
+      "source_id": "details-arbat",
+      "url": "https://sxodim.com/almaty/place/almatinskij-arbat",
+      "title": "Алматинский Арбат",
+      "publisher": "Sxodim",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-arbat",
+          "fields": [
+            "description",
+            "highlights"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ. "
+        }
+      ]
+    },
+    {
+      "source_id": "details-archaeology-museum",
+      "url": "https://gylymordasy.gov.kz/ru/museum/muzey-arkheologii/",
+      "title": "Музей археологии",
+      "publisher": "РГП «Ғылым ордасы»",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-archaeology-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-rare-books-museum",
+      "url": "https://gylymordasy.gov.kz/ru/museum/muzey-redkikh-knig/",
+      "title": "Музей редких книг",
+      "publisher": "РГП «Ғылым ордасы»",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-rare-books-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитано описание объекта и экспозиции на странице; текст карточки — краткий пересказ.  Принадлежность сайта подтверждается страницей самого учреждения/оператора."
+        }
+      ]
+    },
+    {
+      "source_id": "details-nature-museum",
+      "url": "https://gylymordasy.gov.kz/ru/museum/muzey-prirody/",
+      "title": "Музей природы",
+      "publisher": "РГП «Ғылым ордасы»",
+      "checked_at": "2026-12-07T01:45:56+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-nature-museum",
+          "fields": [
+            "description",
+            "highlights",
+            "official_website"
+          ],
+          "evidence": "Прочитан весь раздел «Новый этап»: после утраты старых диорам в 2006 году созданы новые напольные диорамы, в том числе «Лес-степь», «Пустыня» и «Водный ландшафт»; описаны палеонтологические и зоологические экспонаты."
+        }
+      ]
+    },
+    {
+      "source_id": "details-central-exhibition",
+      "url": "https://csmrk.kz/category/hall-of-archaeology-and-paleontology",
+      "title": "Палеонтология және Археология залы",
+      "publisher": "Национальный центральный музей",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-central-museum",
+          "fields": [
+            "description",
+            "highlights"
+          ],
+          "evidence": "Прочитано описание зала: палеонтологические материалы и археологические эпохи от каменного века до Средневековья."
+        }
+      ]
+    },
+    {
+      "source_id": "details-ama-about",
+      "url": "https://www.almaty.art/ru/museum/history-and-vision",
+      "title": "О нас",
+      "publisher": "Almaty Museum of Arts",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-museum-of-arts",
+          "fields": [
+            "description",
+            "highlights"
+          ],
+          "evidence": "Прочитан раздел о миссии: музей показывает и изучает искусство Казахстана и Центральной Азии в мировом контексте."
+        }
+      ]
+    },
+    {
+      "source_id": "details-kok-about",
+      "url": "https://koktobe.com/public/o-nas",
+      "title": "Парк отдыха «Кок Тобе»",
+      "publisher": "Кок-Тобе",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-kok-tobe",
+          "fields": [
+            "description",
+            "highlights"
+          ],
+          "evidence": "Прочитано описание парка на горе, видов на город, прогулочных зон и подъёма."
+        }
+      ]
+    },
+    {
+      "source_id": "details-ama-steppe",
+      "url": "https://the-steppe.com/novosti/chto-ezmyeneelos-za-pyerviyi-godrabotialma",
+      "title": "Что изменилось за первый год работы Almaty Museum of Arts",
+      "publisher": "STEPPE",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-museum-of-arts",
+          "fields": [
+            "reviews"
+          ],
+          "evidence": "Прочитан текст: итоги первого года, выставки и планы; внизу автор Анастасия Пустовалова, на странице дата 12 сентября 2026."
+        }
+      ]
+    },
+    {
+      "source_id": "details-photo-ascension-cathedral",
+      "url": "https://commons.wikimedia.org/wiki/File:AscensionCathedralAlmaty002.jpg",
+      "title": "AscensionCathedralAlmaty002.jpg",
+      "publisher": "Wikimedia Commons / Kefi",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-ascension-cathedral",
+          "fields": [
+            "photo"
+          ],
+          "evidence": "Проверены страница конкретного файла, авторство, дата съёмки, собственная работа автора и лицензия. Описание файла прямо называет Вознесенский собор в Алматы."
+        }
+      ]
+    },
+    {
+      "source_id": "details-photo-central-museum",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_of_Museum.jpg",
+      "title": "Entrance_of_Museum.jpg",
+      "publisher": "Wikimedia Commons / Davide Mauro",
+      "checked_at": "2026-12-07T01:42:15+05:00",
+      "supports": [
+        {
+          "place_id": "almaty-central-museum",
+          "fields": [
+            "photo"
+          ],
+          "evidence": "Проверены страница конкретного файла, авторство, дата съёмки, собственная работа автора и лицензия. Привязка к Центральному музею Казахстана подтверждена категорией файла и использованием в статье Central State Museum of Kazakhstan."
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "place_id": "almaty-kasteev-museum",
+      "description": "Художественный музей с казахстанской живописью, графикой и декоративно-прикладным искусством, а также зарубежными собраниями.",
+      "highlights": [
+        "Сопоставить казахское декоративное искусство и живопись",
+        "Посмотреть произведения русского, западноевропейского и восточного искусства"
+      ],
+      "official_website": null,
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-kasteev-museum"
+        ],
+        "highlights": [
+          "details-kasteev-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-botanical-garden",
+      "description": "Научный ботанический сад с коллекциями растений Казахстана и других регионов мира. Подходит для прогулки с вниманием к разнообразию растений.",
+      "highlights": [
+        "Сравнить коллекции флоры Казахстана и Восточной Азии",
+        "Посмотреть растения Европы, Кавказа и Северной Америки"
+      ],
+      "official_website": {
+        "url": "https://botsad.kz/ru",
+        "source_ids": [
+          "details-botanical-garden"
+        ]
+      },
+      "social_links": [
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/botsadkz/",
+          "source_ids": [
+            "details-botanical-garden"
+          ],
+          "ownership_evidence": "Прямая ссылка в HTML официальной страницы, указанной в source_ids.",
+          "access_note": "Принадлежность проверена по официальному сайту; содержимое и доступность аккаунта не проверены. Вход и обход ограничений не выполнялись."
+        },
+        {
+          "platform": "Facebook",
+          "url": "https://www.facebook.com/botsadkz",
+          "source_ids": [
+            "details-botanical-garden"
+          ],
+          "ownership_evidence": "Прямая ссылка в HTML официальной страницы, указанной в source_ids.",
+          "access_note": "Принадлежность проверена по официальному сайту; содержимое и доступность аккаунта не проверены. Вход и обход ограничений не выполнялись."
+        }
+      ],
+      "reviews": [],
+      "photo": null,
+      "notes": [
+        "Посещение коллекций зависит от сезона и доступа; описание не подтверждает открытость в выбранную дату."
+      ],
+      "field_source_ids": {
+        "description": [
+          "details-botanical-garden"
+        ],
+        "highlights": [
+          "details-botanical-garden"
+        ],
+        "official_website": [
+          "details-botanical-garden"
+        ],
+        "notes": [
+          "details-botanical-garden"
+        ],
+        "social_links": [
+          "details-botanical-garden"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-ykhlas-museum",
+      "description": "Музей казахских народных инструментов и инструментов других народов. Экспозиция знакомит с разными способами извлечения звука и формами инструментов.",
+      "highlights": [
+        "Рассмотреть домбры, кобызы и сыбызгы",
+        "Найти желбуаз, адырну и шертер"
+      ],
+      "official_website": {
+        "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-yhlasa",
+        "source_ids": [
+          "details-ykhlas-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-ykhlas-museum"
+        ],
+        "highlights": [
+          "details-ykhlas-museum"
+        ],
+        "official_website": [
+          "details-ykhlas-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-panfilov-park",
+      "description": "Городской парк с прогулочными аллеями и воинскими мемориалами. Здесь можно совместить прогулку и знакомство с памятниками памяти войны.",
+      "highlights": [
+        "Пройти по аллеям парка",
+        "Посмотреть воинский мемориал и Вечный огонь"
+      ],
+      "official_website": null,
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-panfilov-park"
+        ],
+        "highlights": [
+          "details-panfilov-park"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-central-museum",
+      "description": "Музей истории и культуры Казахстана с разделами археологии, палеонтологии и исторической этнографии.",
+      "highlights": [
+        "Посмотреть палеонтологические находки",
+        "Проследить археологические эпохи от каменного века до Средневековья"
+      ],
+      "official_website": {
+        "url": "https://csmrk.kz/category/contacts",
+        "source_ids": [
+          "details-central-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Entrance_of_Museum.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Entrance_of_Museum.jpg",
+        "source_ids": [
+          "details-photo-central-museum"
+        ],
+        "author": "Davide Mauro",
+        "author_url": "https://commons.wikimedia.org/wiki/User:Codas",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Davide Mauro — Entrance_of_Museum.jpg — CC BY-SA 4.0, Wikimedia Commons. Без изменений.",
+        "alt": "Вход в Центральный государственный музей Казахстана в Алматы",
+        "taken_on": "2019-09-15",
+        "changes": "Без изменений; файл не скачивался и не редактировался.",
+        "usage_requirements": "Указать автора, страницу файла, ссылку на лицензию и внесённые изменения. При адаптации распространять производное изображение под той же или совместимой лицензией."
+      },
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-central-exhibition"
+        ],
+        "highlights": [
+          "details-central-exhibition"
+        ],
+        "official_website": [
+          "details-central-museum"
+        ],
+        "photo": [
+          "details-photo-central-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-city-museum",
+      "description": "Музей истории Алматы и региона Жетысу. Экспозиция соединяет археологические предметы, этнографию, городской быт, фотографии и документы.",
+      "highlights": [
+        "Сравнить предметы быта разных эпох",
+        "Проследить историю города по фотографиям и документам"
+      ],
+      "official_website": {
+        "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-almaty",
+        "source_ids": [
+          "details-city-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-city-museum"
+        ],
+        "highlights": [
+          "details-city-museum"
+        ],
+        "official_website": [
+          "details-city-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-kunayev-museum",
+      "description": "Биографическая экспозиция о Динмухамеде Кунаеве на основе воспоминаний, архивных документов и личных предметов. Это отдельная запись от мемориальной квартиры.",
+      "highlights": [
+        "Посмотреть документы и материалы о жизни Кунаева",
+        "Ознакомиться с видеоматериалами о его научной и дипломатической деятельности"
+      ],
+      "official_website": {
+        "url": "https://almatymuseums.kz/muzei-kunaeva",
+        "source_ids": [
+          "details-kunayev-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-kunayev-museum"
+        ],
+        "highlights": [
+          "details-kunayev-museum"
+        ],
+        "official_website": [
+          "details-kunayev-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-kunayev-apartment",
+      "description": "Мемориальная квартира Кунаева с сохранённой домашней обстановкой и личными вещами. Здесь акцент на повседневной жизни, а не на общей биографической экспозиции соседнего музея.",
+      "highlights": [
+        "Рассмотреть кабинет и библиотеку",
+        "Посмотреть посуду для приёма гостей и коллекцию зажигалок"
+      ],
+      "official_website": {
+        "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-kvartiry-kunaeva",
+        "source_ids": [
+          "details-kunayev-apartment"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-kunayev-apartment"
+        ],
+        "highlights": [
+          "details-kunayev-apartment"
+        ],
+        "official_website": [
+          "details-kunayev-apartment"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-tlendiev-museum",
+      "description": "Мемориальный музей композитора Нургисы Тлендиева в доме, где он жил с семьёй. В экспозиции представлены личные вещи и музыкальные инструменты.",
+      "highlights": [
+        "Посмотреть «Дарига-домбыру»",
+        "Рассмотреть рояль, пианино и личные предметы композитора"
+      ],
+      "official_website": {
+        "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-tlendieva",
+        "source_ids": [
+          "details-tlendiev-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [
+        "Адрес остаётся неизвестным: основная карточка указывает Кунаева, 96, контактный блок — Тулебаева, 117. Противоречие не разрешено."
+      ],
+      "field_source_ids": {
+        "description": [
+          "details-tlendiev-museum"
+        ],
+        "highlights": [
+          "details-tlendiev-museum"
+        ],
+        "official_website": [
+          "details-tlendiev-museum"
+        ],
+        "notes": [
+          "details-tlendiev-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-musrepov-museum",
+      "description": "Литературная и мемориальная экспозиция о Габите Мусрепове в доме, где писатель жил и работал.",
+      "highlights": [
+        "Познакомиться с материалами о жизни и творчестве писателя",
+        "Посмотреть фрагменты спектаклей и фильмов по его пьесам и сценариям в мини-кинозале"
+      ],
+      "official_website": {
+        "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-musrepova",
+        "source_ids": [
+          "details-musrepov-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [
+        "Адрес остаётся неизвестным: на одной странице указаны Тулебаева, 125 и Тулебаева, 130."
+      ],
+      "field_source_ids": {
+        "description": [
+          "details-musrepov-museum"
+        ],
+        "highlights": [
+          "details-musrepov-museum"
+        ],
+        "official_website": [
+          "details-musrepov-museum"
+        ],
+        "notes": [
+          "details-musrepov-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-baitursynuly-museum",
+      "description": "Дом-музей, посвящённый наследию Ахмета Байтурсынулы: его просветительской, общественной и государственной деятельности.",
+      "highlights": [
+        "Посмотреть материалы о просветительской работе Байтурсынулы",
+        "Познакомиться с документальным наследием общественного деятеля"
+      ],
+      "official_website": {
+        "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-baytursynova",
+        "source_ids": [
+          "details-baitursynuly-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-baitursynuly-museum"
+        ],
+        "highlights": [
+          "details-baitursynuly-museum"
+        ],
+        "official_website": [
+          "details-baitursynuly-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-traditional-music-center",
+      "description": "Центр знакомит с традиционной музыкой Казахстана через инструменты известных исполнителей и четыре региональные музыкальные школы.",
+      "highlights": [
+        "Сравнить традиции Жетысу, Арки, Западного и Южного Казахстана",
+        "Рассмотреть инструменты деятелей казахского искусства"
+      ],
+      "official_website": {
+        "url": "https://almatymuseums.kz/vnutrennyaya-muzeya-multimediynogo-centra",
+        "source_ids": [
+          "details-traditional-music-center"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-traditional-music-center"
+        ],
+        "highlights": [
+          "details-traditional-music-center"
+        ],
+        "official_website": [
+          "details-traditional-music-center"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-observatorium",
+      "description": "Музей истории астрономии и освоения космоса в Казахстане. Тематические залы используют интерактивные и мультимедийные средства.",
+      "highlights": [
+        "Проследить путь от традиционных представлений о Вселенной к космическим исследованиям",
+        "Познакомиться с астрономией через интерактивную экспозицию"
+      ],
+      "official_website": {
+        "url": "https://almatymuseums.kz/muzey-observatorium",
+        "source_ids": [
+          "details-observatorium"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [
+        "Адрес остаётся неизвестным: основная карточка указывает Сейфуллина, 599Б, контактный блок — Достык, 44."
+      ],
+      "field_source_ids": {
+        "description": [
+          "details-observatorium"
+        ],
+        "highlights": [
+          "details-observatorium"
+        ],
+        "official_website": [
+          "details-observatorium"
+        ],
+        "notes": [
+          "details-observatorium"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-museum-of-arts",
+      "description": "Частный музей современного искусства Казахстана и Центральной Азии в диалоге с мировым искусством. Программа выставок меняется.",
+      "highlights": [
+        "Посмотреть искусство Казахстана и Центральной Азии",
+        "Перед посещением выбрать выставку по актуальной программе музея"
+      ],
+      "official_website": {
+        "url": "https://www.almaty.art/ru/visit-and-tickets",
+        "source_ids": [
+          "details-museum-of-arts"
+        ]
+      },
+      "social_links": [
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/almatymuseumofarts/",
+          "source_ids": [
+            "details-museum-of-arts"
+          ],
+          "ownership_evidence": "Прямая ссылка в HTML официальной страницы, указанной в source_ids.",
+          "access_note": "Принадлежность проверена по официальному сайту; содержимое и доступность аккаунта не проверены. Вход и обход ограничений не выполнялись."
+        }
+      ],
+      "reviews": [
+        {
+          "url": "https://the-steppe.com/novosti/chto-ezmyeneelos-za-pyerviyi-godrabotialma",
+          "source_ids": [
+            "details-ama-steppe"
+          ],
+          "title": "Что изменилось за первый год работы Almaty Museum of Arts",
+          "author": "Анастасия Пустовалова",
+          "published_on": "2026-09-12",
+          "kind": "article",
+          "summary": "Редакционный обзор первого года работы и выставочной программы музея. Описанные события и планы относятся к дате публикации.",
+          "content_checked": "Прочитан основной текст статьи и проверены подпись автора и дата. Внешний редакционный материал, не текущая афиша и не источник цен или часов."
+        }
+      ],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-ama-about"
+        ],
+        "highlights": [
+          "details-ama-about"
+        ],
+        "official_website": [
+          "details-museum-of-arts"
+        ],
+        "social_links": [
+          "details-museum-of-arts"
+        ],
+        "reviews": [
+          "details-ama-steppe"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-zoo",
+      "description": "Зоопарк с отдельными экспозициями птиц, копытных, хищных млекопитающих и приматов, а также аквариумом и экзотариумом.",
+      "highlights": [
+        "Сравнить экспозиции птиц и млекопитающих",
+        "Посмотреть аквариум и экзотариум, уточнив доступ на день визита"
+      ],
+      "official_website": null,
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-zoo"
+        ],
+        "highlights": [
+          "details-zoo"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-green-bazaar",
+      "description": "Городской рынок с рядами фруктов, овощей, специй, сухофруктов и традиционных продуктов. Ассортимент и покупки зависят от конкретных продавцов.",
+      "highlights": [
+        "Рассмотреть ряды специй и сухофруктов",
+        "Познакомиться с ассортиментом местных молочных и мясных продуктов"
+      ],
+      "official_website": null,
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-green-bazaar"
+        ],
+        "highlights": [
+          "details-green-bazaar"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-kok-tobe",
+      "description": "Парк на горе Кок-Тобе с видами на город, прогулочными зонами и развлечениями. Способ подъёма и услуги требуют отдельного выбора.",
+      "highlights": [
+        "Посмотреть на Алматы с горы",
+        "Прогуляться по территории парка"
+      ],
+      "official_website": {
+        "url": "https://koktobe.com/public/operating-mode",
+        "source_ids": [
+          "details-kok-tobe"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [
+        "Адрес каталога относится к одному из способов доступа. Описание не включает подъём и развлечения в стоимость входа."
+      ],
+      "field_source_ids": {
+        "description": [
+          "details-kok-about"
+        ],
+        "highlights": [
+          "details-kok-about"
+        ],
+        "official_website": [
+          "details-kok-tobe"
+        ],
+        "notes": [
+          "details-kok-tobe"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-central-park",
+      "description": "Городской парк с озером, прогулочными зонами, фонтанами и аттракционами. Доступность отдельных развлечений зависит от условий работы.",
+      "highlights": [
+        "Пройти к озеру и фонтанам",
+        "Выбрать прогулку или отдельную зону аттракционов"
+      ],
+      "official_website": {
+        "url": "https://almatycentralpark.kz/",
+        "source_ids": [
+          "details-central-park"
+        ]
+      },
+      "social_links": [
+        {
+          "platform": "Instagram",
+          "url": "https://www.instagram.com/almatycentralpark?r=nametag",
+          "source_ids": [
+            "details-central-park"
+          ],
+          "ownership_evidence": "Прямая ссылка в HTML официальной страницы, указанной в source_ids.",
+          "access_note": "Принадлежность проверена по официальному сайту; содержимое и доступность аккаунта не проверены. Вход и обход ограничений не выполнялись."
+        }
+      ],
+      "reviews": [],
+      "photo": null,
+      "notes": [
+        "Свободный доступ к территории не означает бесплатность аттракционов."
+      ],
+      "field_source_ids": {
+        "description": [
+          "details-central-park"
+        ],
+        "highlights": [
+          "details-central-park"
+        ],
+        "official_website": [
+          "details-central-park"
+        ],
+        "notes": [
+          "details-central-park"
+        ],
+        "social_links": [
+          "details-central-park"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-ascension-cathedral",
+      "description": "Действующий православный собор начала XX века в парке Панфиловцев. Деревянное здание сохранилось после землетрясения 1911 года.",
+      "highlights": [
+        "Рассмотреть деревянную архитектуру и фасады",
+        "Совместить осмотр здания с прогулкой по парку"
+      ],
+      "official_website": null,
+      "social_links": [],
+      "reviews": [],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/AscensionCathedralAlmaty002.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:AscensionCathedralAlmaty002.jpg",
+        "source_ids": [
+          "details-photo-ascension-cathedral"
+        ],
+        "author": "Kefi",
+        "author_url": "https://commons.wikimedia.org/wiki/User:Kefi",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attribution": "Kefi — AscensionCathedralAlmaty002.jpg — CC0 1.0, Wikimedia Commons. Без изменений.",
+        "alt": "Вознесенский собор в Алматы зимой",
+        "taken_on": "2005-12-17",
+        "changes": "Без изменений; файл не скачивался и не редактировался.",
+        "usage_requirements": "Атрибуция по CC0 не обязательна; сохраняем автора и ссылку на происхождение."
+      },
+      "notes": [
+        "Координаты в каталоге неизвестны из-за расхождения источников. Координаты съёмки фотографии не являются координатами входа."
+      ],
+      "field_source_ids": {
+        "description": [
+          "details-ascension-cathedral"
+        ],
+        "highlights": [
+          "details-ascension-cathedral"
+        ],
+        "notes": [
+          "details-ascension-cathedral"
+        ],
+        "photo": [
+          "details-photo-ascension-cathedral"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-central-mosque",
+      "description": "Действующая центральная мечеть Алматы с большим молитвенным залом. Посещение знакомит с исламской архитектурой города.",
+      "highlights": [
+        "Рассмотреть архитектуру мечети",
+        "Перед входом уточнить доступ посетителей с учётом молитв"
+      ],
+      "official_website": null,
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [
+        "Координаты двух карточек туристического портала расходятся; точка входа не подтверждена."
+      ],
+      "field_source_ids": {
+        "description": [
+          "details-central-mosque"
+        ],
+        "highlights": [
+          "details-central-mosque"
+        ],
+        "notes": [
+          "details-central-mosque"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-independence-monument",
+      "description": "Монумент на площади Республики: высокая колонна с фигурой Золотого воина и скульптурные группы у основания.",
+      "highlights": [
+        "Рассмотреть фигуру на вершине колонны",
+        "Осмотреть скульптурные группы у подножия"
+      ],
+      "official_website": null,
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-independence-monument"
+        ],
+        "highlights": [
+          "details-independence-monument"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-arbat",
+      "description": "Пешеходный участок улицы Жибек Жолы между Кунаева и Абылай Хана. По соседству находятся кафе, торговые здания и продолжение прогулочной зоны улицы Панфилова.",
+      "highlights": [
+        "Пройти пешеходный участок Жибек Жолы",
+        "Посмотреть городскую среду у ЦУМа и Пассажа"
+      ],
+      "official_website": null,
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-arbat"
+        ],
+        "highlights": [
+          "details-arbat"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-archaeology-museum",
+      "description": "Музей археологии «Ғылым ордасы» показывает историю территории Казахстана от каменного века до средневековых городов.",
+      "highlights": [
+        "Сравнить каменные орудия и изделия бронзового века",
+        "Посмотреть реконструкцию костюма «Золотого человека» и погребальной камеры Берела"
+      ],
+      "official_website": {
+        "url": "https://gylymordasy.gov.kz/ru/museum/muzey-arkheologii/",
+        "source_ids": [
+          "details-archaeology-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-archaeology-museum"
+        ],
+        "highlights": [
+          "details-archaeology-museum"
+        ],
+        "official_website": [
+          "details-archaeology-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-rare-books-museum",
+      "description": "Музей письменной и книжной культуры при Центральной научной библиотеке «Ғылым ордасы». Экспозиция охватывает рукописи и ранние печатные издания.",
+      "highlights": [
+        "Сравнить рукописи и ранние отечественные издания",
+        "Посмотреть казахстанские издания в латинской графике XX века"
+      ],
+      "official_website": {
+        "url": "https://gylymordasy.gov.kz/ru/museum/muzey-redkikh-knig/",
+        "source_ids": [
+          "details-rare-books-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-rare-books-museum"
+        ],
+        "highlights": [
+          "details-rare-books-museum"
+        ],
+        "official_website": [
+          "details-rare-books-museum"
+        ]
+      }
+    },
+    {
+      "place_id": "almaty-nature-museum",
+      "description": "Музей природы «Ғылым ордасы» знакомит с древним и современным животным миром Казахстана через научные коллекции и диорамы.",
+      "highlights": [
+        "Посмотреть палеонтологическую коллекцию",
+        "Сравнить напольные диорамы «Лес-степь», «Пустыня» и «Водный ландшафт»"
+      ],
+      "official_website": {
+        "url": "https://gylymordasy.gov.kz/ru/museum/muzey-prirody/",
+        "source_ids": [
+          "details-nature-museum"
+        ]
+      },
+      "social_links": [],
+      "reviews": [],
+      "photo": null,
+      "notes": [],
+      "field_source_ids": {
+        "description": [
+          "details-nature-museum"
+        ],
+        "highlights": [
+          "details-nature-museum"
+        ],
+        "official_website": [
+          "details-nature-museum"
+        ]
+      }
+    }
+  ]
+}
