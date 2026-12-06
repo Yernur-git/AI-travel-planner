@@ -122,8 +122,16 @@ def cheap_draft(context):
 @pytest.mark.parametrize("repair", [True, False])
 def test_over_budget_with_unknown_food(context, repair):
     request = context[0].model_copy(update={"budget_kzt": 1})
-    ctx = (request, *context[1:])
-    responses = [context[2], cheap_draft(context)] if repair else [context[2]] * 3
+    # Use a standard admission: Central Museum now needs a visitor category.
+    expensive = deepcopy(context[2])
+    place = next(p for p in context[1]._places if p.place_id == "almaty-museum-of-arts")
+    assert place.entry_price.amount_kzt == 3000
+    expensive["days"][0]["activities"][0].update(
+        place_id=place.place_id, source_ids=place.fact_source_ids["name"],
+        cost_basis_ids=[place.entry_price.basis_id], start_time="11:00", end_time="12:30")
+    expensive["days"][0]["activities"][1].update(start_time="13:00", end_time="13:30")
+    ctx = (request, context[1], expensive)
+    responses = [expensive, cheap_draft(ctx)] if repair else [expensive] * 3
     result, calls = run(ctx, responses)
     assert result.status == ("partial" if repair else "service_error")
     feedback = json.loads(calls[1].splitlines()[-1])["previous_checks"]

@@ -1,0 +1,316 @@
+{
+  "status": "research_only_not_runtime",
+  "checked_at": "2026-12-04T16:26:31+05:00",
+  "published_at": null,
+  "valid_until": null,
+  "owner": "Ернур",
+  "sources": [
+    {
+      "source_id": "tagam-wolt",
+      "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-altynsarin",
+      "publisher": "Wolt, меню Тагам Алтынсарина",
+      "checked_at": "2026-12-04T16:22:29+05:00",
+      "published_at": null,
+      "valid_until": null,
+      "observations": [
+        "Готовые вареники с картошкой 250 г: 1050 KZT; минеральная вода 0,5 л: 550 KZT; газирование не указано.",
+        "Адрес филиала: Алматы, 4-й микрорайон, 4/1. Меню доставки, итог заказа не проверен."
+      ]
+    },
+    {
+      "source_id": "central-tickets-recheck",
+      "url": "https://csmrk.kz/tickets",
+      "publisher": "Национальный центральный музей РК",
+      "checked_at": "2026-12-04T16:22:29+05:00",
+      "published_at": null,
+      "valid_until": null,
+      "observations": [
+        "Взрослый: 1500 KZT, основная экспозиция, залы 1–4. Отдельная категория иностранных граждан: 5000 KZT, все залы без экскурсовода.",
+        "Школьники: 300 KZT; студенты и пенсионеры: 700 KZT, нужны документы. Экскурсия для иностранцев: 10000 KZT. Льготы не применяются автоматически."
+      ]
+    },
+    {
+      "source_id": "kasteev-tourism-recheck",
+      "url": "https://kazakhstan.travel/ru/attractions/413",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-12-04T16:22:29+05:00",
+      "published_at": null,
+      "valid_until": null,
+      "observations": [
+        "Взрослый билет 2000 KZT; для иностранных граждан 5000 KZT. Возрастная граница взрослого в карточке не дана.",
+        "Прямой старый FAQ gmirk.kz перенаправил на nmirk.kz без читаемого текста; тариф оператора не подтверждён этим открытием."
+      ]
+    },
+    {
+      "source_id": "arts-recheck",
+      "url": "https://www.almaty.art/ru/visit-and-tickets",
+      "publisher": "Almaty Museum of Arts",
+      "checked_at": "2026-12-04T16:22:29+05:00",
+      "published_at": null,
+      "valid_until": null,
+      "observations": [
+        "Стандартный вход 3000 KZT по сеансу. Отдельное различие по гражданству на странице не заявлено; это отсутствие условия в источнике, не гарантия всех случаев.",
+        "Льготный 500 KZT: школьники, студенты, пенсионеры, многодетные семьи с документами. Бесплатные категории требуют документов; дети до 6 лет включительно.",
+        "Групповая экскурсия по расписанию 5000 KZT включает вход; частная 25000 KZT за группу не включает входные билеты."
+      ]
+    },
+    {
+      "source_id": "tj-walk",
+      "url": "https://t-j.ru/almaty-one-day/",
+      "publisher": "Т—Ж, Мария Кузнецова",
+      "checked_at": "2026-12-04T16:22:29+05:00",
+      "published_at": null,
+      "valid_until": null,
+      "observations": [
+        "В описании авторского пешего маршрута от Зелёного базара до парка Панфиловцев указано около 10 минут. Точные входы и измерение времени не раскрыты."
+      ]
+    },
+    {
+      "source_id": "kazholiday-walk",
+      "url": "https://kazholiday.com/ru/places/panfilov-park/",
+      "publisher": "KazHoliday",
+      "checked_at": "2026-12-04T16:22:29+05:00",
+      "published_at": null,
+      "valid_until": null,
+      "observations": [
+        "На странице парка Панфиловцев указано около 10 минут пешком далее до Зелёного базара. Входы и условия не указаны."
+      ]
+    },
+    {
+      "source_id": "yesgo-walk",
+      "url": "https://yesgo.io/ru/kazakhstan/almaty/almaty-arbat",
+      "publisher": "YesGo",
+      "checked_at": "2026-12-04T16:22:29+05:00",
+      "published_at": null,
+      "valid_until": null,
+      "observations": [
+        "От парка Панфиловцев/Вознесенского собора к восточному концу Арбата у Назарбаева: около 12 минут пешком по Гоголя или Жибек Жолы.",
+        "Для Арбат—базар страница содержит разные значения 9, 14 и 16 минут; происхождение различий не объяснено, единая длительность не принята."
+      ]
+    },
+    {
+      "source_id": "zoo-age-recheck",
+      "url": "https://kazakhstan.travel/en/attractions/416",
+      "publisher": "Kazakhstan.travel",
+      "checked_at": "2026-12-04T16:26:31+05:00",
+      "published_at": null,
+      "valid_until": null,
+      "observations": [
+        "1427 KZT: с 12 лет; 562 KZT: дети 7–11 лет. Льготы и гражданство не уточнены; сайт оператора almatyzoo.kz не прочитан."
+      ]
+    }
+  ],
+  "food_sets": [
+    {
+      "food_set_id": "tagam-altynsarin-vareniki-water",
+      "venue_name": "Тагам Алтынсарина",
+      "venue_address": "Алматы, 4-й микрорайон, 4/1",
+      "catalog_place_id": null,
+      "sales_channel": "wolt_delivery_menu",
+      "unit": "Одна готовая порция и один напиток; не дневной рацион и не диетическая рекомендация",
+      "components": [
+        {
+          "name": "Вареники с картошкой",
+          "quantity": 1,
+          "portion": "250 г",
+          "amount_kzt": 1050
+        },
+        {
+          "name": "Минеральная вода",
+          "quantity": 1,
+          "portion": "0,5 л; газирование неизвестно",
+          "amount_kzt": 550
+        }
+      ],
+      "component_subtotal_kzt": 1600,
+      "mandatory_fees_kzt": null,
+      "payable_total_kzt": null,
+      "runtime_amount_kzt": null,
+      "source_ids": [
+        "tagam-wolt"
+      ],
+      "applicability": [
+        "Только указанный филиал, позиции и канал; наличие и итог на дату/адрес заказа необходимо подтвердить.",
+        "Не использовать для meal с place_id=null или другим заведением; зал/самовывоз не подтверждены.",
+        "Не объединять с компонентами других филиалов и не выводить общегородской резерв."
+      ]
+    }
+  ],
+  "ticket_options": [
+    {
+      "place_id": "almaty-central-museum",
+      "option_id": "almaty-central-museum-adult_not_foreign_tariff",
+      "reported_amount_kzt": 1500,
+      "visitor_category": "adult_not_foreign_tariff",
+      "admission_scope": "Основная экспозиция: залы 1–4; льготы и экскурсии отдельно",
+      "eligibility_confirmed_for_request": false,
+      "source_ids": [
+        "central-tickets-recheck"
+      ]
+    },
+    {
+      "place_id": "almaty-central-museum",
+      "option_id": "almaty-central-museum-foreign_citizen",
+      "reported_amount_kzt": 5000,
+      "visitor_category": "foreign_citizen",
+      "admission_scope": "Все залы без экскурсовода; не тот же состав, что билет 1500",
+      "eligibility_confirmed_for_request": false,
+      "source_ids": [
+        "central-tickets-recheck"
+      ]
+    },
+    {
+      "place_id": "almaty-kasteev-museum",
+      "option_id": "almaty-kasteev-museum-adult_not_foreign_tariff",
+      "reported_amount_kzt": 2000,
+      "visitor_category": "adult_not_foreign_tariff",
+      "admission_scope": "Опубликованный взрослый тариф; возрастная граница не указана",
+      "eligibility_confirmed_for_request": false,
+      "source_ids": [
+        "kasteev-tourism-recheck"
+      ]
+    },
+    {
+      "place_id": "almaty-kasteev-museum",
+      "option_id": "almaty-kasteev-museum-foreign_citizen",
+      "reported_amount_kzt": 5000,
+      "visitor_category": "foreign_citizen",
+      "admission_scope": "Отдельный тариф для иностранцев; дополнительные услуги не подтверждены",
+      "eligibility_confirmed_for_request": false,
+      "source_ids": [
+        "kasteev-tourism-recheck"
+      ]
+    },
+    {
+      "place_id": "almaty-museum-of-arts",
+      "option_id": "almaty-museum-of-arts-standard_no_concession",
+      "reported_amount_kzt": 3000,
+      "visitor_category": "standard_no_concession",
+      "admission_scope": "Стандартный вход по сеансу; отдельное условие гражданства на странице не указано",
+      "eligibility_confirmed_for_request": false,
+      "source_ids": [
+        "arts-recheck"
+      ]
+    },
+    {
+      "place_id": "almaty-zoo",
+      "option_id": "almaty-zoo-standard-12-plus",
+      "reported_amount_kzt": 1427,
+      "visitor_category": "standard_age_12_plus",
+      "admission_scope": "Стандартный вход без льготы, посетитель с 12 лет; условия гражданства не указаны",
+      "eligibility_confirmed_for_request": false,
+      "source_ids": [
+        "zoo-age-recheck"
+      ]
+    }
+  ],
+  "transfer_estimates": [
+    {
+      "from_place_id": "almaty-green-bazaar",
+      "to_place_id": "almaty-panfilov-park",
+      "travel_mode": "walking",
+      "kind": "editorial_estimate",
+      "reported_minutes": 10,
+      "editorial_buffer_minutes": 10,
+      "duration_minutes": 20,
+      "distance_meters": null,
+      "method": "Опубликованное приблизительное пешее время + явно выбранный редакционный запас; не время из ответа AI.",
+      "endpoint_scope": "От выхода базара к входу в парк; конкретные ворота необходимо выбрать и проверить.",
+      "source_ids": [
+        "tj-walk"
+      ],
+      "limitations": [
+        "Редакционная оценка для взрослого пешехода в обычном темпе, днём, при открытом проходе и сухом нескользком покрытии.",
+        "Точные входы источником не установлены; проверить выход предыдущей и вход следующей активности до применения.",
+        "Зимний лёд, снег, ремонт, перекрытия, толпа, ограничения мобильности, остановки и время внутри объектов не покрыты.",
+        "Не натурный замер, не расчёт дорожного маршрута и не гарантия верхней границы. Не переносить на транспорт, обратное направление или meal без места."
+      ],
+      "applicability_confirmed": false,
+      "runtime_enabled": false
+    },
+    {
+      "from_place_id": "almaty-panfilov-park",
+      "to_place_id": "almaty-green-bazaar",
+      "travel_mode": "walking",
+      "kind": "editorial_estimate",
+      "reported_minutes": 10,
+      "editorial_buffer_minutes": 10,
+      "duration_minutes": 20,
+      "distance_meters": null,
+      "method": "Опубликованное приблизительное пешее время + явно выбранный редакционный запас; не время из ответа AI.",
+      "endpoint_scope": "От выхода парка к входу базара; конкретные ворота необходимо выбрать и проверить.",
+      "source_ids": [
+        "kazholiday-walk"
+      ],
+      "limitations": [
+        "Редакционная оценка для взрослого пешехода в обычном темпе, днём, при открытом проходе и сухом нескользком покрытии.",
+        "Точные входы источником не установлены; проверить выход предыдущей и вход следующей активности до применения.",
+        "Зимний лёд, снег, ремонт, перекрытия, толпа, ограничения мобильности, остановки и время внутри объектов не покрыты.",
+        "Не натурный замер, не расчёт дорожного маршрута и не гарантия верхней границы. Не переносить на транспорт, обратное направление или meal без места."
+      ],
+      "applicability_confirmed": false,
+      "runtime_enabled": false
+    },
+    {
+      "from_place_id": "almaty-panfilov-park",
+      "to_place_id": "almaty-arbat",
+      "travel_mode": "walking",
+      "kind": "editorial_estimate",
+      "reported_minutes": 12,
+      "editorial_buffer_minutes": 13,
+      "duration_minutes": 25,
+      "distance_meters": null,
+      "method": "Опубликованное приблизительное пешее время + явно выбранный редакционный запас; не время из ответа AI.",
+      "endpoint_scope": "От выхода парка/соборной зоны к восточному концу Арбата у Назарбаева; не до западного конца у Абылай хана.",
+      "source_ids": [
+        "yesgo-walk"
+      ],
+      "limitations": [
+        "Редакционная оценка для взрослого пешехода в обычном темпе, днём, при открытом проходе и сухом нескользком покрытии.",
+        "Точные входы источником не установлены; проверить выход предыдущей и вход следующей активности до применения.",
+        "Зимний лёд, снег, ремонт, перекрытия, толпа, ограничения мобильности, остановки и время внутри объектов не покрыты.",
+        "Не натурный замер, не расчёт дорожного маршрута и не гарантия верхней границы. Не переносить на транспорт, обратное направление или meal без места."
+      ],
+      "applicability_confirmed": false,
+      "runtime_enabled": false
+    },
+    {
+      "from_place_id": "almaty-arbat",
+      "to_place_id": "almaty-green-bazaar",
+      "travel_mode": "unknown",
+      "kind": "unknown",
+      "reported_minutes": null,
+      "editorial_buffer_minutes": null,
+      "duration_minutes": null,
+      "distance_meters": null,
+      "method": "На одной странице 9/14/16 минут, конечные точки и причина различий не установлены.",
+      "endpoint_scope": "Не установлен",
+      "source_ids": [
+        "yesgo-walk"
+      ],
+      "limitations": [
+        "На одной странице 9/14/16 минут, конечные точки и причина различий не установлены."
+      ],
+      "applicability_confirmed": false,
+      "runtime_enabled": false
+    },
+    {
+      "from_place_id": "almaty-central-museum",
+      "to_place_id": "almaty-kok-tobe",
+      "travel_mode": "unknown",
+      "kind": "unknown",
+      "reported_minutes": null,
+      "editorial_buffer_minutes": null,
+      "duration_minutes": null,
+      "distance_meters": null,
+      "method": "Нет независимой подтверждённой оценки; разные адреса доступа Кок-Тобе не взаимозаменяемы.",
+      "endpoint_scope": "Не установлен",
+      "source_ids": [],
+      "limitations": [
+        "Нет независимой подтверждённой оценки; разные адреса доступа Кок-Тобе не взаимозаменяемы."
+      ],
+      "applicability_confirmed": false,
+      "runtime_enabled": false
+    }
+  ]
+}

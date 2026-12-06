@@ -1142,5 +1142,37 @@
         "value": "Музей природы"
       }
     ]
+  },
+  {
+    "source_id": "zoo-tourism-age-20261204",
+    "url": "https://kazakhstan.travel/en/attractions/416",
+    "title": "Almaty Zoo: возрастные категории входных билетов",
+    "publisher": "Kazakhstan.travel",
+    "checked_at": "2026-12-04T16:26:31+05:00",
+    "published_at": null,
+    "valid_until": null,
+    "supports": [
+      {
+        "entity_id": "almaty-zoo-entry",
+        "field": "amount_kzt",
+        "value": "1427 KZT для посетителей с 12 лет; 562 KZT для детей 7–11 лет. Гражданство и льготы в этой карточке не уточнены; прямой тариф оператора не проверен."
+      }
+    ]
+  },
+  {
+    "source_id": "botanical-closed-20261207",
+    "url": "https://botsad.kz/ru/news/view/7_dekabrya_sanitarnii_den",
+    "title": "7 декабря санитарный день: закрытие Главного Ботанического сада",
+    "publisher": "Институт ботаники и фитоинтродукции",
+    "checked_at": "2026-12-07T00:40:25+05:00",
+    "published_at": null,
+    "valid_until": null,
+    "supports": [
+      {
+        "entity_id": "almaty-botanical-garden",
+        "field": "opening_hours",
+        "value": "Объявление от 3 декабря 2026: 7 декабря 2026 ботсад закрыт для плановых санитарных работ. Оператор допускает перенос санитарного дня по техническим причинам или при совпадении с праздником. Подтверждается только исключение 2026-12-07; прочие понедельники остаются unknown. Время публикации не указано."
+      }
+    ]
   }
 ]
