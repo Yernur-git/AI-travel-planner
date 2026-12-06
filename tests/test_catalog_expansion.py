@@ -31,7 +31,7 @@ def test_current_snapshot_loads_all_places_and_evidence(catalog):
     sources = {s.source_id: s for s in selection.sources}
     for source in sources.values():
         assert all(f.entity_id in entities for f in source.supports)
-        assert source.checked_at.date() <= date(2026, 11, 30)
+        assert source.checked_at.date() <= date(2026, 12, 7)
     for place in selection.places:
         refs = list(place.fact_source_ids.values()) + [place.entry_price.source_ids]
         if place.opening_hours:
@@ -50,9 +50,9 @@ def test_coverage_distinguishes_partial_week_and_published_price(catalog):
     prices = [p for p in places if p.entry_price.kind == "published_price"]
     assert len(hours) == 15
     assert len(full_week) == 8
-    assert len(prices) == 10
+    assert len(prices) == 7
     assert len([p for p in prices if p.entry_price.amount_kzt == 0]) == 5
-    assert len([p for p in hours if p.entry_price.kind == "published_price"]) == 5
+    assert len([p for p in hours if p.entry_price.kind == "published_price"]) == 3
 
 
 def test_raw_fractional_price_is_not_rounded(catalog):
@@ -63,13 +63,15 @@ def test_raw_fractional_price_is_not_rounded(catalog):
     assert any("932,14" in f.value for s in selection.sources for f in s.supports)
 
 
-@pytest.mark.parametrize("day,known", [("2026-11-30", False), ("2026-12-01", True),
-                                      ("2026-12-07", False)])
-def test_botanical_monday_remains_unknown(catalog, day, known):
+@pytest.mark.parametrize("day,known,candidate", [
+    ("2026-11-30", False, True), ("2026-12-01", True, True),
+    ("2026-12-07", False, False), ("2026-12-14", False, True),
+])
+def test_botanical_known_closure_and_unknown_mondays(catalog, day, known, candidate):
     result = catalog.search(query="Ботанический", start_date=day, include_unknown_hours=False)
     assert bool(result.places) is known
-    # Default search retains candidates with genuinely unknown hours.
-    assert catalog.search(query="Ботанический", start_date=day).places
+    # Unknown hours retain a candidate; a confirmed closure excludes it.
+    assert bool(catalog.search(query="Ботанический", start_date=day).places) is candidate
 
 
 @pytest.mark.parametrize("day,known", [("2026-11-25", True), ("2026-11-26", False),
@@ -137,9 +139,15 @@ def test_old_coordinate_evidence_date_not_silently_refreshed(catalog):
     sources = {s.source_id: s for s in catalog.search().sources}
     assert sources["central-wikipedia"].checked_at.date() == date(2026, 11, 16)
     assert all(s.checked_at.date() == date(2026, 11, 26)
-               for sid, s in sources.items() if sid != "central-wikipedia" and not sid.startswith("cost-"))
+               for sid, s in sources.items()
+               if sid not in {"central-wikipedia", "zoo-tourism-age-20261204", "botanical-closed-20261207"}
+               and not sid.startswith("cost-"))
+    assert sources["botanical-closed-20261207"].checked_at.date() == date(2026, 12, 7)
+    assert sources["zoo-tourism-age-20261204"].checked_at.date() == date(2026, 12, 4)
     assert all(s.checked_at.date() == date(2026, 11, 30)
-               for sid, s in sources.items() if sid.startswith("cost-"))
+               for sid, s in sources.items()
+               if sid.startswith("cost-") and sid != "cost-tagam-altynsarin-wolt-20261204")
+    assert sources["cost-tagam-altynsarin-wolt-20261204"].checked_at.date() == date(2026, 12, 4)
 
 
 def test_closed_candidates_were_not_added(catalog):

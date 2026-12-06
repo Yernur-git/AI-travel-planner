@@ -33,8 +33,10 @@ def test_real_snapshot_preserves_unknown_food_and_editorial_transport():
     assert transport.category == "transport" and transport.kind == "editorial_estimate"
     assert transport.amount_kzt == 2 * 120
     assert all(b.assumption and b.source_ids for b in bases)
-    assert len(sources) == 4
-    assert all(s.checked_at.isoformat() == "2026-11-30T22:25:43+05:00" for s in sources)
+    assert len(sources) == 5
+    assert all(s.checked_at.isoformat() == "2026-11-30T22:25:43+05:00"
+               for s in sources if s.source_id != "cost-tagam-altynsarin-wolt-20261204")
+    assert next(s for s in sources if s.source_id == "cost-tagam-altynsarin-wolt-20261204").checked_at.isoformat() == "2026-12-04T16:22:29+05:00"
     assert all(s.published_at is None and s.valid_until is None for s in sources)
     assert all(f.field != "amount_kzt" for s in sources for f in s.supports)
 
@@ -125,7 +127,10 @@ def test_invalid_source_rejected(registry_dir, change):
 
 def test_unknown_without_component_evidence_and_zero_published_price_are_distinct(registry_dir):
     edit(registry_dir, FILES[0], lambda data: data[0].update(source_ids=[]))
-    edit(registry_dir, FILES[1], lambda data: data.__setitem__(slice(0, 3), []))
+    edit(registry_dir, FILES[1], lambda data: data.__setitem__(slice(None), [
+        source for source in data
+        if not any(fact["entity_id"] == "almaty-food-meal-reserve-v1" for fact in source["supports"])
+    ]))
     bases, _ = load_cost_registry(registry_dir)
     assert bases[0].amount_kzt is None
     # Synthetic boundary case, not a real free transport offer.
