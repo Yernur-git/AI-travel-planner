@@ -68,21 +68,42 @@ def apply_theme() -> None:
             background: var(--travel-surface);
             color: var(--travel-ink);
         }
-        [data-testid="stAppViewContainer"] button[kind="primary"] {
-            border: 1px solid var(--travel-accent);
-            background: var(--travel-accent);
-            color: #ffffff;
+        [data-testid="stAppViewContainer"] button[kind^="primary"] {
+            border: 1px solid var(--travel-accent) !important;
+            background-color: var(--travel-accent) !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff;
             font-weight: 650;
         }
-        [data-testid="stAppViewContainer"] button[kind="primary"]:hover {
-            border-color: #174b37;
-            background: #174b37;
-            color: #ffffff;
+        [data-testid="stAppViewContainer"] button[kind^="primary"] *,
+        [data-testid="stAppViewContainer"] button[kind^="primary"] > div,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:hover,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:hover *,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:focus,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:focus *,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:active,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:active *,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:disabled,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:disabled * {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff;
+        }
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:hover,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:focus,
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:active {
+            border-color: #174b37 !important;
+            background-color: #174b37 !important;
+        }
+        [data-testid="stAppViewContainer"] button[kind^="primary"]:disabled {
+            border-color: #52635a !important;
+            background-color: #52635a !important;
+            cursor: not-allowed;
         }
         [data-testid="stAppViewContainer"] button:focus-visible,
         [data-testid="stAppViewContainer"] a:focus-visible,
         [data-testid="stAppViewContainer"] input:focus-visible,
-        [data-testid="stAppViewContainer"] [role="radio"]:focus-visible {
+        [data-testid="stAppViewContainer"] [role="radio"]:focus-visible,
+        [data-testid="stAppViewContainer"] summary:focus-visible {
             outline: 3px solid #24634b !important;
             outline-offset: 3px !important;
             box-shadow: none !important;

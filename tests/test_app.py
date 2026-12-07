@@ -477,6 +477,8 @@ def test_app_displays_every_contract_status_as_synthetic_fixture(status, expecte
         rendered += "\n" + "\n".join(str(item.value) for item in app.caption)
         assert "Полный итог неизвестен" in rendered
         assert "неизвестна · Сумма неизвестна" in rendered
+        assert "Билеты: сумма неизвестна" in rendered
+        assert "Питание: сумма неизвестна" in rendered
         assert "Источники не указаны." in rendered
         assert "Полный итог: 0 KZT" not in rendered
         note = "это только известная часть, а не бесплатная поездка"
@@ -722,9 +724,10 @@ def test_missing_daily_meal_anchor_is_not_shown_as_place_cost(monkeypatch):
     app.run()
 
     assert not app.exception
-    assert not any("Питание: неизвестно" in item.value for item in app.caption)
-    visible = "\n".join(str(item.value) for item in app.markdown)
-    assert "питание за день (не стоимость посещения)" in visible
+    card_content = "\n".join(str(item.value) for item in app.markdown)
+    assert "Питание: неизвестна" not in card_content
+    budget_detail = "\n".join(str(item.value) for item in app.markdown)
+    assert "питание за день (не стоимость посещения)" in budget_detail
 
 
 def test_place_details_are_version_checked_and_render_attribution_and_accounts(monkeypatch):
@@ -733,6 +736,7 @@ def test_place_details_are_version_checked_and_render_attribution_and_accounts(m
     result = TripResult.model_validate(payload)
     place_id = result.itinerary[0].activities[0].place_id
     details = _synthetic_details(place_id, result.metadata.catalog_version)
+    details["sources"][1]["url"] = details["sources"][0]["url"]
     calls = []
 
     def fake_get_place_details(place_ids, *, expected_catalog_version):
@@ -769,11 +773,22 @@ def test_place_details_are_version_checked_and_render_attribution_and_accounts(m
     assert "Синтетический адрес для AppTest" in visible
     assert "Синтетическое описание карточки." in visible
     assert "Условная рекомендация для проверки отображения" in visible
-    assert "Фото: Synthetic author, CC BY-SA 4.0" in visible
-    assert "страница файла" in visible
+    assert "Фото: Synthetic author" in visible
+    assert "[CC BY-SA 4.0]" in visible
+    assert "[файл]" in visible
     assert "Аккаунт Instagram (содержимое не проверено)" in visible
     assert "Синтетическая внешняя статья" in visible
     assert "Мнение автора, не рекомендация проекта." in visible
+    duplicate_source_url = details["sources"][0]["url"]
+    assert visible.count(duplicate_source_url) == 1
+    expanders = {item.label: item for item in app.get("expander")}
+    assert not expanders["Карта · только известные координаты"].proto.expanded
+    assert not expanders["Почему выбрано, источники и подробности"].proto.expanded
+    assert all(
+        not item.proto.expanded
+        for label, item in expanders.items()
+        if label.startswith(("Билеты ·", "Питание ·", "Транспорт ·"))
+    )
     assert len(map_calls) == 1
     deck, options = map_calls[0]
     data = deck.layers[0].data
