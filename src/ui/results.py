@@ -400,7 +400,6 @@ def _render_route(
     detail_warning: str | None,
     sources: dict[str, Source],
     test_fixture: bool,
-    seen_urls: set[str],
 ) -> None:
     activity_names = _activity_names(result)
     with container:
@@ -471,13 +470,14 @@ def _render_route(
             for activity in day.activities:
                 if activity.kind == "visit" and activity.place_id:
                     card_number += 1
+                card_seen_urls: set[str] = set()
                 _render_place_card(
                     activity,
                     card_number if activity.kind == "visit" and activity.place_id else None,
                     result,
                     details,
                     sources,
-                    seen_urls,
+                    card_seen_urls,
                 )
             _render_transfers(day, activity_names)
             if result.schedule_check and result.schedule_check.issues:
@@ -606,7 +606,6 @@ def _render_budget(
     container,
     sources: dict[str, Source],
     activities: dict[str, str],
-    seen_urls: set[str],
 ) -> None:
     with container:
         st.subheader("Бюджет поездки")
@@ -644,6 +643,7 @@ def _render_budget(
                 if unknown_count:
                     st.caption(f"Ещё неизвестно позиций: {unknown_count}")
                 for item in items:
+                    expense_seen_urls: set[str] = set()
                     if item.activity_id:
                         owner = activities.get(item.activity_id, "активность не найдена")
                         if category == "food" and any(
@@ -690,7 +690,7 @@ def _render_budget(
                                     f"Дата публикации: {published} · "
                                     f"срок действия цены: {valid_until}"
                                 )
-                    _source_links(item.source_ids, sources, seen_urls)
+                    _source_links(item.source_ids, sources, expense_seen_urls)
         if budget.issues:
             with st.expander("Замечания к расчёту расходов"):
                 for issue in budget.issues:
@@ -709,7 +709,6 @@ def render_trip_result(
     details, detail_warning = _load_place_details(result) if result.itinerary else ({}, None)
     sources = {source.source_id: source for source in result.sources}
     activities = _activity_names(result)
-    seen_urls: set[str] = set()
     _render_route(
         result,
         route_container,
@@ -717,11 +716,10 @@ def render_trip_result(
         detail_warning,
         sources,
         test_fixture,
-        seen_urls,
     )
     with map_container:
         _render_map(result, details)
-    _render_budget(result, budget_container, sources, activities, seen_urls)
+    _render_budget(result, budget_container, sources, activities)
     with route_container:
         with st.expander("Техническая диагностика — TripResult JSON"):
             st.json(result.model_dump(mode="json"), expanded=True)

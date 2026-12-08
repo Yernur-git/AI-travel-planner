@@ -699,6 +699,25 @@ def test_day_switch_uses_saved_result_without_calling_planner(monkeypatch):
     assert app.session_state["trip_result"]["itinerary"][1]["date"] == (
         result.itinerary[1].date.isoformat()
     )
+
+
+def test_source_url_is_deduplicated_within_card_and_budget_separately():
+    result = TripResult.model_validate(_result_fixture("ok"))
+    url = "https://example.invalid/app-test"
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = True
+    app.run()
+
+    assert not app.exception
+    source_links = [
+        str(element.value)
+        for element in app.markdown
+        if url in str(element.value)
+    ]
+    assert len(source_links) == 2
+
+
 def test_missing_daily_meal_anchor_is_not_shown_as_place_cost(monkeypatch):
     payload = _result_fixture("partial")
     payload["metadata"]["catalog_version"] = "synthetic-catalog-version"
