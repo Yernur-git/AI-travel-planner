@@ -8,6 +8,7 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 import src.planner.service as planner_service
+from src.catalog.details import CatalogVersionMismatch
 from src.contracts.models import TripRequest, TripResult
 from src.demo import build_demo
 from src.ui.results import (
@@ -156,6 +157,77 @@ def _service_result(status):
     return TripResult.model_validate(payload)
 
 
+def _synthetic_details(place_id, catalog_version, *, photo_attribution="Synthetic author, CC BY-SA 4.0"):
+    fields = {
+        "description": ["details_description"],
+        "highlights": ["details_highlights"],
+        "social_links": ["details_social"],
+        "reviews": ["details_review"],
+        "photo": ["details_photo"],
+    }
+    return {
+        "place_id": place_id,
+        "name": "Условное место — учебная запись",
+        "address": "Синтетический адрес для AppTest",
+        "coordinates": {"latitude": 43.2383, "longitude": 76.945},
+        "description": "Синтетическое описание карточки.",
+        "highlights": ["Условная рекомендация для проверки отображения"],
+        "official_website": None,
+        "social_links": [
+            {
+                "platform": "Instagram",
+                "url": "https://example.invalid/account",
+                "source_ids": ["details_social"],
+                "ownership_evidence": "Тестовая запись",
+                "access_note": "Содержимое не проверено",
+            }
+        ],
+        "reviews": [
+            {
+                "url": "https://example.invalid/article",
+                "source_ids": ["details_review"],
+                "title": "Синтетическая внешняя статья",
+                "author": "Автор AppTest",
+                "published_on": "2026-12-01",
+                "kind": "article",
+                "summary": "Синтетическое содержание для теста.",
+                "content_checked": "Синтетическая проверка",
+            }
+        ],
+        "photo": {
+            "url": "https://example.invalid/photo.jpg",
+            "page_url": "https://example.invalid/photo-page",
+            "source_ids": ["details_photo"],
+            "author": "Synthetic author",
+            "author_url": "https://example.invalid/author",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://example.invalid/license",
+            "attribution": photo_attribution,
+            "alt": "Синтетическое фото для проверки",
+            "taken_on": "2026-12-01",
+            "changes": "Без изменений",
+            "usage_requirements": "Соблюдать условия лицензии",
+        },
+        "notes": [],
+        "field_source_ids": fields,
+        "sources": [
+            {
+                "source_id": source_id,
+                "url": f"https://example.invalid/{source_id}",
+                "title": f"Источник {source_id}",
+                "publisher": "AppTest",
+                "checked_at": "2026-12-01T12:00:00+05:00",
+                "supports": [],
+            }
+            for source_id in {
+                source_id for source_ids in fields.values() for source_id in source_ids
+            }
+        ],
+        "catalog_version": catalog_version,
+        "details_version": "synthetic-details-version",
+    }
+
+
 def _patch_planner(monkeypatch, *statuses):
     calls = []
     results = iter(_service_result(status) for status in statuses)
@@ -247,7 +319,7 @@ def _cost_kinds_fixture():
                 {
                     "entity_id": published["basis_id"],
                     "field": "amount_kzt",
-                    "value": "500",
+                    "value": "500 KZT для условного взрослого тарифа; synthetic AppTest",
                 }
             ],
         }
@@ -259,8 +331,8 @@ def test_trip_form_submits_validated_request_and_clears_old_result_on_error(monk
     calls = _patch_planner(monkeypatch, "partial")
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
     assert not app.exception
-    assert "может расходовать квоту Gemini" in app.warning[0].value
-    assert any("жильё и дорога до Алматы исключены" in item.value for item in app.caption)
+    assert any("Бронирование, оплата, проживание" in item.value for item in app.info)
+    assert any("Справка и ограничения планирования" in item.label for item in app.get("expander"))
     app.date_input(key="start_date").set_value(date(2026, 12, 1))
     app.date_input(key="end_date").set_value(date(2026, 12, 1))
     app.number_input(key="budget_kzt").set_value(25000)
@@ -278,7 +350,7 @@ def test_trip_form_submits_validated_request_and_clears_old_result_on_error(monk
     assert result["request"]["interests"] == ["culture", "food"]
     assert result["status"] == "partial"
     assert result["budget"]["total_estimate_kzt"] is None
-    assert any("Итоговая оценка: неизвестна" in item.value for item in app.markdown)
+    assert any("Полный итог неизвестен" in item.value for item in app.markdown)
 
     app.date_input(key="end_date").set_value(date(2026, 11, 30))
     app.form_submit_button(key="submit_trip").click().run()
@@ -351,13 +423,13 @@ def test_service_result_is_rendered_without_regeneration_on_rerun(
     app.form_submit_button(key="submit_trip").click().run()
     assert not app.exception
     assert len(calls) == 1
-    assert spinner_messages == ["Составляем маршрут..."]
+    assert spinner_messages == ["Составляем маршрут…"]
     assert any(item.value == expected_heading for item in app.subheader)
 
     app.run()
     assert not app.exception
     assert len(calls) == 1
-    assert any(item.label == "Полный результат по контракту" for item in app.get("expander"))
+    assert any(item.label == "Техническая диагностика — TripResult JSON" for item in app.get("expander"))
     assert "trip_result" in app.session_state
 
 
@@ -373,7 +445,7 @@ def test_service_error_replaces_previous_route(monkeypatch):
     assert not app.exception
     assert len(calls) == 2
     assert any(item.value == "Ошибка сервиса" for item in app.subheader)
-    assert any("подробности доступны в полном JSON" in item.value for item in app.error)
+    assert any("подробности доступны в диагностике" in item.value for item in app.error)
     assert not any("Синтетическая ошибка" in item.value for item in app.error)
     assert not any(item.value == "Маршрут по дням" for item in app.markdown)
     assert app.session_state["trip_result"]["status"] == "service_error"
@@ -402,26 +474,29 @@ def test_app_displays_every_contract_status_as_synthetic_fixture(status, expecte
     if status == "partial":
         rendered = "\n".join(str(item.value) for item in app.get("markdown"))
         rendered += "\n" + "\n".join(str(item.value) for item in app.get("write"))
-        assert "Итоговая оценка: неизвестна" in rendered
+        rendered += "\n" + "\n".join(str(item.value) for item in app.caption)
+        assert "Полный итог неизвестен" in rendered
         assert "неизвестна · Сумма неизвестна" in rendered
+        assert "Билеты: сумма неизвестна" in rendered
+        assert "Питание: сумма неизвестна" in rendered
         assert "Источники не указаны." in rendered
-        assert "Итоговая оценка: 0 KZT" not in rendered
-        note = "только подтверждённая часть; это не значит, что поездка бесплатна"
+        assert "Полный итог: 0 KZT" not in rendered
+        note = "это только известная часть, а не бесплатная поездка"
         assert any(note in item.value for item in app.caption)
-        assert any(note in item.value for item in app.markdown)
     if status == "ok":
         assert any("https://example.invalid/app-test" in item.value for item in app.markdown)
         assert any("Синтетический источник" in item.value for item in app.markdown)
-        assert any("10:00–11:00" in item.value and "Условное место" in item.value for item in app.markdown)
+        assert any("10:00–11:00" in item.value for item in app.caption)
+        assert any("Условное место" in item.value for item in app.subheader)
         assert any("Условный обед — тест" in item.value for item in app.markdown)
         assert any("15 мин" in item.value for item in app.caption)
-        assert any("Итоговая оценка: 300 KZT" in item.value for item in app.markdown)
+        assert "300 KZT" in "\n".join(str(item.value) for item in app.get("metric"))
         assert not any(
-            "это не значит, что поездка бесплатна" in item.value
+            "не бесплатная поездка" in item.value
             for item in [*app.caption, *app.markdown]
         )
     if status in {"infeasible", "invalid_request", "service_error"}:
-        assert any("подробности доступны в полном JSON" in item.value for item in app.error)
+        assert any("подробности доступны в диагностике" in item.value for item in app.error)
         assert not any(item.value == "Маршрут по дням" for item in app.markdown)
 
 
@@ -441,12 +516,14 @@ def test_synthetic_app_displays_cost_kinds_and_editorial_assumption():
     assert any("фактическая цена не подтверждена" in caption for caption in captions)
     assert any("неизвестна · Сумма неизвестна" in line for line in expense_lines)
     assert any("https://example.invalid/published-price" in line for line in expense_lines)
+    assert any("Условия в источнике:" in caption for caption in captions)
+    assert any("условного взрослого тарифа" in caption for caption in captions)
     warnings = [item.value for item in app.warning]
     assert any("будущие цены и часы работы не гарантированы" in text for text in warnings)
     assert any("полнота питания за день не подтверждена" in text for text in warnings)
     assert any("гарантированной ценой для посетителя" in text for text in warnings)
     assert any("цену такси или метро" in text for text in warnings)
-    assert any("подробности доступны в полном JSON" in text for text in warnings)
+    assert any("подробности доступны в диагностике" in text for text in warnings)
     assert not any("Future published rates" in text for text in warnings)
     assert not any("Untrusted free-form warning text" in text for text in warnings)
 
@@ -490,7 +567,7 @@ def test_synthetic_app_localizes_checks_and_never_renders_activity_ids():
     )
     assert "Активность не укладывается в известные часы работы." in visible
     assert f"{payload['itinerary'][0]['date']} · Посещение — Условное место" in visible
-    assert "Проверка обнаружила замечание; подробности доступны в полном JSON." in visible
+    assert "Проверка обнаружила замечание; подробности доступны в диагностике." in visible
     assert "UNRECOGNIZED_CHECK" not in visible
     assert "Untrusted free-form check details." not in visible
     assert "unknown_private_activity_id" not in visible
@@ -562,8 +639,8 @@ def test_saved_result_renders_localized_details_without_changing_frozen_json():
     unknown_items = [item for item in result.budget.items if item.amount_kzt is None]
     assert unknown_items
     assert visible.count("неизвестна · Сумма неизвестна") >= len(unknown_items)
-    assert "Итоговая оценка: неизвестна" in visible
-    assert "Итоговая оценка: 0 KZT" not in visible
+    assert "Полный итог неизвестен" in visible
+    assert "Полный итог: 0 KZT" not in visible
     for line in visible.splitlines():
         if "Сумма неизвестна" in line:
             assert "0 KZT" not in line
@@ -599,3 +676,192 @@ def test_saved_result_renders_localized_details_without_changing_frozen_json():
     for day in result.itinerary or []:
         for activity in day.activities:
             assert activity.activity_id in full_json
+
+
+def test_day_switch_uses_saved_result_without_calling_planner(monkeypatch):
+    base_request, _ = build_demo()
+    request = base_request.model_copy(update={"end_date": base_request.start_date + timedelta(days=1)})
+    _, result = build_demo(request)
+    calls = []
+    monkeypatch.setattr(planner_service, "plan_trip", lambda request: calls.append(request))
+
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = True
+    app.run()
+    assert not app.exception
+    assert app.radio(key="selected_trip_day").value == result.itinerary[0].date
+
+    app.radio(key="selected_trip_day").set_value(result.itinerary[1].date).run()
+    assert not app.exception
+    assert app.radio(key="selected_trip_day").value == result.itinerary[1].date
+    assert len(calls) == 0
+    assert app.session_state["trip_result"]["itinerary"][1]["date"] == (
+        result.itinerary[1].date.isoformat()
+    )
+
+
+def test_source_url_is_deduplicated_within_card_and_budget_separately():
+    result = TripResult.model_validate(_result_fixture("ok"))
+    url = "https://example.invalid/app-test"
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = True
+    app.run()
+
+    assert not app.exception
+    source_links = [
+        str(element.value)
+        for element in app.markdown
+        if url in str(element.value)
+    ]
+    assert len(source_links) == 2
+
+
+def test_missing_daily_meal_anchor_is_not_shown_as_place_cost(monkeypatch):
+    payload = _result_fixture("partial")
+    payload["metadata"]["catalog_version"] = "synthetic-catalog-version"
+    activity = payload["itinerary"][0]["activities"][0]
+    payload["budget"]["issues"].append(
+        {
+            "code": "MISSING_DAILY_MEAL",
+            "message": "Synthetic daily meal coverage is unknown.",
+            "date": payload["itinerary"][0]["date"],
+            "activity_id": activity["activity_id"],
+        }
+    )
+    result = TripResult.model_validate(payload)
+
+    def missing_details(place_ids, *, expected_catalog_version):
+        assert expected_catalog_version == "synthetic-catalog-version"
+        return {place_id: None for place_id in place_ids}
+
+    monkeypatch.setattr("src.ui.results.get_place_details", missing_details)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = True
+    app.run()
+
+    assert not app.exception
+    card_content = "\n".join(str(item.value) for item in app.markdown)
+    assert "Питание: неизвестна" not in card_content
+    budget_detail = "\n".join(str(item.value) for item in app.markdown)
+    assert "питание за день (не стоимость посещения)" in budget_detail
+
+
+def test_place_details_are_version_checked_and_render_attribution_and_accounts(monkeypatch):
+    payload = _result_fixture("partial")
+    payload["metadata"]["catalog_version"] = "synthetic-catalog-version"
+    result = TripResult.model_validate(payload)
+    place_id = result.itinerary[0].activities[0].place_id
+    details = _synthetic_details(place_id, result.metadata.catalog_version)
+    details["sources"][1]["url"] = details["sources"][0]["url"]
+    calls = []
+
+    def fake_get_place_details(place_ids, *, expected_catalog_version):
+        calls.append((place_ids, expected_catalog_version))
+        assert expected_catalog_version == "synthetic-catalog-version"
+        return {place_id: details}
+
+    map_calls = []
+    streamlit_map = st.pydeck_chart
+
+    def capture_map(deck, **kwargs):
+        map_calls.append((deck, kwargs))
+        return streamlit_map(deck, **kwargs)
+
+    monkeypatch.setattr("src.ui.results.get_place_details", fake_get_place_details)
+    monkeypatch.setattr(st, "pydeck_chart", capture_map)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = True
+    app.run()
+
+    assert not app.exception
+    assert calls == [([place_id], "synthetic-catalog-version")]
+    visible = "\n".join(
+        str(element.value)
+        for collection in (
+            app.markdown,
+            app.get("write"),
+            app.caption,
+            app.warning,
+        )
+        for element in collection
+    )
+    assert "Синтетический адрес для AppTest" in visible
+    assert "Синтетическое описание карточки." in visible
+    assert "Условная рекомендация для проверки отображения" in visible
+    assert "Фото: Synthetic author" in visible
+    assert "[CC BY-SA 4.0]" in visible
+    assert "[файл]" in visible
+    assert "Аккаунт Instagram (содержимое не проверено)" in visible
+    assert "Синтетическая внешняя статья" in visible
+    assert "Мнение автора, не рекомендация проекта." in visible
+    duplicate_source_url = details["sources"][0]["url"]
+    assert visible.count(duplicate_source_url) == 1
+    expanders = {item.label: item for item in app.get("expander")}
+    assert not expanders["Карта · только известные координаты"].proto.expanded
+    assert not expanders["Почему выбрано, источники и подробности"].proto.expanded
+    assert all(
+        not item.proto.expanded
+        for label, item in expanders.items()
+        if label.startswith(("Билеты ·", "Питание ·", "Транспорт ·"))
+    )
+    assert len(map_calls) == 1
+    deck, options = map_calls[0]
+    data = deck.layers[0].data
+    assert [
+        {"latitude": row["latitude"], "longitude": row["longitude"]}
+        for row in data
+    ] == [
+        {"latitude": 43.2383, "longitude": 76.945}
+    ]
+    assert deck.layers[1].data[0]["number"] == "1"
+    assert deck.map_style == "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
+    assert options["height"] == 270
+    assert len(data) == 1
+
+
+def test_details_failure_keeps_primary_card_and_unattributed_photo_hidden(monkeypatch):
+    payload = _result_fixture("partial")
+    payload["metadata"]["catalog_version"] = "synthetic-catalog-version"
+    result = TripResult.model_validate(payload)
+    place_id = result.itinerary[0].activities[0].place_id
+
+    stale_calls = []
+
+    def stale_details(place_ids, *, expected_catalog_version):
+        stale_calls.append((place_ids, expected_catalog_version))
+        raise CatalogVersionMismatch("synthetic stale snapshot")
+
+    monkeypatch.setattr("src.ui.results.get_place_details", stale_details)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = True
+    app.run()
+    assert not app.exception
+    assert any("Основные карточки маршрута сохранены" in item.value for item in app.warning)
+    assert any("Условное место — учебная запись" in item.value for item in app.subheader)
+    assert not any("Синтетический адрес" in item.value for item in app.get("write"))
+    assert len(app.get("imgs")) == 0
+    assert stale_calls == [([place_id], "synthetic-catalog-version")]
+    assert app.session_state["trip_result"]["itinerary"][0]["activities"][0]["place_id"] == place_id
+
+    details = _synthetic_details(
+        place_id,
+        result.metadata.catalog_version,
+        photo_attribution="",
+    )
+
+    def unattributed_details(place_ids, *, expected_catalog_version):
+        assert expected_catalog_version == "synthetic-catalog-version"
+        return {requested_id: details for requested_id in place_ids}
+
+    monkeypatch.setattr("src.ui.results.get_place_details", unattributed_details)
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = True
+    app.run()
+    assert not app.exception
+    assert len(app.get("imgs")) == 0
