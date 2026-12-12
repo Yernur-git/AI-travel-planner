@@ -5,70 +5,101 @@ from pydantic import ValidationError
 
 from src.contracts.models import SCHEMA_VERSION, TripRequest, TripResult
 from src.planner.service import plan_trip
-from src.ui.results import render_trip_result
+from src.ui.results import date_range_label, render_trip_result
 from src.ui.theme import apply_theme
 
-st.set_page_config(page_title="Маршрут по Алматы · AI Travel Planner", page_icon="🌿", layout="wide")
+st.set_page_config(page_title="По пути · маршрут по Алматы", page_icon="🌿", layout="wide")
 apply_theme()
 
-st.title("Маршрут по Алматы")
-st.markdown("Подберите поездку по интересам и посмотрите, на чём основаны маршрут и расходы.")
-st.caption("Алматы · 1 путешественник · русский язык · 1–3 дня · KZT")
-st.info(
-    "Бронирование, оплата, проживание и дорога до Алматы не входят. "
-    "Неизвестные часы и расходы не считаются подтверждёнными или бесплатными."
+st.markdown(
+    """
+    <header class="travel-header">
+      <a class="travel-brand" href="#trip-intro" aria-label="По пути — начало страницы">
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 24 13 6l5 11 3-6 6 13H4Z"></path>
+          <path d="m10 13 3 3 3-3"></path>
+        </svg>
+        <span>по пути</span>
+      </a>
+      <span class="travel-header-meta">Планировщик поездки · Алматы</span>
+    </header>
+    <section class="page-intro" id="trip-intro">
+      <h1>Город в вашем ритме</h1>
+      <p>Интересные места, маршрут по дням и понятные расходы.</p>
+    </section>
+    """,
+    unsafe_allow_html=True,
 )
-with st.expander("Справка и ограничения планирования"):
-    st.write(
-        "Генерация вызывается только кнопкой отправки формы и может использовать квоту сервиса. "
-        "Поддерживается только Алматы. Бюджет относится ко всей поездке одного человека; "
-        "в него входят билеты, питание и местный транспорт. Неизвестные цены и часы остаются "
-        "неизвестными. Карта показывает только координаты из каталога и не строит маршрут."
-    )
-    st.write(
-        "Часть цен и часов относится к сохранённому снимку каталога и может измениться. "
-        "Редакционные оценки и их основания отмечаются отдельно от опубликованных цен. "
-        "Дополнительные описания, аккаунты и публикации не заменяют проверки расписания."
-    )
-
-form_column, route_column, side_column = st.columns([1, 2.1, 1.15], gap="medium")
+layout = st.container(key="trip-layout")
+with layout:
+    form_column, route_column, side_column = st.columns([1, 3.05, 1.25], gap="medium")
 form_error = None
 submitted = False
+trip_result = None
+form_error_placeholder = None
 
 with form_column:
-    st.subheader("Параметры поездки")
-    interest_labels = {
-        "culture": "Культура",
-        "history": "История",
-        "nature": "Природа",
-        "food": "Еда",
-        "walking": "Прогулки",
-    }
-    with st.form("trip_form", border=False):
-        start_date = st.date_input("Дата начала", value=date.today(), key="start_date")
-        end_date = st.date_input("Дата окончания", value=date.today(), key="end_date")
-        budget_kzt = st.number_input(
-            "Бюджет на всю поездку, KZT",
-            min_value=1,
-            value=10000,
-            step=1000,
-            key="budget_kzt",
-        )
-        interests = st.multiselect(
-            "Интересы",
-            options=list(interest_labels),
-            format_func=interest_labels.get,
-            default=["walking"],
-            key="interests",
-        )
-        submitted = st.form_submit_button(
-            "Составить маршрут",
-            type="primary",
-            width="stretch",
-            disabled=st.session_state.get("planning", False),
-            key="submit_trip",
-        )
-    st.caption("Только отправка формы запускает планирование.")
+    with st.container(border=True, key="form-panel"):
+        st.subheader("Ваша поездка")
+        interest_labels = {
+            "culture": "Культура",
+            "history": "История",
+            "nature": "Природа",
+            "food": "Еда",
+            "walking": "Прогулки",
+        }
+        with st.form("trip_form", border=False):
+            date_columns = st.columns(2, gap="small")
+            with date_columns[0]:
+                start_date = st.date_input(
+                    "Дата начала",
+                    value=date.today(),
+                    key="start_date",
+                    format="DD.MM.YYYY",
+                )
+            with date_columns[1]:
+                end_date = st.date_input(
+                    "Дата окончания",
+                    value=date.today(),
+                    key="end_date",
+                    format="DD.MM.YYYY",
+                )
+            budget_kzt = st.number_input(
+                "Бюджет на поездку",
+                min_value=1,
+                value=30000,
+                step=1000,
+                key="budget_kzt",
+                help="На одного путешественника, без жилья и дороги до города. Валюта — KZT.",
+            )
+            interests = st.multiselect(
+                "Что вам интересно?",
+                options=list(interest_labels),
+                format_func=interest_labels.get,
+                default=["walking"],
+                key="interests",
+            )
+            submitted = st.form_submit_button(
+                "Составить маршрут",
+                type="primary",
+                width="stretch",
+                disabled=st.session_state.get("planning", False),
+                key="submit_trip",
+            )
+        form_error_placeholder = st.empty()
+        st.caption("На одного · без жилья и дороги до Алматы")
+        with st.expander("Условия и ограничения планирования", expanded=False):
+            st.write(
+                "Поддерживается только Алматы. Бюджет относится ко всей поездке одного человека; "
+                "в него входят билеты, питание и местный транспорт. Бронирование, оплата, "
+                "проживание и дорога до города не входят."
+            )
+            st.write(
+                "Генерация запускается только отправкой формы и может использовать квоту сервиса. "
+                "Неизвестные цены и часы остаются неизвестными. Карта показывает координаты из "
+                "каталога без выдуманной линии маршрута. Данные снимка и дополнительные описания "
+                "не подтверждают расписание на дату поездки."
+            )
 
 if submitted:
     st.session_state.pop("trip_result", None)
@@ -106,29 +137,62 @@ if submitted:
                 st.session_state["planning"] = False
             st.session_state["trip_result"] = result.model_dump(mode="json")
 
-if form_error:
-    with form_column:
-        st.error(form_error)
+if form_error and form_error_placeholder is not None:
+    form_error_placeholder.error(form_error)
 
 if "trip_result" in st.session_state:
     try:
         trip_result = TripResult.model_validate(st.session_state["trip_result"])
     except ValidationError:
-        with route_column:
-            st.error("Результат не соответствует контракту TripResult и не может быть показан.")
-    else:
-        render_trip_result(
-            trip_result,
-            route_container=route_column,
-            map_container=side_column,
-            budget_container=side_column,
-            test_fixture=st.session_state.get("test_fixture", False),
+        trip_result = None
+
+with route_column:
+    if trip_result and trip_result.request:
+        request = trip_result.request
+        hero_title = "Маршрут по Алматы"
+        hero_subtitle = (
+            f"{date_range_label(request.start_date, request.end_date)} · "
+            f"{request.travelers} путешественник · {request.currency}"
         )
-else:
-    with route_column:
-        st.subheader("Ваш маршрут")
-        st.write("Укажите даты, бюджет и интересы, затем отправьте форму.")
-        st.caption("Результат появится здесь и останется доступен при переключении дней.")
-    with side_column:
-        st.subheader("Карта и бюджет")
-        st.caption("Появятся после отправки формы; карта покажет только известные координаты.")
+    else:
+        hero_title = "План поездки начинается здесь"
+        hero_subtitle = "Выберите даты, интересы и бюджет — маршрут появится в этом блоке."
+    with st.container(key="destination-hero"):
+        st.subheader(hero_title)
+        st.write(hero_subtitle)
+
+    route_panel = st.container(key="route-panel")
+    if trip_result is None:
+        with route_panel:
+            if "trip_result" in st.session_state:
+                st.error("Результат не соответствует контракту TripResult и не может быть показан.")
+            st.info(
+                "Укажите даты, бюджет и интересы, затем отправьте форму. "
+                "Места и проверенные сведения появятся после планирования."
+            )
+
+with side_column:
+    map_panel = st.container(border=True, key="map-panel")
+    budget_panel = st.container(border=True, key="budget-panel")
+    if trip_result is None:
+        with map_panel:
+            st.subheader("Всё рядом")
+            st.caption(
+                "После составления маршрута появятся только доступные координаты каталога. "
+                "Линия пути не моделируется."
+            )
+        with budget_panel:
+            st.subheader("Бюджет поездки")
+            st.caption(
+                "Здесь будут билеты, питание и местный транспорт. "
+                "Неизвестные суммы не считаются бесплатными."
+            )
+
+if trip_result is not None:
+    render_trip_result(
+        trip_result,
+        route_container=route_panel,
+        map_container=map_panel,
+        budget_container=budget_panel,
+        test_fixture=st.session_state.get("test_fixture", False),
+    )
