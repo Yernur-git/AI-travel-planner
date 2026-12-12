@@ -1,0 +1,71 @@
+{
+  "counts_before": {
+    "form_service": 1,
+    "gemini_transport": 3,
+    "ors_transport": 2,
+    "schedule_checks": 3,
+    "budget_checks": 3
+  },
+  "counts_after": {
+    "form_service": 1,
+    "gemini_transport": 3,
+    "ors_transport": 2,
+    "schedule_checks": 3,
+    "budget_checks": 3
+  },
+  "provider_call_delta": {
+    "Gemini": 0,
+    "ORS": 0
+  },
+  "result": "partial",
+  "schedule": "unknown",
+  "known_legs": [
+    {
+      "date": "2026-12-13",
+      "from_place_id": "almaty-botanical-garden",
+      "to_place_id": "almaty-panfilov-park",
+      "distance_m": 6213.5,
+      "duration_seconds": 4473.6,
+      "duration_minutes": 75,
+      "buffer_minutes": 15,
+      "required_minutes": 90,
+      "available_minutes": 165,
+      "via_activity_ids": [
+        "act-lunch-1"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "from_place_id": "almaty-zoo",
+      "to_place_id": "almaty-green-bazaar",
+      "distance_m": 1723.3,
+      "duration_seconds": 1240.8,
+      "duration_minutes": 21,
+      "buffer_minutes": 5,
+      "required_minutes": 26,
+      "available_minutes": 60,
+      "via_activity_ids": [
+        "act-lunch-2"
+      ]
+    }
+  ],
+  "unknown_leg_count": 4,
+  "source_count": 10,
+  "sources_match_catalogue": true,
+  "known_subtotal_kzt": 1427,
+  "unknown_cost_items": 9,
+  "budget_status": "unknown",
+  "budget_recalculation_matches": true,
+  "source_code_and_historical_hashes_unchanged": true,
+  "counter_method": "Python profiling at real provider transport entry; not independent packet capture. SDK retries=1 attempt, ORS retries=0.",
+  "limits": {
+    "form_submissions": 1,
+    "Gemini": 3,
+    "ORS": 12
+  },
+  "counter_snapshot_file_times": {
+    "before-interactions.json": "2026-12-12T21:12:15.155710+00:00",
+    "after-interactions.json": "2026-12-12T21:14:36.074479+00:00"
+  },
+  "note_on_observed_at": "Counts observed_at is the last function-entry time, not the time each snapshot file was copied. No new entries occurred during UI interactions."
+}

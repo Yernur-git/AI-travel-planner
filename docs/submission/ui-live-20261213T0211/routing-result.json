@@ -1,0 +1,949 @@
+{
+  "schema_version": "routing-v1",
+  "travel_mode": "walking",
+  "result": {
+    "schema_version": "1.1-draft",
+    "status": "partial",
+    "message": "Маршрут проверен частично: неизвестные данные перечислены в проверках.",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-12-13",
+      "end_date": "2026-12-14",
+      "budget_kzt": 30000,
+      "interests": [
+        "walking"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru"
+    },
+    "itinerary": [
+      {
+        "date": "2026-12-13",
+        "activities": [
+          {
+            "start_time": "10:00",
+            "end_time": "11:30",
+            "activity_id": "act-botanical-garden",
+            "kind": "visit",
+            "place_id": "almaty-botanical-garden",
+            "reason": "Выбрано по интересам: walking.",
+            "source_ids": [
+              "botanical-official",
+              "botanical-wikipedia",
+              "botanical-closed-20261207"
+            ],
+            "cost_basis_ids": [
+              "almaty-botanical-garden-entry"
+            ],
+            "place_name": "Главный Ботанический сад",
+            "cost_item_ids": [
+              "[\"2026-12-13\",\"entry\",[\"activity\",\"act-botanical-garden\"],\"almaty-botanical-garden-entry\"]"
+            ]
+          },
+          {
+            "start_time": "13:00",
+            "end_time": "13:30",
+            "activity_id": "act-lunch-1",
+            "kind": "meal",
+            "place_id": null,
+            "reason": "Один приём пищи; полнота питания за день не подтверждена.",
+            "source_ids": [],
+            "cost_basis_ids": [],
+            "place_name": null,
+            "cost_item_ids": [
+              "[\"2026-12-13\",\"food\",[\"activity\",\"act-lunch-1\"],\"missing:[\\\"food\\\",\\\"2026-12-13\\\",\\\"act-lunch-1\\\"]\"]"
+            ]
+          },
+          {
+            "start_time": "14:45",
+            "end_time": "15:45",
+            "activity_id": "act-panfilov-park",
+            "kind": "visit",
+            "place_id": "almaty-panfilov-park",
+            "reason": "Выбрано по интересам: walking.",
+            "source_ids": [
+              "panfilov-visit",
+              "panfilov-wikipedia"
+            ],
+            "cost_basis_ids": [
+              "almaty-panfilov-park-entry"
+            ],
+            "place_name": "Парк имени 28 гвардейцев-панфиловцев",
+            "cost_item_ids": [
+              "[\"2026-12-13\",\"entry\",[\"activity\",\"act-panfilov-park\"],\"almaty-panfilov-park-entry\"]"
+            ]
+          }
+        ],
+        "transfers": [
+          {
+            "from_activity_id": "act-botanical-garden",
+            "to_activity_id": "act-lunch-1",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          },
+          {
+            "from_activity_id": "act-lunch-1",
+            "to_activity_id": "act-panfilov-park",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          }
+        ],
+        "known_subtotal_kzt": 0,
+        "total_estimate_kzt": null
+      },
+      {
+        "date": "2026-12-14",
+        "activities": [
+          {
+            "start_time": "10:00",
+            "end_time": "12:00",
+            "activity_id": "act-zoo",
+            "kind": "visit",
+            "place_id": "almaty-zoo",
+            "reason": "Выбрано по интересам: walking.",
+            "source_ids": [
+              "zoo-citypass",
+              "zoo-wikipedia"
+            ],
+            "cost_basis_ids": [
+              "almaty-zoo-entry"
+            ],
+            "place_name": "Алматинский зоопарк",
+            "cost_item_ids": [
+              "[\"2026-12-14\",\"entry\",[\"activity\",\"act-zoo\"],\"almaty-zoo-entry\"]"
+            ]
+          },
+          {
+            "start_time": "12:30",
+            "end_time": "13:00",
+            "activity_id": "act-lunch-2",
+            "kind": "meal",
+            "place_id": null,
+            "reason": "Один приём пищи; полнота питания за день не подтверждена.",
+            "source_ids": [],
+            "cost_basis_ids": [],
+            "place_name": null,
+            "cost_item_ids": [
+              "[\"2026-12-14\",\"food\",[\"activity\",\"act-lunch-2\"],\"missing:[\\\"food\\\",\\\"2026-12-14\\\",\\\"act-lunch-2\\\"]\"]"
+            ]
+          },
+          {
+            "start_time": "13:30",
+            "end_time": "14:30",
+            "activity_id": "act-green-bazaar",
+            "kind": "visit",
+            "place_id": "almaty-green-bazaar",
+            "reason": "Выбрано по интересам: walking.",
+            "source_ids": [
+              "green-bazaar-tourism"
+            ],
+            "cost_basis_ids": [
+              "almaty-green-bazaar-entry"
+            ],
+            "place_name": "Зелёный базар",
+            "cost_item_ids": [
+              "[\"2026-12-14\",\"entry\",[\"activity\",\"act-green-bazaar\"],\"almaty-green-bazaar-entry\"]"
+            ]
+          }
+        ],
+        "transfers": [
+          {
+            "from_activity_id": "act-zoo",
+            "to_activity_id": "act-lunch-2",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          },
+          {
+            "from_activity_id": "act-lunch-2",
+            "to_activity_id": "act-green-bazaar",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          }
+        ],
+        "known_subtotal_kzt": 1427,
+        "total_estimate_kzt": null
+      }
+    ],
+    "budget": {
+      "currency": "KZT",
+      "limit_kzt": 30000,
+      "items": [
+        {
+          "cost_item_id": "[\"2026-12-13\",\"entry\",[\"activity\",\"act-botanical-garden\"],\"almaty-botanical-garden-entry\"]",
+          "date": "2026-12-13",
+          "activity_id": "act-botanical-garden",
+          "from_activity_id": null,
+          "to_activity_id": null,
+          "category": "entry",
+          "basis_id": "almaty-botanical-garden-entry",
+          "quantity": 1,
+          "unit_amount_kzt": null,
+          "amount_kzt": null,
+          "kind": "unknown",
+          "source_ids": [],
+          "assumption": "Опубликовано 932,14 KZT. Целочисленный CostBasis не представляет эту цену точно; округление не согласовано. Исходный тариф сохранён в botanical-tariff-2026; amount_kzt=null не означает бесплатно."
+        },
+        {
+          "cost_item_id": "[\"2026-12-13\",\"food\",[\"activity\",\"act-lunch-1\"],\"missing:[\\\"food\\\",\\\"2026-12-13\\\",\\\"act-lunch-1\\\"]\"]",
+          "date": "2026-12-13",
+          "activity_id": "act-lunch-1",
+          "from_activity_id": null,
+          "to_activity_id": null,
+          "category": "food",
+          "basis_id": "missing:[\"food\",\"2026-12-13\",\"act-lunch-1\"]",
+          "quantity": 1,
+          "unit_amount_kzt": null,
+          "amount_kzt": null,
+          "kind": "unknown",
+          "source_ids": [],
+          "assumption": null
+        },
+        {
+          "cost_item_id": "[\"2026-12-13\",\"entry\",[\"activity\",\"act-panfilov-park\"],\"almaty-panfilov-park-entry\"]",
+          "date": "2026-12-13",
+          "activity_id": "act-panfilov-park",
+          "from_activity_id": null,
+          "to_activity_id": null,
+          "category": "entry",
+          "basis_id": "almaty-panfilov-park-entry",
+          "quantity": 1,
+          "unit_amount_kzt": null,
+          "amount_kzt": null,
+          "kind": "unknown",
+          "source_ids": [],
+          "assumption": "Плата за вход не подтверждена просмотренными источниками. Не считать нулевой стоимостью."
+        },
+        {
+          "cost_item_id": "[\"2026-12-13\",\"transport\",[\"transfer\",\"act-botanical-garden\",\"act-lunch-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-13\\\",\\\"act-botanical-garden\\\",\\\"act-lunch-1\\\"]\"]",
+          "date": "2026-12-13",
+          "activity_id": null,
+          "from_activity_id": "act-botanical-garden",
+          "to_activity_id": "act-lunch-1",
+          "category": "transport",
+          "basis_id": "missing:[\"transport\",\"2026-12-13\",\"act-botanical-garden\",\"act-lunch-1\"]",
+          "quantity": 1,
+          "unit_amount_kzt": null,
+          "amount_kzt": null,
+          "kind": "unknown",
+          "source_ids": [],
+          "assumption": null
+        },
+        {
+          "cost_item_id": "[\"2026-12-13\",\"transport\",[\"transfer\",\"act-lunch-1\",\"act-panfilov-park\"],\"missing:[\\\"transport\\\",\\\"2026-12-13\\\",\\\"act-lunch-1\\\",\\\"act-panfilov-park\\\"]\"]",
+          "date": "2026-12-13",
+          "activity_id": null,
+          "from_activity_id": "act-lunch-1",
+          "to_activity_id": "act-panfilov-park",
+          "category": "transport",
+          "basis_id": "missing:[\"transport\",\"2026-12-13\",\"act-lunch-1\",\"act-panfilov-park\"]",
+          "quantity": 1,
+          "unit_amount_kzt": null,
+          "amount_kzt": null,
+          "kind": "unknown",
+          "source_ids": [],
+          "assumption": null
+        },
+        {
+          "cost_item_id": "[\"2026-12-14\",\"entry\",[\"activity\",\"act-zoo\"],\"almaty-zoo-entry\"]",
+          "date": "2026-12-14",
+          "activity_id": "act-zoo",
+          "from_activity_id": null,
+          "to_activity_id": null,
+          "category": "entry",
+          "basis_id": "almaty-zoo-entry",
+          "quantity": 1,
+          "unit_amount_kzt": 1427,
+          "amount_kzt": 1427,
+          "kind": "published_price",
+          "source_ids": [
+            "zoo-winter-news",
+            "zoo-tourism-age-20261204"
+          ],
+          "assumption": "Стандартный билет посетителя с 12 лет: 1427 KZT по Kazakhstan.travel, проверено 2026-12-04. Детский тариф 7–11 лет — 562 KZT, это другая категория; льготы, гражданство и дополнительные услуги этой карточкой не определены. Использовать только сценарий полного стандартного билета 12+, не как универсальную цену. Прямой сайт оператора не прочитан; будущий тариф не гарантирован; CityPass не предполагается."
+        },
+        {
+          "cost_item_id": "[\"2026-12-14\",\"food\",[\"activity\",\"act-lunch-2\"],\"missing:[\\\"food\\\",\\\"2026-12-14\\\",\\\"act-lunch-2\\\"]\"]",
+          "date": "2026-12-14",
+          "activity_id": "act-lunch-2",
+          "from_activity_id": null,
+          "to_activity_id": null,
+          "category": "food",
+          "basis_id": "missing:[\"food\",\"2026-12-14\",\"act-lunch-2\"]",
+          "quantity": 1,
+          "unit_amount_kzt": null,
+          "amount_kzt": null,
+          "kind": "unknown",
+          "source_ids": [],
+          "assumption": null
+        },
+        {
+          "cost_item_id": "[\"2026-12-14\",\"entry\",[\"activity\",\"act-green-bazaar\"],\"almaty-green-bazaar-entry\"]",
+          "date": "2026-12-14",
+          "activity_id": "act-green-bazaar",
+          "from_activity_id": null,
+          "to_activity_id": null,
+          "category": "entry",
+          "basis_id": "almaty-green-bazaar-entry",
+          "quantity": 1,
+          "unit_amount_kzt": null,
+          "amount_kzt": null,
+          "kind": "unknown",
+          "source_ids": [],
+          "assumption": "Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным."
+        },
+        {
+          "cost_item_id": "[\"2026-12-14\",\"transport\",[\"transfer\",\"act-zoo\",\"act-lunch-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-14\\\",\\\"act-zoo\\\",\\\"act-lunch-2\\\"]\"]",
+          "date": "2026-12-14",
+          "activity_id": null,
+          "from_activity_id": "act-zoo",
+          "to_activity_id": "act-lunch-2",
+          "category": "transport",
+          "basis_id": "missing:[\"transport\",\"2026-12-14\",\"act-zoo\",\"act-lunch-2\"]",
+          "quantity": 1,
+          "unit_amount_kzt": null,
+          "amount_kzt": null,
+          "kind": "unknown",
+          "source_ids": [],
+          "assumption": null
+        },
+        {
+          "cost_item_id": "[\"2026-12-14\",\"transport\",[\"transfer\",\"act-lunch-2\",\"act-green-bazaar\"],\"missing:[\\\"transport\\\",\\\"2026-12-14\\\",\\\"act-lunch-2\\\",\\\"act-green-bazaar\\\"]\"]",
+          "date": "2026-12-14",
+          "activity_id": null,
+          "from_activity_id": "act-lunch-2",
+          "to_activity_id": "act-green-bazaar",
+          "category": "transport",
+          "basis_id": "missing:[\"transport\",\"2026-12-14\",\"act-lunch-2\",\"act-green-bazaar\"]",
+          "quantity": 1,
+          "unit_amount_kzt": null,
+          "amount_kzt": null,
+          "kind": "unknown",
+          "source_ids": [],
+          "assumption": null
+        }
+      ],
+      "known_subtotal_kzt": 1427,
+      "unknown_cost_item_ids": [
+        "[\"2026-12-13\",\"entry\",[\"activity\",\"act-botanical-garden\"],\"almaty-botanical-garden-entry\"]",
+        "[\"2026-12-13\",\"food\",[\"activity\",\"act-lunch-1\"],\"missing:[\\\"food\\\",\\\"2026-12-13\\\",\\\"act-lunch-1\\\"]\"]",
+        "[\"2026-12-13\",\"entry\",[\"activity\",\"act-panfilov-park\"],\"almaty-panfilov-park-entry\"]",
+        "[\"2026-12-13\",\"transport\",[\"transfer\",\"act-botanical-garden\",\"act-lunch-1\"],\"missing:[\\\"transport\\\",\\\"2026-12-13\\\",\\\"act-botanical-garden\\\",\\\"act-lunch-1\\\"]\"]",
+        "[\"2026-12-13\",\"transport\",[\"transfer\",\"act-lunch-1\",\"act-panfilov-park\"],\"missing:[\\\"transport\\\",\\\"2026-12-13\\\",\\\"act-lunch-1\\\",\\\"act-panfilov-park\\\"]\"]",
+        "[\"2026-12-14\",\"food\",[\"activity\",\"act-lunch-2\"],\"missing:[\\\"food\\\",\\\"2026-12-14\\\",\\\"act-lunch-2\\\"]\"]",
+        "[\"2026-12-14\",\"entry\",[\"activity\",\"act-green-bazaar\"],\"almaty-green-bazaar-entry\"]",
+        "[\"2026-12-14\",\"transport\",[\"transfer\",\"act-zoo\",\"act-lunch-2\"],\"missing:[\\\"transport\\\",\\\"2026-12-14\\\",\\\"act-zoo\\\",\\\"act-lunch-2\\\"]\"]",
+        "[\"2026-12-14\",\"transport\",[\"transfer\",\"act-lunch-2\",\"act-green-bazaar\"],\"missing:[\\\"transport\\\",\\\"2026-12-14\\\",\\\"act-lunch-2\\\",\\\"act-green-bazaar\\\"]\"]"
+      ],
+      "total_estimate_kzt": null,
+      "budget_status": "unknown",
+      "remaining_kzt": null,
+      "issues": [
+        {
+          "code": "MISSING_COST",
+          "message": "Cost basis almaty-botanical-garden-entry has an unknown amount.",
+          "date": "2026-12-13",
+          "activity_id": "act-botanical-garden"
+        },
+        {
+          "code": "MISSING_COST",
+          "message": "food cost is missing for act-lunch-1.",
+          "date": "2026-12-13",
+          "activity_id": "act-lunch-1"
+        },
+        {
+          "code": "MISSING_COST",
+          "message": "Cost basis almaty-panfilov-park-entry has an unknown amount.",
+          "date": "2026-12-13",
+          "activity_id": "act-panfilov-park"
+        },
+        {
+          "code": "MISSING_COST",
+          "message": "Local transport cost is missing for act-botanical-garden -> act-lunch-1.",
+          "date": "2026-12-13",
+          "activity_id": "act-botanical-garden"
+        },
+        {
+          "code": "MISSING_COST",
+          "message": "Local transport cost is missing for act-lunch-1 -> act-panfilov-park.",
+          "date": "2026-12-13",
+          "activity_id": "act-lunch-1"
+        },
+        {
+          "code": "MISSING_COST",
+          "message": "food cost is missing for act-lunch-2.",
+          "date": "2026-12-14",
+          "activity_id": "act-lunch-2"
+        },
+        {
+          "code": "MISSING_COST",
+          "message": "Cost basis almaty-green-bazaar-entry has an unknown amount.",
+          "date": "2026-12-14",
+          "activity_id": "act-green-bazaar"
+        },
+        {
+          "code": "MISSING_COST",
+          "message": "Local transport cost is missing for act-zoo -> act-lunch-2.",
+          "date": "2026-12-14",
+          "activity_id": "act-zoo"
+        },
+        {
+          "code": "MISSING_COST",
+          "message": "Local transport cost is missing for act-lunch-2 -> act-green-bazaar.",
+          "date": "2026-12-14",
+          "activity_id": "act-lunch-2"
+        }
+      ]
+    },
+    "schedule_check": {
+      "status": "unknown",
+      "issues": [
+        {
+          "code": "UNKNOWN_OPENING_HOURS",
+          "message": "Часы на эту дату неизвестны.",
+          "date": "2026-12-13",
+          "activity_id": "act-panfilov-park"
+        },
+        {
+          "code": "UNKNOWN_TRANSFER_TIME",
+          "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+          "date": "2026-12-13",
+          "activity_id": "act-lunch-1"
+        },
+        {
+          "code": "UNKNOWN_TRANSFER_TIME",
+          "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+          "date": "2026-12-13",
+          "activity_id": "act-panfilov-park"
+        },
+        {
+          "code": "UNKNOWN_OPENING_HOURS",
+          "message": "Часы на эту дату неизвестны.",
+          "date": "2026-12-14",
+          "activity_id": "act-zoo"
+        },
+        {
+          "code": "UNKNOWN_OPENING_HOURS",
+          "message": "Часы на эту дату неизвестны.",
+          "date": "2026-12-14",
+          "activity_id": "act-green-bazaar"
+        },
+        {
+          "code": "UNKNOWN_TRANSFER_TIME",
+          "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+          "date": "2026-12-14",
+          "activity_id": "act-lunch-2"
+        },
+        {
+          "code": "UNKNOWN_TRANSFER_TIME",
+          "message": "Нет независимой оценки времени перехода; число модели не подтверждает его.",
+          "date": "2026-12-14",
+          "activity_id": "act-green-bazaar"
+        },
+        {
+          "code": "UNKNOWN_ROUTING",
+          "message": "act-botanical-garden → act-lunch-1: MISSING_COORDINATES. Дорожная оценка неизвестна.",
+          "date": "2026-12-13",
+          "activity_id": "act-lunch-1"
+        },
+        {
+          "code": "UNKNOWN_ROUTING",
+          "message": "act-lunch-1 → act-panfilov-park: MISSING_COORDINATES. Дорожная оценка неизвестна.",
+          "date": "2026-12-13",
+          "activity_id": "act-panfilov-park"
+        },
+        {
+          "code": "UNKNOWN_ROUTING",
+          "message": "act-zoo → act-lunch-2: MISSING_COORDINATES. Дорожная оценка неизвестна.",
+          "date": "2026-12-14",
+          "activity_id": "act-lunch-2"
+        },
+        {
+          "code": "UNKNOWN_ROUTING",
+          "message": "act-lunch-2 → act-green-bazaar: MISSING_COORDINATES. Дорожная оценка неизвестна.",
+          "date": "2026-12-14",
+          "activity_id": "act-green-bazaar"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "source_id": "botanical-official",
+        "url": "https://botsad.kz/ru",
+        "title": "Главный Ботанический сад",
+        "publisher": "Институт ботаники и фитоинтродукции",
+        "checked_at": "2026-11-26T22:24:52+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-botanical-garden",
+            "field": "name",
+            "value": "Главный Ботанический сад"
+          },
+          {
+            "entity_id": "almaty-botanical-garden",
+            "field": "address",
+            "value": "Алматы, ул. Тимирязева, 36д, к.2 (северный вход)"
+          },
+          {
+            "entity_id": "almaty-botanical-garden",
+            "field": "reported_opening_hours",
+            "value": "Ежедневно 09:00–18:00; первый понедельник месяца — санитарный день. У кассы технический перерыв 15:00–15:30."
+          },
+          {
+            "entity_id": "almaty-botanical-garden",
+            "field": "opening_hours",
+            "value": "Вт–вс 09:00–18:00. Понедельники не нормализованы: первый понедельник месяца санитарный, остальные открыты по общему графику. Кассовый перерыв 15:00–15:30 не меняет часы территории."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "botanical-wikipedia",
+        "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%BE%D1%82%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%B0%D0%B4",
+        "title": "Алматинский ботанический сад",
+        "publisher": "Википедия (участники)",
+        "checked_at": "2026-11-26T22:32:17+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-botanical-garden",
+            "field": "coordinates",
+            "value": "43°13′30″ N, 76°54′54″ E; координаты территории, не входа"
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "panfilov-visit",
+        "url": "https://visitalmaty.kz/activity/park-im-28-gvardejczev-panfilovczev/",
+        "title": "Парк имени 28 гвардейцев-панфиловцев",
+        "publisher": "Visit Almaty",
+        "checked_at": "2026-11-26T22:28:09+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-panfilov-park",
+            "field": "name",
+            "value": "Парк имени 28 гвардейцев-панфиловцев"
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "panfilov-wikipedia",
+        "url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%BA_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_28_%D0%B3%D0%B2%D0%B0%D1%80%D0%B4%D0%B5%D0%B9%D1%86%D0%B5%D0%B2-%D0%BF%D0%B0%D0%BD%D1%84%D0%B8%D0%BB%D0%BE%D0%B2%D1%86%D0%B5%D0%B2",
+        "title": "Парк имени 28 гвардейцев-панфиловцев",
+        "publisher": "Википедия (участники)",
+        "checked_at": "2026-11-26T22:32:17+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-panfilov-park",
+            "field": "coordinates",
+            "value": "43°15′32″ N, 76°57′13″ E; точка территории, не входа"
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "zoo-citypass",
+        "url": "https://almaty.citypass.kz/ru/attractions/almatinskiy-zoopark",
+        "title": "Алматинский Зоопарк",
+        "publisher": "CityPass",
+        "checked_at": "2026-11-26T22:28:09+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-zoo",
+            "field": "name",
+            "value": "Алматинский зоопарк"
+          },
+          {
+            "entity_id": "almaty-zoo",
+            "field": "address",
+            "value": "Алматы, ул. Есенберлина, 166"
+          },
+          {
+            "entity_id": "almaty-zoo",
+            "field": "reported_opening_hours",
+            "value": "Ежедневно 09:00–19:30; расходится с зимним сообщением от 12.11.2026. Бесплатность указана только для владельцев CityPass, не для всех."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "zoo-winter-news",
+        "url": "https://kz.kursiv.media/2026-11-12/devy-almatinskii-zoopark-sokrashhaet-vremya-raboty-radi-zhivotnyh/",
+        "title": "Алматинский зоопарк: зимний график",
+        "publisher": "Kursiv LifeStyle",
+        "checked_at": "2026-11-26T22:32:17+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-zoo",
+            "field": "reported_opening_hours",
+            "value": "Сообщение 12.11.2026: зимние часы 09:00–17:00, касса до 16:00; CityPass ещё показывает 19:30. Прямой сайт оператора вернул 502; конфликт не закрыт."
+          },
+          {
+            "entity_id": "almaty-zoo-entry",
+            "field": "amount_kzt",
+            "value": "Взрослый вход 1427 KZT; детский 562 KZT. Издание ссылается на администрацию зоопарка и изменение с 15 января 2026."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "zoo-wikipedia",
+        "url": "https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%BE%D0%BE%D0%BF%D0%B0%D1%80%D0%BA",
+        "title": "Алматинский зоопарк",
+        "publisher": "Википедия (участники)",
+        "checked_at": "2026-11-26T22:32:17+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-zoo",
+            "field": "coordinates",
+            "value": "43°15′48″ N, 76°58′27″ E; территория зоопарка, не точка кассы."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "green-bazaar-tourism",
+        "url": "https://kazakhstan.travel/ru/attractions/404",
+        "title": "Зелёный базар",
+        "publisher": "Kazakhstan.travel",
+        "checked_at": "2026-11-26T22:32:17+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-green-bazaar",
+            "field": "name",
+            "value": "Зелёный базар"
+          },
+          {
+            "entity_id": "almaty-green-bazaar",
+            "field": "address",
+            "value": "Алматы, ул. Жибек Жолы, 53"
+          },
+          {
+            "entity_id": "almaty-green-bazaar",
+            "field": "coordinates",
+            "value": "43.26320, 76.95520; точка рынка, не маршрута."
+          },
+          {
+            "entity_id": "almaty-green-bazaar",
+            "field": "reported_opening_hours",
+            "value": "09:00–19:00 указано рядом с адресом; дни недели не уточнены. Цены покупок/питания и цена входа не указаны."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "zoo-tourism-age-20261204",
+        "url": "https://kazakhstan.travel/en/attractions/416",
+        "title": "Almaty Zoo: возрастные категории входных билетов",
+        "publisher": "Kazakhstan.travel",
+        "checked_at": "2026-12-04T16:26:31+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-zoo-entry",
+            "field": "amount_kzt",
+            "value": "1427 KZT для посетителей с 12 лет; 562 KZT для детей 7–11 лет. Гражданство и льготы в этой карточке не уточнены; прямой тариф оператора не проверен."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "botanical-closed-20261207",
+        "url": "https://botsad.kz/ru/news/view/7_dekabrya_sanitarnii_den",
+        "title": "7 декабря санитарный день: закрытие Главного Ботанического сада",
+        "publisher": "Институт ботаники и фитоинтродукции",
+        "checked_at": "2026-12-07T00:40:25+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-botanical-garden",
+            "field": "opening_hours",
+            "value": "Объявление от 3 декабря 2026: 7 декабря 2026 ботсад закрыт для плановых санитарных работ. Оператор допускает перенос санитарного дня по техническим причинам или при совпадении с праздником. Подтверждается только исключение 2026-12-07; прочие понедельники остаются unknown. Время публикации не указано."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      }
+    ],
+    "warnings": [
+      {
+        "code": "CATALOG_SNAPSHOT",
+        "message": "Каталог является снимком: будущие цены и часы работы не гарантированы."
+      },
+      {
+        "code": "FOOD_COVERAGE_UNVERIFIED",
+        "message": "Стоимость meal относится к одному приёму пищи; полнота питания за день не подтверждена."
+      },
+      {
+        "code": "UNKNOWN_OPENING_HOURS",
+        "message": "Часы на эту дату неизвестны."
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его."
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его."
+      },
+      {
+        "code": "UNKNOWN_OPENING_HOURS",
+        "message": "Часы на эту дату неизвестны."
+      },
+      {
+        "code": "UNKNOWN_OPENING_HOURS",
+        "message": "Часы на эту дату неизвестны."
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его."
+      },
+      {
+        "code": "UNKNOWN_TRANSFER_TIME",
+        "message": "Нет независимой оценки времени перехода; число модели не подтверждает его."
+      },
+      {
+        "code": "UNKNOWN_ROUTING",
+        "message": "act-botanical-garden → act-lunch-1: MISSING_COORDINATES. Дорожная оценка неизвестна."
+      },
+      {
+        "code": "UNKNOWN_ROUTING",
+        "message": "act-lunch-1 → act-panfilov-park: MISSING_COORDINATES. Дорожная оценка неизвестна."
+      },
+      {
+        "code": "UNKNOWN_ROUTING",
+        "message": "act-zoo → act-lunch-2: MISSING_COORDINATES. Дорожная оценка неизвестна."
+      },
+      {
+        "code": "UNKNOWN_ROUTING",
+        "message": "act-lunch-2 → act-green-bazaar: MISSING_COORDINATES. Дорожная оценка неизвестна."
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-botanical-garden-entry has an unknown amount."
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "food cost is missing for act-lunch-1."
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-panfilov-park-entry has an unknown amount."
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for act-botanical-garden -> act-lunch-1."
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for act-lunch-1 -> act-panfilov-park."
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "food cost is missing for act-lunch-2."
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Cost basis almaty-green-bazaar-entry has an unknown amount."
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for act-zoo -> act-lunch-2."
+      },
+      {
+        "code": "MISSING_COST",
+        "message": "Local transport cost is missing for act-lunch-2 -> act-green-bazaar."
+      }
+    ],
+    "errors": [],
+    "metadata": {
+      "catalog_version": "sha256:90eb8271e854720d9666259aeaae7be77adcf65e975cfaa8d6e025b482416d5f",
+      "prompt_version": "gemini-trip-routing-v1",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 3,
+      "mode": "ai"
+    }
+  },
+  "legs": [
+    {
+      "date": "2026-12-13",
+      "from_activity_id": "act-botanical-garden",
+      "to_activity_id": "act-lunch-1",
+      "from_place_id": "almaty-botanical-garden",
+      "to_place_id": null,
+      "travel_mode": "walking",
+      "profile": "foot-walking",
+      "provider": "openrouteservice",
+      "distance_m": null,
+      "duration_seconds": null,
+      "duration_minutes": null,
+      "buffer_minutes": null,
+      "required_minutes": null,
+      "departure_at": "2026-12-13T11:30:00+05:00",
+      "arrival_at": null,
+      "ready_at": null,
+      "unknown_reason": "MISSING_COORDINATES",
+      "http_status": null,
+      "provider_error_code": null,
+      "via_activity_ids": [],
+      "available_minutes": 90,
+      "source_url": "https://openrouteservice.org/",
+      "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap; CC-BY-SA 4.0",
+      "limitations": "Оценка дорожной сети, без live traffic, пробок и различий будней/выходных. Резерв — редакционное допущение, время не гарантировано. Такси: только автомобильное движение, без подачи, цены и специальных полос. Общественный транспорт, ожидания и пересадки не рассчитаны.",
+      "checked_at": null
+    },
+    {
+      "date": "2026-12-13",
+      "from_activity_id": "act-botanical-garden",
+      "to_activity_id": "act-panfilov-park",
+      "from_place_id": "almaty-botanical-garden",
+      "to_place_id": "almaty-panfilov-park",
+      "travel_mode": "walking",
+      "profile": "foot-walking",
+      "provider": "openrouteservice",
+      "distance_m": 6213.5,
+      "duration_seconds": 4473.6,
+      "duration_minutes": 75,
+      "buffer_minutes": 15,
+      "required_minutes": 90,
+      "departure_at": "2026-12-13T11:30:00+05:00",
+      "arrival_at": "2026-12-13T12:45:00+05:00",
+      "ready_at": "2026-12-13T13:00:00+05:00",
+      "unknown_reason": null,
+      "http_status": null,
+      "provider_error_code": null,
+      "via_activity_ids": [
+        "act-lunch-1"
+      ],
+      "available_minutes": 165,
+      "source_url": "https://openrouteservice.org/",
+      "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap; CC-BY-SA 4.0",
+      "limitations": "Оценка дорожной сети, без live traffic, пробок и различий будней/выходных. Резерв — редакционное допущение, время не гарантировано. Такси: только автомобильное движение, без подачи, цены и специальных полос. Общественный транспорт, ожидания и пересадки не рассчитаны. Прямой участок — нижняя граница; путь через промежуточные остановки неизвестен. arrival_at/ready_at — самые ранние оценки без остановок.",
+      "checked_at": "2026-12-12T21:11:36.994908Z"
+    },
+    {
+      "date": "2026-12-13",
+      "from_activity_id": "act-lunch-1",
+      "to_activity_id": "act-panfilov-park",
+      "from_place_id": null,
+      "to_place_id": "almaty-panfilov-park",
+      "travel_mode": "walking",
+      "profile": "foot-walking",
+      "provider": "openrouteservice",
+      "distance_m": null,
+      "duration_seconds": null,
+      "duration_minutes": null,
+      "buffer_minutes": null,
+      "required_minutes": null,
+      "departure_at": "2026-12-13T13:30:00+05:00",
+      "arrival_at": null,
+      "ready_at": null,
+      "unknown_reason": "MISSING_COORDINATES",
+      "http_status": null,
+      "provider_error_code": null,
+      "via_activity_ids": [],
+      "available_minutes": 75,
+      "source_url": "https://openrouteservice.org/",
+      "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap; CC-BY-SA 4.0",
+      "limitations": "Оценка дорожной сети, без live traffic, пробок и различий будней/выходных. Резерв — редакционное допущение, время не гарантировано. Такси: только автомобильное движение, без подачи, цены и специальных полос. Общественный транспорт, ожидания и пересадки не рассчитаны.",
+      "checked_at": null
+    },
+    {
+      "date": "2026-12-14",
+      "from_activity_id": "act-zoo",
+      "to_activity_id": "act-lunch-2",
+      "from_place_id": "almaty-zoo",
+      "to_place_id": null,
+      "travel_mode": "walking",
+      "profile": "foot-walking",
+      "provider": "openrouteservice",
+      "distance_m": null,
+      "duration_seconds": null,
+      "duration_minutes": null,
+      "buffer_minutes": null,
+      "required_minutes": null,
+      "departure_at": "2026-12-14T12:00:00+05:00",
+      "arrival_at": null,
+      "ready_at": null,
+      "unknown_reason": "MISSING_COORDINATES",
+      "http_status": null,
+      "provider_error_code": null,
+      "via_activity_ids": [],
+      "available_minutes": 30,
+      "source_url": "https://openrouteservice.org/",
+      "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap; CC-BY-SA 4.0",
+      "limitations": "Оценка дорожной сети, без live traffic, пробок и различий будней/выходных. Резерв — редакционное допущение, время не гарантировано. Такси: только автомобильное движение, без подачи, цены и специальных полос. Общественный транспорт, ожидания и пересадки не рассчитаны.",
+      "checked_at": null
+    },
+    {
+      "date": "2026-12-14",
+      "from_activity_id": "act-zoo",
+      "to_activity_id": "act-green-bazaar",
+      "from_place_id": "almaty-zoo",
+      "to_place_id": "almaty-green-bazaar",
+      "travel_mode": "walking",
+      "profile": "foot-walking",
+      "provider": "openrouteservice",
+      "distance_m": 1723.3,
+      "duration_seconds": 1240.8,
+      "duration_minutes": 21,
+      "buffer_minutes": 5,
+      "required_minutes": 26,
+      "departure_at": "2026-12-14T12:00:00+05:00",
+      "arrival_at": "2026-12-14T12:21:00+05:00",
+      "ready_at": "2026-12-14T12:26:00+05:00",
+      "unknown_reason": null,
+      "http_status": null,
+      "provider_error_code": null,
+      "via_activity_ids": [
+        "act-lunch-2"
+      ],
+      "available_minutes": 60,
+      "source_url": "https://openrouteservice.org/",
+      "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap; CC-BY-SA 4.0",
+      "limitations": "Оценка дорожной сети, без live traffic, пробок и различий будней/выходных. Резерв — редакционное допущение, время не гарантировано. Такси: только автомобильное движение, без подачи, цены и специальных полос. Общественный транспорт, ожидания и пересадки не рассчитаны. Прямой участок — нижняя граница; путь через промежуточные остановки неизвестен. arrival_at/ready_at — самые ранние оценки без остановок.",
+      "checked_at": "2026-12-12T21:11:37.373007Z"
+    },
+    {
+      "date": "2026-12-14",
+      "from_activity_id": "act-lunch-2",
+      "to_activity_id": "act-green-bazaar",
+      "from_place_id": null,
+      "to_place_id": "almaty-green-bazaar",
+      "travel_mode": "walking",
+      "profile": "foot-walking",
+      "provider": "openrouteservice",
+      "distance_m": null,
+      "duration_seconds": null,
+      "duration_minutes": null,
+      "buffer_minutes": null,
+      "required_minutes": null,
+      "departure_at": "2026-12-14T13:00:00+05:00",
+      "arrival_at": null,
+      "ready_at": null,
+      "unknown_reason": "MISSING_COORDINATES",
+      "http_status": null,
+      "provider_error_code": null,
+      "via_activity_ids": [],
+      "available_minutes": 30,
+      "source_url": "https://openrouteservice.org/",
+      "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap; CC-BY-SA 4.0",
+      "limitations": "Оценка дорожной сети, без live traffic, пробок и различий будней/выходных. Резерв — редакционное допущение, время не гарантировано. Такси: только автомобильное движение, без подачи, цены и специальных полос. Общественный транспорт, ожидания и пересадки не рассчитаны.",
+      "checked_at": null
+    }
+  ],
+  "routing_requests": 2
+}
