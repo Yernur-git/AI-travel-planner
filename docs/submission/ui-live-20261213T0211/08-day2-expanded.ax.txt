@@ -1,0 +1,287 @@
+Browser tab: 1, Title: "По пути · маршрут по Алматы", URL: "http://127.0.0.1:8507/".
+0 AXWebArea По пути · маршрут по Алматы, URL: 127.0.0.1:8507/
+	1 container
+		2 container
+			3 link Description: Skip to main content, Value: 127.0.0.1:8507/#stMain
+			4 container stMain
+				5 container
+					6 link Description: По пути — начало страницы, Value: 127.0.0.1:8507/#trip-intro
+					7 text Планировщик поездки · Алматы
+					8 container trip-intro
+						9 heading Город в вашем ритме, Value: 1, ID: gorod-v-vashem-ritme
+							10 text Город в вашем ритме
+							11 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#gorod-v-vashem-ritme
+						12 text Интересные места, маршрут по дням и понятные расходы.
+				13 heading Ваша поездка, Value: 3, ID: vasha-poezdka
+					14 text Ваша поездка
+					15 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#vasha-poezdka
+				16 container
+					17 container Description: Дата начала, ID: react-aria8584151204-:r8:
+						18 stepper Description: day, Дата начала, Value: 13, ID: react-aria8584151204-:rd:
+						19 stepper Description: month, Дата начала, Value: 12, ID: react-aria8584151204-:rh:
+						20 stepper Description: year, Дата начала, Value: 2026, ID: react-aria8584151204-:rl:
+					21 pop up button (collapsed) Description: Choose date, Secondary Actions: Expand
+				22 container
+					23 container Description: Дата окончания, ID: react-aria8584151204-:rp:
+						24 stepper Description: day, Дата окончания, Value: 14, ID: react-aria8584151204-:ru:
+						25 stepper Description: month, Дата окончания, Value: 12, ID: react-aria8584151204-:r12:
+						26 stepper Description: year, Дата окончания, Value: 2026, ID: react-aria8584151204-:r16:
+					27 pop up button (collapsed) Description: Choose date, Secondary Actions: Expand
+				28 container
+					29 button Help for Бюджет на поездку
+					30 stepper (settable, integer) Description: Бюджет на поездку, Value: 30000, ID: :r18:
+					31 button Decrement
+					32 button Increment
+				33 container
+					34 container Selected values
+						35 container Прогулки
+							36 text Прогулки
+							37 button Remove Прогулки
+					38 combo box (collapsed, settable) Description: Что вам интересно?, ID: react-aria8584151204-:r1m:, Secondary Actions: Expand
+					39 button Description: Clear all, ID: react-aria8584151204-:r1t:
+					40 pop up button (collapsed) Description: Open, ID: react-aria8584151204-:r1i:, Secondary Actions: Expand
+				41 container
+					42 button Help for Как передвигаться?
+					43 Description: Как передвигаться?, ID: react-aria8584151204-:r23:
+						44 container
+							45 radio button (settable, integer) Description: Пешком, Value: 1
+							46 text Пешком
+						47 container
+							48 radio button (settable, integer) Description: Велосипед, Value: 0
+							49 text Велосипед
+						50 container
+							51 radio button (settable, integer) Description: Машина, Value: 0
+							52 text Машина
+						53 container
+							54 radio button (settable, integer) Description: Такси, Value: 0
+							55 text Такси
+				56 button Составить маршрут
+					57 text Составить маршрут
+				58 text На одного · без жилья и дороги до Алматы
+				59 button (collapsed) Условия и ограничения планирования, Secondary Actions: Expand
+					60 text Условия и ограничения планирования
+				61 heading Маршрут по Алматы, Value: 3, ID: marshrut-po-almaty
+					62 text Маршрут по Алматы
+					63 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#marshrut-po-almaty
+				64 text 13–14 декабря 2026 · 1 путешественник · KZT · Пешком
+				70 heading Маршрут проверен частично, Value: 3, ID: marshrut-proveren-chastichno
+					71 text Маршрут проверен частично
+					72 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#marshrut-proveren-chastichno
+				73 text Неизвестные часы, переходы и расходы не подтверждены; соответствие бюджету не гарантируется.
+				247 button (collapsed) Ограничения и подробности проверки, Secondary Actions: Expand
+					248 text Ограничения и подробности проверки
+				223 text Бюджет поездки
+				224 container
+					225 text Известная часть
+					226 text 1 427 KZT
+				227 text Лимит 30 000 KZT · полный итог неизвестен
+				228 text Билеты: 1 427 KZT · неизвестных позиций: 3
+				229 text Питание: сумма неизвестна · позиций: 2
+				230 text Транспорт: сумма неизвестна · позиций: 4
+				76 text 30 000 KZT на всю поездку · Прогулки · Пешком
+				77 Description: День маршрута, ID: react-aria8584151204-:r3a:
+					78 container
+						79 radio button (settable, integer) Description: День 1 · 13 дек, Value: 0
+						80 text День 1 · 13 дек
+					81 container
+						82 radio button (settable, integer) Description: День 2 · 14 дек, Value: 1
+						83 text День 2 · 14 дек
+				84 text Известные расходы дня: 1 427 KZT · полная сумма дня неизвестна · Проверка расписания: неизвестно
+				85 container
+					86 text Передвижение: Пешком  · дорожные оценки openrouteservice
+				87 text Пробки, час пик и различия будней и выходных не учтены. Такси — только оценка движения автомобиля, без подачи машины и цены. Автобусы, ожидания и пересадки не рассчитаны.
+				88 container
+					89 link Description: © openrouteservice by HeiGIT, Value: openrouteservice.org/
+					90 text  · данные 
+					91 link Description: OpenStreetMap, Value: openstreetmap.org/copyright
+					92 text  · 
+					93 link Description: CC-BY-SA 4.0, Value: creativecommons.org/licenses/by-sa/4.0/
+				231 container
+					232 button (expanded) Источник и ограничения логистики, Secondary Actions: Collapse
+						233 text Источник и ограничения логистики
+					234 container
+						235 text Источник: 
+						236 link Description: https://openrouteservice.org/, Value: openrouteservice.org/
+					237 text Атрибуция: © openrouteservice by HeiGIT | Data from OpenStreetMap; CC-BY-SA 4.0
+					238 text Оценка дорожной сети, без live traffic, пробок и различий будней/выходных. Резерв — редакционное допущение, время не гарантировано. Такси: только автомобильное движение, без подачи, цены и специальных полос. Общественный транспорт, ожидания и пересадки не рассчитаны.
+					239 text Для нижней границы: Прямой участок — нижняя граница; путь через промежуточные остановки неизвестен. arrival_at/ready_at — самые ранние оценки без остановок.
+					240 container
+						241 text Дорожные оценки получены: 13 декабря, 02 :11  (время Алматы)
+					242 text Резерв — редакционное правило: не меньше 5 минут и не меньше 20% времени в пути. Подъезды, входы и места остановки не проверены; используются координаты мест из каталога.
+					243 text Стоимость передвижения выбранным способом не рассчитана и показана в бюджете как неизвестная.
+					244 text Запросов к сервису маршрутов при составлении: 2. Перерисовка страницы новых запросов не выполняет.
+				96 container
+					97 container
+						98 text 10 :00 –12 :00
+					99 text Место 1 · Посещение
+					100 heading Алматинский зоопарк, Value: 3, ID: almatinskiy-zoopark
+						101 text Алматинский зоопарк
+						102 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#almatinskiy-zoopark
+					103 text Зоопарк с отдельными экспозициями птиц, копытных, хищных млекопитающих и приматов, а также аквариумом и экзотариумом.
+					104 container
+						105 text Адрес:  Алматы, ул. Есенберлина, 166
+					249 text Билеты: 1 427 KZT
+					250 button (expanded) Почему выбрано, источники и подробности, Secondary Actions: Collapse
+						251 text Почему выбрано, источники и подробности
+					277 container
+						278 text Почему выбрано:  Выбрано по интересам: walking.
+					279 text Что посмотреть
+					280 content list
+						281 container
+							282 AXListMarker • 
+							283 text Сравнить экспозиции птиц и млекопитающих
+					284 content list
+						285 container
+							286 AXListMarker • 
+							287 text Посмотреть аквариум и экзотариум, уточнив доступ на день визита
+					288 text Билеты · 1 427 KZT · Опубликованная цена
+					289 text Основание: Стандартный билет посетителя с 12 лет: 1427 KZT по Kazakhstan.travel, проверено 2026-12-04. Детский тариф 7–11 лет — 562 KZT, это другая категория; льготы, гражданство и дополнительные услуги этой карточкой не определены. Использовать только сценарий полного стандартного билета 12+, не как универсальную цену. Прямой сайт оператора не прочитан; будущий тариф не гарантирован; CityPass не предполагается.
+					290 text Условия в источнике: Взрослый вход 1427 KZT; детский 562 KZT. Издание ссылается на администрацию зоопарка и изменение с 15 января 2026.
+					291 text Дата публикации: не указана · срок действия цены: не указан
+					292 text Условия в источнике: 1427 KZT для посетителей с 12 лет; 562 KZT для детей 7–11 лет. Гражданство и льготы в этой карточке не уточнены; прямой тариф оператора не проверен.
+					293 text Дата публикации: не указана · срок действия цены: не указан
+					294 container
+						295 link Description: Алматинский зоопарк: зимний график, Value: kz.kursiv.media/2026-11-12/devy-almatinskii-zoopark-sokrashhaet-vremya-raboty-radi-zhivotnyh/
+						296 text  — Kursiv LifeStyle; просмотрено 2026-11-26
+					297 container
+						298 link Description: Almaty Zoo: возрастные категории входных билетов, Value: kazakhstan.travel/en/attractions/416
+						299 text  — Kazakhstan.travel; просмотрено 2026-12-04
+					300 container
+						301 link Description: Алматинский Зоопарк, Value: almaty.citypass.kz/ru/attractions/almatinskiy-zoopark
+						302 text  — CityPass; просмотрено 2026-11-26
+					303 container
+						304 link Description: Алматинский зоопарк, Value: ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%BE%D0%BE%D0%BF%D0%B0%D1%80%D0%BA
+						305 text  — Википедия (участники); просмотрено 2026-11-26
+				255 text Пешком · расстояние и время неизвестны
+				256 text Алматинский зоопарк → Приём пищи
+				257 text Причина: нет координат одного из мест.
+				258 container
+					259 text Отправление 14 декабря, 12 :00  · прибытие неизвестно · окно в расписании: 30 мин
+				115 container
+					116 container
+						117 text 12 :30 –13 :00
+					118 text Приём пищи · Приём пищи
+					119 heading Приём пищи, Value: 3, ID: priyom-pischi
+						120 text Приём пищи
+						121 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#priyom-pischi
+					122 text Питание: неизвестна
+					123 button (collapsed) Почему выбрано, источники и подробности, Secondary Actions: Expand
+						124 text Почему выбрано, источники и подробности
+				260 text Пешком · расстояние и время неизвестны
+				261 text Приём пищи → Зелёный базар
+				262 text Причина: нет координат одного из мест.
+				263 container
+					264 text Отправление 14 декабря, 13 :00  · прибытие неизвестно · окно в расписании: 30 мин
+				265 text Нижняя граница между известными местами · Пешком · 1,7 км · 21 мин в пути + резерв 5 мин = 26 мин
+				266 text Алматинский зоопарк → Зелёный базар
+				267 text Путь через промежуточные остановки не проверен. Время промежуточных остановок вычтено из окна; прибытие ниже — самая ранняя оценка без остановок.
+				268 container
+					269 text Отправление 14 декабря, 12 :00  · прибытие ≈ 14 декабря, 12 :21  · с резервом ≈ 14 декабря, 12 :26 . Это оценка, а не гарантированное прибытие.
+				270 text Окно в расписании: 60 мин
+				136 container
+					137 container
+						138 text 13 :30 –14 :30
+					139 text Место 2 · Посещение
+					140 heading Зелёный базар, Value: 3, ID: zelyoniy-bazar
+						141 text Зелёный базар
+						142 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#zelyoniy-bazar
+					143 text Городской рынок с рядами фруктов, овощей, специй, сухофруктов и традиционных продуктов. Ассортимент и покупки зависят от конкретных продавцов.
+					252 container
+						271 text Адрес:  Алматы, ул. Жибек Жолы, 53
+					272 text Билеты: неизвестна
+					254 button (collapsed) Почему выбрано, источники и подробности, Secondary Actions: Expand
+						273 text Почему выбрано, источники и подробности
+				147 button (collapsed) Замечания проверки расписания, Secondary Actions: Expand
+					148 text Замечания проверки расписания
+				149 button (collapsed) Техническая диагностика — TripResult JSON, Secondary Actions: Expand
+					150 text Техническая диагностика — TripResult JSON
+				151 button (collapsed) Техническая диагностика — логистика routing-v1, Secondary Actions: Expand
+					152 text Техническая диагностика — логистика routing-v1
+				66 heading Всё рядом, Value: 3, ID: vsyo-ryadom
+					67 text Всё рядом
+					68 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#vsyo-ryadom
+				69 text Только доступные координаты из каталога · линия пути не моделируется.
+				245 button (collapsed) Карта · только известные координаты, Secondary Actions: Expand
+					246 text Карта · только известные координаты
+				169 container
+					274 heading Бюджет дня, Value: 4
+						275 text Бюджет дня
+					276 text Итог неизвестен Известная часть дня 1 427  ₸ Билеты 1 427 ₸ + неизвестно Питание неизвестно Транспорт неизвестно 1 427 ₸ из 30 000 ₸ на всю поездку · известная часть дня Это известная часть: цены неизвестных позиций не включены, поэтому дневной итог и остаток не называются.
+				173 heading Бюджет поездки, Value: 3, ID: byudzhet-poezdki
+					174 text Бюджет поездки
+					175 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#byudzhet-poezdki
+				176 text Лимит на всю поездку: 30 000 KZT
+				177 container
+					178 text Известная часть
+					179 text 1 427 KZT
+				180 text Полный итог неизвестен
+				181 text Статус бюджета: неизвестно · остаток неизвестен
+				182 text Билеты
+				183 text 1 427 KZT · ещё неизвестно: 3
+				306 container
+					307 button (expanded) Билеты · 4 позиций, Secondary Actions: Collapse
+						308 text Билеты · 4 позиций
+					309 text Известная часть: 1 427 KZT
+					310 text Ещё неизвестно позиций: 3
+					311 container
+						312 text 2026-12-13 · Посещение — Главный Ботанический сад
+						313 text неизвестна · Сумма неизвестна · количество 1
+					314 text Основание: Опубликовано 932,14 KZT. Целочисленный CostBasis не представляет эту цену точно; округление не согласовано. Исходный тариф сохранён в botanical-tariff-2026; amount_kzt=null не означает бесплатно.
+					315 container
+						316 text 2026-12-13 · Посещение — Парк имени 28 гвардейцев-панфиловцев
+						317 text неизвестна · Сумма неизвестна · количество 1
+					318 text Основание: Плата за вход не подтверждена просмотренными источниками. Не считать нулевой стоимостью.
+					319 container
+						320 text 2026-12-14 · Посещение — Алматинский зоопарк
+						321 text 1 427 KZT · Опубликованная цена · количество 1
+					322 text Основание: Стандартный билет посетителя с 12 лет: 1427 KZT по Kazakhstan.travel, проверено 2026-12-04. Детский тариф 7–11 лет — 562 KZT, это другая категория; льготы, гражданство и дополнительные услуги этой карточкой не определены. Использовать только сценарий полного стандартного билета 12+, не как универсальную цену. Прямой сайт оператора не прочитан; будущий тариф не гарантирован; CityPass не предполагается.
+					323 text Условия в источнике: Взрослый вход 1427 KZT; детский 562 KZT. Издание ссылается на администрацию зоопарка и изменение с 15 января 2026.
+					324 text Дата публикации: не указана · срок действия цены: не указан
+					325 text Условия в источнике: 1427 KZT для посетителей с 12 лет; 562 KZT для детей 7–11 лет. Гражданство и льготы в этой карточке не уточнены; прямой тариф оператора не проверен.
+					326 text Дата публикации: не указана · срок действия цены: не указан
+					327 container
+						328 link Description: Алматинский зоопарк: зимний график, Value: kz.kursiv.media/2026-11-12/devy-almatinskii-zoopark-sokrashhaet-vremya-raboty-radi-zhivotnyh/
+						329 text  — Kursiv LifeStyle; просмотрено 2026-11-26
+					330 container
+						331 link Description: Almaty Zoo: возрастные категории входных билетов, Value: kazakhstan.travel/en/attractions/416
+						332 text  — Kazakhstan.travel; просмотрено 2026-12-04
+					333 container
+						334 text 2026-12-14 · Посещение — Зелёный базар
+						335 text неизвестна · Сумма неизвестна · количество 1
+					336 text Основание: Подтверждённый тариф для выбранного взрослого посетителя не установлен; не считать бесплатным.
+				186 text Питание
+				187 text Сумма неизвестна · позиций: 2
+				337 container
+					338 button (expanded) Питание · 2 позиций, Secondary Actions: Collapse
+						339 text Питание · 2 позиций
+					340 text Известная часть: 0 KZT
+					341 text Ещё неизвестно позиций: 2
+					342 container
+						343 text 2026-12-13 · Приём пищи
+						344 text неизвестна · Сумма неизвестна · количество 1
+					345 container
+						346 text 2026-12-14 · Приём пищи
+						347 text неизвестна · Сумма неизвестна · количество 1
+				190 text Транспорт
+				191 text Сумма неизвестна · позиций: 4
+				348 container
+					349 button (expanded) Транспорт · 4 позиций, Secondary Actions: Collapse
+						350 text Транспорт · 4 позиций
+					351 text Известная часть: 0 KZT
+					352 text Ещё неизвестно позиций: 4
+					353 container
+						354 text 2026-12-13 · Посещение — Главный Ботанический сад → Приём пищи
+						355 text неизвестна · Сумма неизвестна · количество 1
+					356 container
+						357 text 2026-12-13 · Приём пищи → Посещение — Парк имени 28 гвардейцев-панфиловцев
+						358 text неизвестна · Сумма неизвестна · количество 1
+					359 container
+						360 text 2026-12-14 · Посещение — Алматинский зоопарк → Приём пищи
+						361 text неизвестна · Сумма неизвестна · количество 1
+					362 container
+						363 text 2026-12-14 · Приём пищи → Посещение — Зелёный базар
+						364 text неизвестна · Сумма неизвестна · количество 1
+				194 button (collapsed) Замечания к расчёту расходов, Secondary Actions: Expand
+					195 text Замечания к расчёту расходов
+
+The focused UI element is 349 button (expanded) Транспорт · 4 позиций, Secondary Actions: Collapse

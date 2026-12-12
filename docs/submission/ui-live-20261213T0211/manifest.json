@@ -1,0 +1,21 @@
+{
+  "files": {
+    "01-form.jpg": "660a99e3b8c9753c6090a4c05c3d8d017b4d2ebd0bd8f236893d71e9f7b75870",
+    "02-result-day1-top.jpg": "d27a1c1f2c78206076a94756b44a0315dad63065c8d9280c6d2d13f36525bdef",
+    "02-result-day1.ax.txt": "cf9787adb9161e51bf604a1de179e605457adf15fa3e03989f0b62fd56252aa3",
+    "03-repeated-warning-limit.jpg": "bca00d4b4caffd36ecff236740f9c6f4fabe0ecb58147ec099852c5199190c24",
+    "04-day1-transfer.jpg": "0f0c56950a8fc8b590372cdb257bcb832d5340a750dd2c02cc7a530d986f66da",
+    "05-place-sources.jpg": "a6b3af7bc3bc825519d31a73d876ce7ec02b0fb4149beed18df64be7fa2ab009",
+    "06-day2-transfer.jpg": "ff67f8a263bc8619044b246aa18fdf05d5299aebfb4ac2c3213de11903fd089a",
+    "07-zoo-price-sources.jpg": "91fdfd5c740c636142520cf3a76d0ba30ce4985e0349ba1f518fd0be867d3897",
+    "08-budget-unknowns.jpg": "91db749236607f1bafd11b2775fe903bad516f100ae1e3fd5d00fca396f555ae",
+    "08-day2-expanded.ax.txt": "92a4b928f1dd8cb6e01d7bf78c10364bedf27d5bf656500dd8b90d60053766e9",
+    "09-final.ax.txt": "b91aa3354d33ac2b71f2af39a8ba81a19c8a7990356391d77fd606166eb1000f",
+    "09-routing-source-and-count.jpg": "d4371d009448df7b9c7cfea191a4a0e5398cb1352d2a00e254e564283a2f0a5c",
+    "after-interactions.json": "6cc3d1b6d966cad6033d363924b3cd1143b70e00b5211f7ac0ba3b8bdf170a05",
+    "before-interactions.json": "6cc3d1b6d966cad6033d363924b3cd1143b70e00b5211f7ac0ba3b8bdf170a05",
+    "events.jsonl": "1565ee2c3fbe89552c93e0f85ce85bedac54fe95d1928b98d4cc43a1bf2e8363",
+    "routing-result.json": "79e221e9a09d6c0d850991f3fb19c7772c18419c92f4230b12bb039db47abe71",
+    "verification.json": "2fde2537223406d93f87769240f0853f267a90fa8fb9398a4ec57bd8fa259081"
+  }
+}

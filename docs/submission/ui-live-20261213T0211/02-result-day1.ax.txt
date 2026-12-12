@@ -1,0 +1,198 @@
+Browser tab: 1, Title: "По пути · маршрут по Алматы", URL: "http://127.0.0.1:8507/".
+0 AXWebArea По пути · маршрут по Алматы, URL: 127.0.0.1:8507/
+	1 container
+		2 container
+			3 link Description: Skip to main content, Value: 127.0.0.1:8507/#stMain
+			4 container stMain
+				5 container
+					6 link Description: По пути — начало страницы, Value: 127.0.0.1:8507/#trip-intro
+					7 text Планировщик поездки · Алматы
+					8 container trip-intro
+						9 heading Город в вашем ритме, Value: 1, ID: gorod-v-vashem-ritme
+							10 text Город в вашем ритме
+							11 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#gorod-v-vashem-ritme
+						12 text Интересные места, маршрут по дням и понятные расходы.
+				13 heading Ваша поездка, Value: 3, ID: vasha-poezdka
+					14 text Ваша поездка
+					15 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#vasha-poezdka
+				16 container
+					17 container Description: Дата начала, ID: react-aria8584151204-:r8:
+						18 stepper Description: day, Дата начала, Value: 13, ID: react-aria8584151204-:rd:
+						19 stepper Description: month, Дата начала, Value: 12, ID: react-aria8584151204-:rh:
+						20 stepper Description: year, Дата начала, Value: 2026, ID: react-aria8584151204-:rl:
+					21 pop up button (collapsed) Description: Choose date, Secondary Actions: Expand
+				22 container
+					23 container Description: Дата окончания, ID: react-aria8584151204-:rp:
+						24 stepper Description: day, Дата окончания, Value: 14, ID: react-aria8584151204-:ru:
+						25 stepper Description: month, Дата окончания, Value: 12, ID: react-aria8584151204-:r12:
+						26 stepper Description: year, Дата окончания, Value: 2026, ID: react-aria8584151204-:r16:
+					27 pop up button (collapsed) Description: Choose date, Secondary Actions: Expand
+				28 container
+					29 button Help for Бюджет на поездку
+					30 stepper (settable, integer) Description: Бюджет на поездку, Value: 30000, ID: :r18:
+					31 button Decrement
+					32 button Increment
+				33 container
+					34 container Selected values
+						35 container Прогулки
+							36 text Прогулки
+							37 button Remove Прогулки
+					38 combo box (collapsed, settable) Description: Что вам интересно?, ID: react-aria8584151204-:r1m:, Secondary Actions: Expand
+					39 button Description: Clear all, ID: react-aria8584151204-:r1t:
+					40 pop up button (collapsed) Description: Open, ID: react-aria8584151204-:r1i:, Secondary Actions: Expand
+				41 container
+					42 button Help for Как передвигаться?
+					43 Description: Как передвигаться?, ID: react-aria8584151204-:r23:
+						44 container
+							45 radio button (settable, integer) Description: Пешком, Value: 1
+							46 text Пешком
+						47 container
+							48 radio button (settable, integer) Description: Велосипед, Value: 0
+							49 text Велосипед
+						50 container
+							51 radio button (settable, integer) Description: Машина, Value: 0
+							52 text Машина
+						53 container
+							54 radio button (settable, integer) Description: Такси, Value: 0
+							55 text Такси
+				56 button Составить маршрут
+					57 text Составить маршрут
+				58 text На одного · без жилья и дороги до Алматы
+				59 button (collapsed) Условия и ограничения планирования, Secondary Actions: Expand
+					60 text Условия и ограничения планирования
+				61 heading Маршрут по Алматы, Value: 3, ID: marshrut-po-almaty
+					62 text Маршрут по Алматы
+					63 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#marshrut-po-almaty
+				64 text 13–14 декабря 2026 · 1 путешественник · KZT · Пешком
+				70 heading Маршрут проверен частично, Value: 3, ID: marshrut-proveren-chastichno
+					71 text Маршрут проверен частично
+					72 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#marshrut-proveren-chastichno
+				73 text Неизвестные часы, переходы и расходы не подтверждены; соответствие бюджету не гарантируется.
+				74 button (collapsed) Ограничения и подробности проверки, Secondary Actions: Expand
+					75 text Ограничения и подробности проверки
+				76 text 30 000 KZT на всю поездку · Прогулки · Пешком
+				77 Description: День маршрута, ID: react-aria8584151204-:r3a:
+					78 container
+						79 radio button (settable, integer) Description: День 1 · 13 дек, Value: 1
+						80 text День 1 · 13 дек
+					81 container
+						82 radio button (settable, integer) Description: День 2 · 14 дек, Value: 0
+						83 text День 2 · 14 дек
+				84 text Известные расходы дня: 0 KZT · это только известная часть, а не бесплатная поездка · полная сумма дня неизвестна · Проверка расписания: неизвестно
+				85 container
+					86 text Передвижение: Пешком  · дорожные оценки openrouteservice
+				87 text Пробки, час пик и различия будней и выходных не учтены. Такси — только оценка движения автомобиля, без подачи машины и цены. Автобусы, ожидания и пересадки не рассчитаны.
+				88 container
+					89 link Description: © openrouteservice by HeiGIT, Value: openrouteservice.org/
+					90 text  · данные 
+					91 link Description: OpenStreetMap, Value: openstreetmap.org/copyright
+					92 text  · 
+					93 link Description: CC-BY-SA 4.0, Value: creativecommons.org/licenses/by-sa/4.0/
+				94 button (collapsed) Источник и ограничения логистики, Secondary Actions: Expand
+					95 text Источник и ограничения логистики
+				96 container
+					97 container
+						98 text 10 :00 –11 :30
+					99 text Место 1 · Посещение
+					100 heading Главный Ботанический сад, Value: 3, ID: glavniy-botanicheskiy-sad
+						101 text Главный Ботанический сад
+						102 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#glavniy-botanicheskiy-sad
+					103 text Научный ботанический сад с коллекциями растений Казахстана и других регионов мира. Подходит для прогулки с вниманием к разнообразию растений.
+					104 container
+						105 text Адрес:  Алматы, ул. Тимирязева, 36д, к.2 (северный вход)
+					106 text Посещение коллекций зависит от сезона и доступа; описание не подтверждает открытость в выбранную дату.
+					107 text Билеты: неизвестна
+					108 button (collapsed) Почему выбрано, источники и подробности, Secondary Actions: Expand
+						109 text Почему выбрано, источники и подробности
+				110 text Пешком · расстояние и время неизвестны
+				111 text Главный Ботанический сад → Приём пищи
+				112 text Причина: нет координат одного из мест.
+				113 container
+					114 text Отправление 13 декабря, 11 :30  · прибытие неизвестно · окно в расписании: 90 мин
+				115 container
+					116 container
+						117 text 13 :00 –13 :30
+					118 text Приём пищи · Приём пищи
+					119 heading Приём пищи, Value: 3, ID: priyom-pischi
+						120 text Приём пищи
+						121 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#priyom-pischi
+					122 text Питание: неизвестна
+					123 button (collapsed) Почему выбрано, источники и подробности, Secondary Actions: Expand
+						124 text Почему выбрано, источники и подробности
+				125 text Пешком · расстояние и время неизвестны
+				126 text Приём пищи → Парк имени 28 гвардейцев-панфиловцев
+				127 text Причина: нет координат одного из мест.
+				128 container
+					129 text Отправление 13 декабря, 13 :30  · прибытие неизвестно · окно в расписании: 75 мин
+				130 text Нижняя граница между известными местами · Пешком · 6,2 км · 75 мин в пути + резерв 15 мин = 90 мин
+				131 text Главный Ботанический сад → Парк имени 28 гвардейцев-панфиловцев
+				132 text Путь через промежуточные остановки не проверен. Время промежуточных остановок вычтено из окна; прибытие ниже — самая ранняя оценка без остановок.
+				133 container
+					134 text Отправление 13 декабря, 11 :30  · прибытие ≈ 13 декабря, 12 :45  · с резервом ≈ 13 декабря, 13 :00 . Это оценка, а не гарантированное прибытие.
+				135 text Окно в расписании: 165 мин
+				136 container
+					137 container
+						138 text 14 :45 –15 :45
+					139 text Место 2 · Посещение
+					140 heading Парк имени 28 гвардейцев-панфиловцев, Value: 3, ID: park-imeni-28-gvardeytsev-panfilovtsev
+						141 text Парк имени 28 гвардейцев-панфиловцев
+						142 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#park-imeni-28-gvardeytsev-panfilovtsev
+					143 text Городской парк с прогулочными аллеями и воинскими мемориалами. Здесь можно совместить прогулку и знакомство с памятниками памяти войны.
+					144 text Билеты: неизвестна
+					145 button (collapsed) Почему выбрано, источники и подробности, Secondary Actions: Expand
+						146 text Почему выбрано, источники и подробности
+				147 button (collapsed) Замечания проверки расписания, Secondary Actions: Expand
+					148 text Замечания проверки расписания
+				149 button (collapsed) Техническая диагностика — TripResult JSON, Secondary Actions: Expand
+					150 text Техническая диагностика — TripResult JSON
+				151 button (collapsed) Техническая диагностика — логистика routing-v1, Secondary Actions: Expand
+					152 text Техническая диагностика — логистика routing-v1
+				66 heading Всё рядом, Value: 3, ID: vsyo-ryadom
+					67 text Всё рядом
+					68 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#vsyo-ryadom
+				69 text Только доступные координаты из каталога · линия пути не моделируется.
+				153 container
+					196 text Фон карты не загрузился. Маркеры показаны по координатам из каталога; район можно открыть по ссылке ниже.
+					155 button (opacity: 0) Fullscreen
+					156 container
+						157 image deckgl-overlay
+						158 container view-default-view
+							159 container
+								160 container Map
+								161 container
+									162 button Toggle attribution
+							163 container
+								164 button Zoom In
+								165 button Zoom Out
+				166 text Место 1. Главный Ботанический сад
+				167 text Место 2. Парк имени 28 гвардейцев-панфиловцев
+				168 link Description: Открыть район на OpenStreetMap ↗, Value: openstreetmap.org/?mlat=43.24194&mlon=76.93431#map=13/43.24194/76.93431
+				169 container
+					170 heading Бюджет дня, Value: 4
+						171 text Бюджет дня
+					172 text Итог неизвестен Известная часть дня — Билеты неизвестно Питание неизвестно Транспорт неизвестно Известных цен на этот день нет — это не бесплатный день.
+				173 heading Бюджет поездки, Value: 3, ID: byudzhet-poezdki
+					174 text Бюджет поездки
+					175 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8507/#byudzhet-poezdki
+				176 text Лимит на всю поездку: 30 000 KZT
+				177 container
+					178 text Известная часть
+					179 text 1 427 KZT
+				180 text Полный итог неизвестен
+				181 text Статус бюджета: неизвестно · остаток неизвестен
+				182 text Билеты
+				183 text 1 427 KZT · ещё неизвестно: 3
+				184 button (collapsed) Билеты · 4 позиций, Secondary Actions: Expand
+					185 text Билеты · 4 позиций
+				186 text Питание
+				187 text Сумма неизвестна · позиций: 2
+				188 button (collapsed) Питание · 2 позиций, Secondary Actions: Expand
+					189 text Питание · 2 позиций
+				190 text Транспорт
+				191 text Сумма неизвестна · позиций: 4
+				192 button (collapsed) Транспорт · 4 позиций, Secondary Actions: Expand
+					193 text Транспорт · 4 позиций
+				194 button (collapsed) Замечания к расчёту расходов, Secondary Actions: Expand
+					195 text Замечания к расчёту расходов
+
+The focused UI element is 56 button Составить маршрут

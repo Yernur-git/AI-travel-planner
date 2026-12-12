@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-12-12T21:11:44.778194+00:00",
+  "counts": {
+    "form_service": 1,
+    "gemini_transport": 3,
+    "ors_transport": 2,
+    "schedule_checks": 3,
+    "budget_checks": 3
+  }
+}
