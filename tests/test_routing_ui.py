@@ -31,7 +31,17 @@ def forbid_io(monkeypatch):
     """Any unplanned network, ORS or Gemini call aborts the test."""
     def refuse(*args, **kwargs):
         raise UnplannedIO("unplanned I/O")
-    monkeypatch.setattr(socket.socket, "connect", refuse)
+    real_connect = socket.socket.connect
+
+    def guarded_connect(self, address, *args, **kwargs):
+        # Windows asyncio builds its event loop on a loopback socketpair; that is
+        # in-process and not a network call. Everything else is refused.
+        host = address[0] if isinstance(address, tuple) else address
+        if host in {"127.0.0.1", "::1"}:
+            return real_connect(self, address, *args, **kwargs)
+        raise UnplannedIO("unplanned I/O")
+
+    monkeypatch.setattr(socket.socket, "connect", guarded_connect)
     monkeypatch.setattr(socket, "create_connection", refuse)
     monkeypatch.setattr(provider_module, "http_transport", refuse)
     monkeypatch.setattr(gemini_module, "gemini_transport", refuse)
