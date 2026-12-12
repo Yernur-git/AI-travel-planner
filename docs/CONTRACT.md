@@ -1,3 +1,45 @@
+# Дополнение логистики 12 декабря 2026
+
+Текущий запрос Ернура разрешает backend логистики. Подключение и приёмка
+Рахатом ещё не выполнены. Существующие `TripRequest`, `TripResult`, PlanDraft
+и версия `1.1-draft` не меняются. Новая независимая Python/JSON-граница:
+`RoutingRequest(schema_version="routing-v1", trip=TripRequest,
+travel_mode="walking"|"cycling"|"car"|"taxi")` →
+`RoutingResult(schema_version="routing-v1", travel_mode, result=TripResult,
+legs, routing_requests)`. API: `src.routing.plan_trip_with_routing`.
+Обязательный travel_mode не имеет default; исторические запросы не получают
+способ передвижения. Чтение/рендер результата не выполняет I/O.
+
+Переход `RoutingLeg`: date, from_activity_id, to_activity_id,
+from_place_id/to_place_id (nullable), travel_mode, profile, provider,
+distance_m/duration_seconds (nullable), duration_minutes/buffer_minutes/
+required_minutes (nullable), departure_at, arrival_at/ready_at (nullable),
+unknown_reason (nullable), via_activity_ids, available_minutes, source_url,
+attribution, limitations, checked_at (nullable). ISO datetime со смещением
+Asia/Almaty; отправление — конец первой активности, arrival — после округлённой
+вверх длительности, ready — после отдельного резерва. Для пропущенных
+географически неопределённых активностей via_activity_ids непуст; такой
+переход является лишь нижней границей, не подтверждением пути через meal.
+Соседние неизвестные участки сохраняются с null, дополнительно проверяется
+мост между последними/следующими известными координатами с вычетом времени
+промежуточных активностей. Источник — ORS, число Gemini не используется.
+
+Данные логистики находятся в оболочке, старые transfers не получают новый
+method и не выдают API-оценку за catalog_estimate. В новой ветке сервиса
+транспортные cost_basis_ids очищаются до бюджетного расчёта: цена выбранного
+режима unknown, автобусные 240 KZT неприменимы. Бюджетный модуль не меняется.
+Дополнение безопасной диагностики: RoutingLeg имеет необязательные nullable
+`http_status` (целое 100..599) и `provider_error_code` (неотрицательное int32).
+Оба по умолчанию null при чтении прежнего routing-v1. Сырые тела/сообщения
+ошибок и заголовки не входят в формат. ORS 2010 → POINT_NOT_FOUND,
+2009 → NO_ROUTE; HTTP 404 без числового ORS-кода → HTTP_NOT_FOUND.
+Старые TripRequest/TripResult и их версия не меняются.
+Исследовательские автомобильные точки находятся отдельно в docs/routing-evidence,
+не заменяют Place.coordinates и не загружаются планировщиком автоматически.
+Детали и единая задача UI: [ROUTING.md](ROUTING.md).
+
+---
+
 # Общий формат запроса и результата
 
 ## Отложенное предложение 4 декабря 2026: применимость новых данных

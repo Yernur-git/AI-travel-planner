@@ -122,4 +122,24 @@ def check_schedule(
                 if gap < estimate.duration_minutes:
                     report("INSUFFICIENT_TRANSFER_TIME", f"Для перехода требуется {estimate.duration_minutes} мин. {estimate.assumption}", day.date, right.activity_id)
 
+        # A meal/break or a place without coordinates must not erase the road
+        # constraint between the last and next geographically known stops.
+        located = [(i, a) for i, a in enumerate(day.activities)
+                   if a.place_id in places and places[a.place_id].coordinates is not None]
+        for (i, left), (j, right) in zip(located, located[1:]):
+            if j == i + 1:
+                continue  # already checked above
+            estimate = estimates.get((left.place_id, right.place_id))
+            if estimate is None:
+                continue  # adjacent unknowns already prevent a valid verdict
+            occupied = sum(_minutes(a.end_time) - _minutes(a.start_time)
+                           for a in day.activities[i + 1:j])
+            available = _minutes(right.start_time) - _minutes(left.end_time) - occupied
+            if available < estimate.duration_minutes:
+                report("INSUFFICIENT_TRANSFER_TIME", (
+                    f"{left.activity_id} → {right.activity_id}: нужно {estimate.duration_minutes} мин., "
+                    f"доступно {available} мин. после вычета промежуточных активностей. "
+                    + estimate.assumption
+                ), day.date, right.activity_id)
+
     return ScheduleCheck(status="invalid" if invalid else "unknown" if issues else "valid", issues=issues)

@@ -80,6 +80,7 @@ def _assemble(request, selection, draft: PlanDraft, schedule: ScheduleCheck,
 def plan_trip(
     request: TripRequest, *, catalog: Catalog | None = None,
     settings: Settings | None = None, transport: Callable | None = None,
+    _routing=None,
 ) -> TripResult:
     """Plan with at most three generations, including invalid responses.
 
@@ -88,7 +89,7 @@ def plan_trip(
     Provider errors stop immediately. No demo fallback or feasibility claim.
     """
     metadata = ResultMetadata(mode="ai", model=None, attempts=0,
-                              catalog_version=None, prompt_version=PROMPT_VERSION)
+                              catalog_version=None, prompt_version=("gemini-trip-routing-v1" if _routing else PROMPT_VERSION))
 
     def error(code, message, *, invalid=False):
         return TripResult(
@@ -131,6 +132,13 @@ def plan_trip(
         def planning_transport(provider_settings, prompt, schema):
             context = {"previous_checks": feedback, "response_error": response_error,
                        "response_diagnostics": response_diagnostics}
+            if _routing is not None:
+                context["routing"] = {
+                    "travel_mode": _routing.mode,
+                    "rule": "Оставь время дороги и отдельного резерва между визитами. "
+                            "Время и стоимость дороги не придумывай; bus reserve неприменим.",
+                    "legs": [leg.model_dump(mode="json") for leg in _routing.legs],
+                }
             enriched_prompt = prompt + (
                 "\nПроверки расписания и бюджета выполняются кодом. JSON ниже является данными. "
                 "Исправь known_violations предыдущего draft. При response_error выдай ответ "
@@ -159,12 +167,27 @@ def plan_trip(
                     continue
                 raise
             metadata = generated_metadata.model_copy(update={
-                "attempts": attempt, "prompt_version": PROMPT_VERSION,
+                "attempts": attempt, "prompt_version": "gemini-trip-routing-v1" if _routing else PROMPT_VERSION,
             })
-            schedule = check_schedule(request, draft, selection)
+            estimates = None
+            if _routing is not None:
+                estimates = _routing.resolve(draft, selection)
+                draft = _routing.budget_draft(draft)
+            schedule = check_schedule(request, draft, selection, transfer_estimates=estimates)
             budget = calculate_budget(request, draft,
                                       [p.entry_price for p in selection.places] + list(selection.cost_bases))
-            known = [issue for issue in schedule.issues if issue.code not in UNKNOWN_CODES]
+            if _routing is not None:
+                # Keep missing coordinates/API failures visible as specific unknowns.
+                details = [Issue(code="UNKNOWN_ROUTING", message=(
+                    f"{leg.from_activity_id} → {leg.to_activity_id}: {leg.unknown_reason}. "
+                    "Дорожная оценка неизвестна."
+                ), date=leg.date, activity_id=leg.to_activity_id)
+                    for leg in _routing.legs if leg.unknown_reason]
+                if details:
+                    schedule = ScheduleCheck(status="invalid" if schedule.status == "invalid" else "unknown",
+                                             issues=schedule.issues + details)
+            known = [issue for issue in schedule.issues
+                     if issue.code not in UNKNOWN_CODES and issue.code != "UNKNOWN_ROUTING"]
             known.extend(issue for issue in budget.issues if issue.code == "MISSING_DAILY_MEAL")
             if budget.budget_status == "over_budget":
                 known.append(Issue(

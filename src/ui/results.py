@@ -8,6 +8,15 @@ import streamlit as st
 
 from src.catalog.details import PlaceDetailsError, get_place_details
 from src.contracts.models import CostItem, Issue, Source, TripResult
+from src.routing.models import RoutingResult
+from src.ui.routing import (
+    legs_before,
+    legs_for_day,
+    mode_label,
+    render_leg,
+    render_logistics_summary,
+    stop_names,
+)
 
 STATUS_LABELS = {
     "ok": "Маршрут проверен",
@@ -52,6 +61,12 @@ ISSUE_MESSAGES = {
     "MISSING_DAILY_MEAL": "В этот день не запланирован приём пищи; дневные расходы на питание неизвестны.",
     "NON_ADJACENT_TRANSFER": "Переход не соединяет соседние активности маршрута.",
     "OVER_BUDGET": "Известные расходы превышают лимит поездки.",
+    "UNKNOWN_ROUTING": "Дорожная оценка перехода неизвестна; причина указана у перехода.",
+}
+ROUTING_ISSUE_MESSAGES = {
+    "INSUFFICIENT_TRANSFER_TIME": (
+        "Окна в расписании меньше, чем нужно по дорожной оценке с резервом."
+    ),
 }
 NOTICE_MESSAGES = {
     "CATALOG_SNAPSHOT": "Каталог является снимком: будущие цены и часы работы не гарантированы.",
@@ -207,14 +222,17 @@ def _activity_names(result: TripResult) -> dict[str, str]:
     }
 
 
-def _issue_text(issue: Issue, activities: dict[str, str]) -> str:
+def _issue_text(issue: Issue, activities: dict[str, str], routing: bool = False) -> str:
     context = []
     if issue.date is not None:
         context.append(issue.date.isoformat())
     if issue.activity_id:
         context.append(activities.get(issue.activity_id, "активность не найдена"))
     prefix = f"{' · '.join(context)}: " if context else ""
-    return f"{prefix}{ISSUE_MESSAGES.get(issue.code, UNKNOWN_ISSUE_MESSAGE)}"
+    message = (ROUTING_ISSUE_MESSAGES.get(issue.code) if routing else None) or ISSUE_MESSAGES.get(
+        issue.code, UNKNOWN_ISSUE_MESSAGE
+    )
+    return f"{prefix}{message}"
 
 
 def _activity_cost_items(activity_id: str, result: TripResult) -> list[CostItem]:
@@ -460,6 +478,7 @@ def _render_route(
     detail_warning: str | None,
     sources: dict[str, Source],
     test_fixture: bool,
+    routing: RoutingResult | None = None,
 ) -> None:
     activity_names = _activity_names(result)
     with container:
@@ -509,6 +528,7 @@ def _render_route(
             st.caption(
                 f"{_money(result.request.budget_kzt)} KZT на всю поездку · "
                 f"{', '.join(INTEREST_LABELS[interest] for interest in result.request.interests)}"
+                + (f" · {mode_label(routing.travel_mode)}" if routing is not None else "")
             )
 
         if result.itinerary:
@@ -534,6 +554,11 @@ def _render_route(
             if result.schedule_check:
                 day_line += f" · Проверка расписания: {SCHEDULE_LABELS[result.schedule_check.status]}"
             st.caption(day_line)
+            if routing is not None:
+                render_logistics_summary(routing)
+                day_legs = legs_for_day(routing, day)
+                names = stop_names(result)
+                shown_legs: set[int] = set()
             card_number = 0
             shown_transfers: set[int] = set()
             last_index = len(day.activities) - 1
@@ -551,14 +576,26 @@ def _render_route(
                     card_seen_urls,
                     is_last=card_index == last_index,
                 )
+                if routing is not None:
+                    # Routing time comes only from saved legs, never from old transfers.
+                    if card_index < last_index:
+                        for leg in legs_before(day_legs, day.activities[card_index + 1].activity_id):
+                            render_leg(leg, names)
+                            shown_legs.add(id(leg))
+                    continue
                 shown_transfers.update(
                     _render_transfers(day, activity_names, after_activity_id=activity.activity_id)
                 )
-            _render_transfers(day, activity_names, skip=shown_transfers)
+            if routing is not None:
+                for leg in day_legs:
+                    if id(leg) not in shown_legs:
+                        render_leg(leg, names)
+            else:
+                _render_transfers(day, activity_names, skip=shown_transfers)
             if result.schedule_check and result.schedule_check.issues:
                 with st.expander("Замечания проверки расписания"):
                     for issue in result.schedule_check.issues:
-                        st.write(_issue_text(issue, activity_names))
+                        st.write(_issue_text(issue, activity_names, routing is not None))
 
 
 def _render_map_content(
@@ -886,8 +923,13 @@ def render_trip_result(
     map_container,
     budget_container,
     test_fixture: bool = False,
+    routing: RoutingResult | None = None,
 ) -> None:
-    """Display contract statuses, a selected day, real map points and budget items."""
+    """Display contract statuses, a selected day, real map points and budget items.
+
+    `routing` is the saved routing-v1 envelope; its `.result` must be `result`.
+    Rendering it performs no service or network calls.
+    """
     details, detail_warning = _load_place_details(result) if result.itinerary else ({}, None)
     sources = {source.source_id: source for source in result.sources}
     activities = _activity_names(result)
@@ -898,6 +940,7 @@ def render_trip_result(
         detail_warning,
         sources,
         test_fixture,
+        routing,
     )
     with map_container:
         _render_map(result, details)
@@ -905,3 +948,14 @@ def render_trip_result(
     with route_container:
         with st.expander("Техническая диагностика — TripResult JSON"):
             st.json(result.model_dump(mode="json"), expanded=True)
+        if routing is not None:
+            with st.expander("Техническая диагностика — логистика routing-v1"):
+                st.json(
+                    {
+                        "schema_version": routing.schema_version,
+                        "travel_mode": routing.travel_mode,
+                        "routing_requests": routing.routing_requests,
+                        "legs": [leg.model_dump(mode="json") for leg in routing.legs],
+                    },
+                    expanded=False,
+                )
