@@ -1,5 +1,7 @@
 """Render a validated trip result and optional, version-matched place details."""
 
+import html
+
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
@@ -88,6 +90,7 @@ INTEREST_LABELS = {
     "food": "Еда",
     "walking": "Прогулки",
 }
+DEMO_LABEL = "Демонстрационные данные — не ответ Gemini"
 MODE_LABELS = {"ai": "AI", "baseline": "базовый алгоритм", "demo": "демонстрационные данные"}
 ZERO_KNOWN_PART_NOTE = "это только известная часть, а не бесплатная поездка"
 UNKNOWN_ISSUE_MESSAGE = "Проверка обнаружила замечание; подробности доступны в диагностике."
@@ -95,8 +98,30 @@ UNKNOWN_WARNING_MESSAGE = "Есть предупреждение; подробн
 UNKNOWN_ERROR_MESSAGE = "Не удалось обработать результат; подробности доступны в диагностике."
 
 
+MONTHS_GENITIVE = (
+    "января", "февраля", "марта", "апреля", "мая", "июня",
+    "июля", "августа", "сентября", "октября", "ноября", "декабря",
+)
+
+
 def _money(amount: int) -> str:
     return f"{amount:,}".replace(",", " ")
+
+
+def date_range_label(start, end) -> str:
+    """«8–10 декабря 2026» / «30 ноября — 2 декабря 2026» / «8 декабря 2026»."""
+    if start == end:
+        return f"{start.day} {MONTHS_GENITIVE[start.month - 1]} {start.year}"
+    if (start.year, start.month) == (end.year, end.month):
+        return f"{start.day}–{end.day} {MONTHS_GENITIVE[end.month - 1]} {end.year}"
+    first = f"{start.day} {MONTHS_GENITIVE[start.month - 1]}"
+    if start.year != end.year:
+        first += f" {start.year}"
+    return f"{first} — {end.day} {MONTHS_GENITIVE[end.month - 1]} {end.year}"
+
+
+def _day_tab_label(index: int, value) -> str:
+    return f"День {index + 1} · {value.day} {MONTHS_GENITIVE[value.month - 1][:3]}"
 
 
 def _source_line(source: dict | Source, seen_urls: set[str] | None = None) -> None:
@@ -223,7 +248,7 @@ def _render_activity_cost_summary(
             else "неизвестна"
         )
         st.markdown(
-            f"{CATEGORY_LABELS[item.category]}: {amount} · {COST_KIND_LABELS[item.kind]}"
+            f"{CATEGORY_LABELS[item.category]}: {amount}"
         )
 
     return items
@@ -266,27 +291,47 @@ def _render_activity_cost_details(
         _source_links(item.source_ids, sources, seen_urls)
 
 
-def _render_photo(detail: dict, seen_urls: set[str]) -> None:
+def _render_photo(detail: dict) -> dict | None:
+    """Show an attributed photo; a photo that fails to load leaves no frame and no broken icon.
+
+    The image has an empty alt and no fixed height, so browsers draw nothing when the load
+    fails. The description for assistive technology sits on the figure.
+    """
     photo = detail.get("photo")
     if not photo or not photo.get("attribution"):
-        return
-    st.image(photo["url"], caption=photo["alt"], width="stretch")
+        return None
+    url = str(photo["url"])
+    if not url.startswith("https://"):
+        return None
+    st.html(
+        f'<figure class="place-photo" role="img" aria-label="{html.escape(photo["alt"], quote=True)}">'
+        f'<img src="{html.escape(url, quote=True)}" alt="" loading="lazy" decoding="async" '
+        'referrerpolicy="no-referrer"></figure>'
+    )
+    return photo
+
+
+def _render_photo_credit(photo: dict) -> None:
     author = photo.get("author") or photo["attribution"]
-    changes = photo.get("changes", "")
-    unchanged = (
-        " · без изменений"
-        if changes.casefold().startswith("без изменений")
-        else ""
-    )
-    st.markdown(
-        f"Фото: {author} · [файл]({photo['page_url']}) · "
-        f"[{photo['license']}]({photo['license_url']}){unchanged}"
-    )
-    seen_urls.update({photo["page_url"], photo["license_url"]})
-    if changes and not changes.casefold().startswith("без изменений"):
-        st.caption(f"Изменения изображения: {changes}")
-    if photo.get("usage_requirements") and "BY-SA" in photo.get("license", ""):
-        st.caption("При адаптации необходимо соблюдать условия ShareAlike.")
+    st.caption(f"Фото: {author}")
+
+
+def _render_photo_details(photo: dict, seen_urls: set[str]) -> None:
+    page_url = photo["page_url"]
+    license_url = photo["license_url"]
+    author_url = photo.get("author_url")
+    links = [f"[Страница фото]({page_url})"]
+    seen_urls.add(page_url)
+    if author_url:
+        links.append(f"[Автор]({author_url})")
+        seen_urls.add(author_url)
+    links.append(f"[{photo['license']}]({license_url})")
+    seen_urls.add(license_url)
+    st.markdown(" · ".join(links))
+    if photo.get("changes"):
+        st.caption(f"Изменения изображения: {photo['changes']}")
+    if photo.get("usage_requirements"):
+        st.caption(f"Условия использования: {photo['usage_requirements']}")
 
 
 def _render_place_references(
@@ -337,22 +382,27 @@ def _render_place_references(
 def _render_place_card(
     activity,
     card_number: int | None,
+    card_index: int,
     result: TripResult,
     details: dict[str, dict | None],
     sources: dict[str, Source],
     seen_urls: set[str],
+    is_last: bool = False,
 ) -> None:
     detail = details.get(activity.place_id) if activity.place_id else None
     detail = detail or {}
     title = activity.place_name or detail.get("name") or KIND_LABELS[activity.kind]
     detail_sources = _detail_sources(detail)
-    with st.container(border=True):
+    key = f"place-card-{card_index}" + ("-last" if is_last else "")
+    with st.container(key=key):
         label = f"Место {card_number}" if card_number is not None else KIND_LABELS[activity.kind]
-        st.caption(
-            f"{label} · {activity.start_time}–{activity.end_time} · {KIND_LABELS[activity.kind]}"
-        )
+        # The time sits in the left rail of the card and stays small: the place name leads.
+        st.caption(f"{activity.start_time}–{activity.end_time}")
+        photo = _render_photo(detail)
+        st.caption(f"{label} · {KIND_LABELS[activity.kind]}")
         st.subheader(title)
-        _render_photo(detail, seen_urls)
+        if photo is not None:
+            _render_photo_credit(photo)
         if detail.get("description"):
             st.write(detail["description"])
         if detail.get("address"):
@@ -366,12 +416,8 @@ def _render_place_card(
                 st.markdown("**Что посмотреть**")
                 for highlight in detail["highlights"]:
                     st.markdown(f"- {highlight}")
-            photo = detail.get("photo")
-            if photo:
-                if photo.get("changes"):
-                    st.caption(f"Изменения изображения: {photo['changes']}")
-                if photo.get("usage_requirements"):
-                    st.caption(f"Условия лицензии: {photo['usage_requirements']}")
+            if photo is not None:
+                _render_photo_details(photo, seen_urls)
             _render_activity_cost_details(cost_items, sources, seen_urls)
             _source_links(activity.source_ids, sources, seen_urls)
             if detail:
@@ -380,17 +426,31 @@ def _render_place_card(
                 st.caption("Источники не указаны.")
 
 
-def _render_transfers(day, activities: dict[str, str]) -> None:
-    for transfer in day.transfers:
+def _render_transfers(
+    day,
+    activities: dict[str, str],
+    after_activity_id: str | None = None,
+    skip: set[int] | None = None,
+) -> set[int]:
+    """Render known transfers; with after_activity_id only those leaving that activity."""
+    shown: set[int] = set()
+    for index, transfer in enumerate(day.transfers):
+        if skip is not None and index in skip:
+            continue
+        if after_activity_id is not None and transfer.from_activity_id != after_activity_id:
+            continue
         duration = (
             f"{transfer.duration_minutes} мин"
             if transfer.duration_minutes is not None
             else "время неизвестно"
         )
-        st.caption(
-            f"Переход: {activities.get(transfer.from_activity_id, 'активность не найдена')} → "
-            f"{activities.get(transfer.to_activity_id, 'активность не найдена')} · {duration}"
-        )
+        with st.container(key=f"walk-{day.date.isoformat()}-{index}"):
+            st.caption(
+                f"Переход: {activities.get(transfer.from_activity_id, 'активность не найдена')} → "
+                f"{activities.get(transfer.to_activity_id, 'активность не найдена')} · {duration}"
+            )
+        shown.add(index)
+    return shown
 
 
 def _render_route(
@@ -403,43 +463,50 @@ def _render_route(
 ) -> None:
     activity_names = _activity_names(result)
     with container:
-        st.subheader("Маршрут")
-        st.caption(
-            f"Режим: {MODE_LABELS[result.metadata.mode]}"
-            + (f" · попыток генерации: {result.metadata.attempts}" if result.metadata.mode == "ai" else "")
-        )
         if test_fixture:
             st.warning("ТЕСТОВЫЙ ПРИМЕР: синтетические данные только для проверки отображения.")
         if result.metadata.mode == "demo":
-            st.info("Демонстрационные данные: это не маршрут Gemini или проверенный план.")
+            st.warning(DEMO_LABEL)
+        # One status summary: the heading and one line with what matters. The rest is in the expander.
         st.subheader(STATUS_LABELS[result.status])
         if result.status in {"invalid_request", "service_error"} and result.errors:
             st.error(ERROR_MESSAGES.get(result.errors[0].code, UNKNOWN_ERROR_MESSAGE))
+        elif result.status == "partial":
+            st.warning(
+                "Неизвестные часы, переходы и расходы не подтверждены; "
+                "соответствие бюджету не гарантируется."
+            )
         else:
             st.write(result.message)
-        if result.status == "partial":
-            st.warning(
-                "Маршрут проверен не полностью. Неизвестные часы, переходы и расходы "
-                "не подтверждены; соответствие бюджету не гарантируется."
-            )
-        elif result.status in {"infeasible", "invalid_request", "service_error"}:
+        if result.status in {"infeasible", "invalid_request", "service_error"}:
             st.info("Маршрут не сформирован.")
-        for warning in result.warnings:
-            st.warning(NOTICE_MESSAGES.get(warning.code, UNKNOWN_WARNING_MESSAGE))
         for error in result.errors:
             if result.status not in {"invalid_request", "service_error"}:
                 st.error(ERROR_MESSAGES.get(error.code, UNKNOWN_ERROR_MESSAGE))
         if detail_warning:
             st.warning(detail_warning)
-        elif any(value is None for value in details.values()):
-            st.caption("Для некоторых мест в справочнике нет дополнительных сведений.")
+        with st.expander("Ограничения и подробности проверки", expanded=False):
+            st.caption(
+                f"Режим: {MODE_LABELS[result.metadata.mode]}"
+                + (
+                    f" · попыток генерации: {result.metadata.attempts}"
+                    if result.metadata.mode == "ai"
+                    else ""
+                )
+            )
+            if result.status == "partial":
+                st.write(result.message)
+            for warning in result.warnings:
+                st.warning(NOTICE_MESSAGES.get(warning.code, UNKNOWN_WARNING_MESSAGE))
+            if not detail_warning and any(value is None for value in details.values()):
+                st.caption("Для некоторых мест в справочнике нет дополнительных сведений.")
 
         if result.budget is not None:
-            _render_budget_summary(result)
+            with st.container(key="mobile-budget-summary"):
+                _render_budget_summary(result)
 
         if result.request is not None:
             st.caption(
-                f"{result.request.start_date.isoformat()} — {result.request.end_date.isoformat()} · "
                 f"{_money(result.request.budget_kzt)} KZT на всю поездку · "
                 f"{', '.join(INTEREST_LABELS[interest] for interest in result.request.interests)}"
             )
@@ -449,7 +516,7 @@ def _render_route(
             selected_date = st.radio(
                 "День маршрута",
                 options=dates,
-                format_func=lambda value: f"День {dates.index(value) + 1} · {value.isoformat()}",
+                format_func=lambda value: _day_tab_label(dates.index(value), value),
                 horizontal=True,
                 key="selected_trip_day",
                 label_visibility="collapsed",
@@ -463,129 +530,156 @@ def _render_route(
                 if day.total_estimate_kzt is not None
                 else "полная сумма дня неизвестна"
             )
-            st.caption(f"{known_part} · {estimate}")
+            day_line = f"{known_part} · {estimate}"
             if result.schedule_check:
-                st.caption(f"Проверка расписания: {SCHEDULE_LABELS[result.schedule_check.status]}")
+                day_line += f" · Проверка расписания: {SCHEDULE_LABELS[result.schedule_check.status]}"
+            st.caption(day_line)
             card_number = 0
-            for activity in day.activities:
+            shown_transfers: set[int] = set()
+            last_index = len(day.activities) - 1
+            for card_index, activity in enumerate(day.activities):
                 if activity.kind == "visit" and activity.place_id:
                     card_number += 1
                 card_seen_urls: set[str] = set()
                 _render_place_card(
                     activity,
                     card_number if activity.kind == "visit" and activity.place_id else None,
+                    card_index,
                     result,
                     details,
                     sources,
                     card_seen_urls,
+                    is_last=card_index == last_index,
                 )
-            _render_transfers(day, activity_names)
+                shown_transfers.update(
+                    _render_transfers(day, activity_names, after_activity_id=activity.activity_id)
+                )
+            _render_transfers(day, activity_names, skip=shown_transfers)
             if result.schedule_check and result.schedule_check.issues:
                 with st.expander("Замечания проверки расписания"):
                     for issue in result.schedule_check.issues:
                         st.write(_issue_text(issue, activity_names))
 
 
+def _render_map_content(
+    result: TripResult,
+    details: dict[str, dict | None],
+    chart_key: str,
+) -> None:
+    if not result.itinerary:
+        st.info("Карта появится для результата с построенным маршрутом.")
+        return
+    selected_date = st.session_state.get("selected_trip_day", result.itinerary[0].date)
+    day = next(
+        (item for item in result.itinerary if item.date == selected_date),
+        result.itinerary[0],
+    )
+    markers = []
+    seen = set()
+    number = 0
+    for activity in day.activities:
+        if activity.kind != "visit" or not activity.place_id:
+            continue
+        number += 1
+        if activity.place_id in seen:
+            continue
+        seen.add(activity.place_id)
+        detail = details.get(activity.place_id)
+        coordinates = detail.get("coordinates") if detail else None
+        if coordinates is None:
+            continue
+        markers.append({
+            "latitude": coordinates["latitude"],
+            "longitude": coordinates["longitude"],
+            "number": str(number),
+            "Место": f"Место {number}. {activity.place_name or detail['name']}",
+        })
+    if not markers:
+        st.info("Для мест этого дня проверенные координаты неизвестны; маркеры не показаны.")
+        return
+    coordinates = pd.DataFrame(markers)
+    map_layers = [
+        pdk.Layer(
+            "ScatterplotLayer",
+            data=coordinates,
+            get_position="[longitude, latitude]",
+            get_fill_color=[36, 99, 75, 235],
+            get_line_color=[255, 255, 255, 255],
+            get_radius=115,
+            radius_min_pixels=10,
+            radius_max_pixels=15,
+            line_width_min_pixels=2,
+            pickable=True,
+        ),
+        pdk.Layer(
+            "TextLayer",
+            data=coordinates,
+            get_position="[longitude, latitude]",
+            get_text="number",
+            get_size=13,
+            get_color=[255, 255, 255, 255],
+            get_text_anchor='"middle"',
+            get_alignment_baseline='"center"',
+            pickable=False,
+        ),
+    ]
+    st.pydeck_chart(
+        pdk.Deck(
+            layers=map_layers,
+            map_style=pdk.map_styles.LIGHT,
+            initial_view_state=pdk.ViewState(
+                latitude=float(coordinates["latitude"].mean()),
+                longitude=float(coordinates["longitude"].mean()),
+                zoom=11,
+                pitch=0,
+            ),
+            tooltip={"text": "{Место}"},
+        ),
+        height=270,
+        width="stretch",
+        key=chart_key,
+    )
+    for marker in markers:
+        st.caption(marker["Место"])
+    center_lat = float(coordinates["latitude"].mean())
+    center_lon = float(coordinates["longitude"].mean())
+    st.markdown(
+        f"[Открыть район на OpenStreetMap ↗]"
+        f"(https://www.openstreetmap.org/?mlat={center_lat:.5f}&mlon={center_lon:.5f}"
+        f"#map=13/{center_lat:.5f}/{center_lon:.5f})"
+    )
+
+
 def _render_map(result: TripResult, details: dict[str, dict | None]) -> None:
-    with st.expander("Карта · только известные координаты", expanded=False):
-        st.caption("Линия и время маршрута не моделируются.")
-        if not result.itinerary:
-            st.info("Карта появится для результата с построенным маршрутом.")
-            return
-        selected_date = st.session_state.get("selected_trip_day", result.itinerary[0].date)
-        day = next(
-            (item for item in result.itinerary if item.date == selected_date),
-            result.itinerary[0],
-        )
-        markers = []
-        seen = set()
-        number = 0
-        for activity in day.activities:
-            if activity.kind != "visit" or not activity.place_id:
-                continue
-            number += 1
-            if activity.place_id in seen:
-                continue
-            seen.add(activity.place_id)
-            detail = details.get(activity.place_id)
-            coordinates = detail.get("coordinates") if detail else None
-            if coordinates is None:
-                continue
-            markers.append({
-                "latitude": coordinates["latitude"],
-                "longitude": coordinates["longitude"],
-                "number": str(number),
-                "Место": f"Место {number}. {activity.place_name or detail['name']}",
-            })
-        if not markers:
-            st.info("Для мест этого дня проверенные координаты неизвестны; маркеры не показаны.")
-            return
-        coordinates = pd.DataFrame(markers)
-        map_layers = [
-            pdk.Layer(
-                "ScatterplotLayer",
-                data=coordinates,
-                get_position="[longitude, latitude]",
-                get_fill_color=[36, 99, 75, 230],
-                get_line_color=[255, 255, 255, 255],
-                get_radius=115,
-                radius_min_pixels=10,
-                radius_max_pixels=15,
-                line_width_min_pixels=2,
-                pickable=True,
-            ),
-            pdk.Layer(
-                "TextLayer",
-                data=coordinates,
-                get_position="[longitude, latitude]",
-                get_text="number",
-                get_size=13,
-                get_color=[255, 255, 255, 255],
-                get_text_anchor='"middle"',
-                get_alignment_baseline='"center"',
-                pickable=False,
-            ),
-        ]
-        st.pydeck_chart(
-            pdk.Deck(
-                layers=map_layers,
-                map_style=pdk.map_styles.LIGHT,
-                initial_view_state=pdk.ViewState(
-                    latitude=float(coordinates["latitude"].mean()),
-                    longitude=float(coordinates["longitude"].mean()),
-                    zoom=11,
-                    pitch=0,
-                ),
-                tooltip={"text": "{Место}"},
-            ),
-            height=270,
-            width="stretch",
-        )
-        for marker in markers:
-            st.caption(marker["Место"])
+    st.subheader("Всё рядом")
+    st.caption("Только доступные координаты из каталога · линия пути не моделируется.")
+    with st.container(key="desktop-map-content"):
+        _render_map_content(result, details, "desktop-trip-map")
+    with st.container(key="mobile-map-content"):
+        with st.expander("Карта · только известные координаты", expanded=False):
+            _render_map_content(result, details, "mobile-trip-map")
 
 
 def _render_budget_summary(result: TripResult) -> None:
     budget = result.budget
     if budget is None:
         return
-    total = (
-        f"полный итог {_money(budget.total_estimate_kzt)} KZT"
-        if budget.total_estimate_kzt is not None
-        else "полный итог неизвестен"
-    )
     st.markdown("**Бюджет поездки**")
+    st.metric("Известная часть", f"{_money(budget.known_subtotal_kzt)} KZT")
     st.caption(
-        f"Лимит {_money(budget.limit_kzt)} KZT · известная часть "
-        f"{_money(budget.known_subtotal_kzt)} KZT · {total}"
+        f"Лимит {_money(budget.limit_kzt)} KZT · "
+        + (
+            f"полный итог {_money(budget.total_estimate_kzt)} KZT"
+            if budget.total_estimate_kzt is not None
+            else "полный итог неизвестен"
+        )
     )
     if budget.known_subtotal_kzt == 0 and budget.unknown_cost_item_ids:
         st.caption(ZERO_KNOWN_PART_NOTE.capitalize() + ".")
-    category_summary = []
     for category in ("entry", "food", "transport"):
         items = [item for item in budget.items if item.category == category]
         if not items:
-            category_summary.append(f"{CATEGORY_LABELS[category]}: не указано")
+            st.caption(f"{CATEGORY_LABELS[category]}: не указано")
             continue
         known_items = [item.amount_kzt for item in items if item.amount_kzt is not None]
         known = sum(known_items)
@@ -597,8 +691,66 @@ def _render_budget_summary(result: TripResult) -> None:
                 if known_items
                 else f"сумма неизвестна · позиций: {unknown}"
             )
-        category_summary.append(f"{CATEGORY_LABELS[category]}: {amount}")
-    st.caption(" · ".join(category_summary))
+        st.caption(f"{CATEGORY_LABELS[category]}: {amount}")
+
+
+def _render_day_budget(result: TripResult) -> None:
+    """Compact "Бюджет дня" block built only from calculated BudgetSummary items."""
+    budget = result.budget
+    if budget is None or not result.itinerary:
+        return
+    selected = st.session_state.get("selected_trip_day", result.itinerary[0].date)
+    day = next((item for item in result.itinerary if item.date == selected), result.itinerary[0])
+    items = [item for item in budget.items if item.date == day.date]
+    rows = []
+    for category in ("entry", "food", "transport"):
+        category_items = [item for item in items if item.category == category]
+        known = [item.amount_kzt for item in category_items if item.amount_kzt is not None]
+        if known:
+            value = f"{_money(sum(known))} ₸"
+            if any(item.amount_kzt is None for item in category_items):
+                value += " + неизвестно"
+        elif category_items:
+            value = "неизвестно"
+        else:
+            value = "не указано"
+        rows.append(
+            f'<div class="day-budget-row"><span>{html.escape(CATEGORY_LABELS[category])}</span>'
+            f"<b>{html.escape(value)}</b></div>"
+        )
+    nothing_known = day.known_subtotal_kzt == 0 and any(item.amount_kzt is None for item in items)
+    total_html = (
+        '<span class="unknown">—</span>'
+        if nothing_known
+        else f"{_money(day.known_subtotal_kzt)}<small> ₸</small>"
+    )
+    meta = (
+        "Известных цен на этот день нет — это не бесплатный день."
+        if nothing_known
+        else f"{_money(day.known_subtotal_kzt)} ₸ из {_money(budget.limit_kzt)} ₸ "
+        "на всю поездку · известная часть дня"
+    )
+    share = min(day.known_subtotal_kzt / budget.limit_kzt * 100, 100) if budget.limit_kzt else 0
+    badge = "" if day.total_estimate_kzt is not None else '<span class="day-budget-badge">Итог неизвестен</span>'
+    note = (
+        ""
+        if nothing_known
+        else "Это известная часть: цены неизвестных позиций не включены, "
+        "поэтому дневной итог и остаток не называются."
+        if day.total_estimate_kzt is None
+        else "Дневная оценка рассчитана по известным ценам."
+    )
+    st.html(
+        '<div class="day-budget">'
+        f'<div class="day-budget-head"><h4>Бюджет дня</h4>{badge}</div>'
+        '<div class="day-budget-label">Известная часть дня</div>'
+        f'<div class="day-budget-total">{total_html}</div>'
+        f'{"".join(rows)}'
+        f'<div class="day-budget-bar"><i style="width:{share:.1f}%"></i></div>'
+        f'<div class="day-budget-meta">{html.escape(meta)}</div>'
+        + (f'<div class="day-budget-note">{html.escape(note)}</div>' if note else "")
+        + "</div>"
+    )
 
 
 def _render_budget(
@@ -608,31 +760,61 @@ def _render_budget(
     activities: dict[str, str],
 ) -> None:
     with container:
+        _render_day_budget(result)
         st.subheader("Бюджет поездки")
         if result.budget is None:
             st.info("Расходы не рассчитаны для этого результата.")
             return
         budget = result.budget
         st.caption(f"Лимит на всю поездку: {_money(budget.limit_kzt)} KZT")
-        st.metric("Известная часть", f"{_money(budget.known_subtotal_kzt)} KZT")
+        primary_label = (
+            "Полная оценка"
+            if budget.total_estimate_kzt is not None
+            else "Известная часть"
+        )
+        primary_amount = (
+            budget.total_estimate_kzt
+            if budget.total_estimate_kzt is not None
+            else budget.known_subtotal_kzt
+        )
+        st.metric(primary_label, f"{_money(primary_amount)} KZT")
         if budget.known_subtotal_kzt == 0 and budget.unknown_cost_item_ids:
             st.caption(ZERO_KNOWN_PART_NOTE.capitalize() + ".")
         if budget.total_estimate_kzt is None:
             st.markdown("**Полный итог неизвестен**")
+            st.caption("Статус бюджета: неизвестно · остаток неизвестен")
         else:
-            st.metric("Полная оценка", f"{_money(budget.total_estimate_kzt)} KZT")
-        st.write(f"Статус бюджета: {BUDGET_LABELS[budget.budget_status]}")
-        st.write(
-            "Остаток: "
-            + (
+            remaining = (
                 f"{_money(budget.remaining_kzt)} KZT"
                 if budget.remaining_kzt is not None
                 else "неизвестен"
             )
-        )
+            st.caption(
+                f"Статус бюджета: {BUDGET_LABELS[budget.budget_status]} · "
+                f"остаток {remaining}"
+            )
+            st.progress(
+                min(budget.total_estimate_kzt / budget.limit_kzt, 1.0),
+                text="Доля лимита на всю поездку",
+            )
 
         for category in ("entry", "food", "transport"):
             items = [item for item in budget.items if item.category == category]
+            known_items = [item.amount_kzt for item in items if item.amount_kzt is not None]
+            unknown_count = sum(item.amount_kzt is None for item in items)
+            if known_items:
+                category_amount = f"{_money(sum(known_items))} KZT"
+                if unknown_count:
+                    category_amount += f" · ещё неизвестно: {unknown_count}"
+            elif unknown_count:
+                category_amount = f"Сумма неизвестна · позиций: {unknown_count}"
+            else:
+                category_amount = "Не указано"
+            label_column, amount_column = st.columns([1, 2.3], gap="small")
+            with label_column:
+                st.markdown(CATEGORY_LABELS[category])
+            with amount_column:
+                st.markdown(f"**{category_amount}**")
             with st.expander(f"{CATEGORY_LABELS[category]} · {len(items)} позиций", expanded=False):
                 if not items:
                     st.write("Позиции этой категории не указаны.")

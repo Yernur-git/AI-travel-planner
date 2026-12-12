@@ -331,8 +331,7 @@ def test_trip_form_submits_validated_request_and_clears_old_result_on_error(monk
     calls = _patch_planner(monkeypatch, "partial")
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
     assert not app.exception
-    assert any("Бронирование, оплата, проживание" in item.value for item in app.info)
-    assert any("Справка и ограничения планирования" in item.label for item in app.get("expander"))
+    assert any("Условия и ограничения планирования" in item.label for item in app.get("expander"))
     app.date_input(key="start_date").set_value(date(2026, 12, 1))
     app.date_input(key="end_date").set_value(date(2026, 12, 1))
     app.number_input(key="budget_kzt").set_value(25000)
@@ -794,7 +793,7 @@ def test_place_details_are_version_checked_and_render_attribution_and_accounts(m
     assert "Условная рекомендация для проверки отображения" in visible
     assert "Фото: Synthetic author" in visible
     assert "[CC BY-SA 4.0]" in visible
-    assert "[файл]" in visible
+    assert "[Страница фото]" in visible
     assert "Аккаунт Instagram (содержимое не проверено)" in visible
     assert "Синтетическая внешняя статья" in visible
     assert "Мнение автора, не рекомендация проекта." in visible
@@ -808,19 +807,23 @@ def test_place_details_are_version_checked_and_render_attribution_and_accounts(m
         for label, item in expanders.items()
         if label.startswith(("Билеты ·", "Питание ·", "Транспорт ·"))
     )
-    assert len(map_calls) == 1
-    deck, options = map_calls[0]
-    data = deck.layers[0].data
-    assert [
-        {"latitude": row["latitude"], "longitude": row["longitude"]}
-        for row in data
-    ] == [
-        {"latitude": 43.2383, "longitude": 76.945}
-    ]
-    assert deck.layers[1].data[0]["number"] == "1"
-    assert deck.map_style == "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
-    assert options["height"] == 270
-    assert len(data) == 1
+    assert len(map_calls) == 2
+    assert {options["key"] for _, options in map_calls} == {
+        "desktop-trip-map",
+        "mobile-trip-map",
+    }
+    for deck, options in map_calls:
+        data = deck.layers[0].data
+        assert [
+            {"latitude": row["latitude"], "longitude": row["longitude"]}
+            for row in data
+        ] == [
+            {"latitude": 43.2383, "longitude": 76.945}
+        ]
+        assert deck.layers[1].data[0]["number"] == "1"
+        assert deck.map_style == "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
+        assert options["height"] == 270
+        assert len(data) == 1
 
 
 def test_details_failure_keeps_primary_card_and_unattributed_photo_hidden(monkeypatch):
@@ -865,3 +868,69 @@ def test_details_failure_keeps_primary_card_and_unattributed_photo_hidden(monkey
     app.run()
     assert not app.exception
     assert len(app.get("imgs")) == 0
+
+
+def test_date_range_label_is_human_readable():
+    from src.ui.results import date_range_label
+
+    assert date_range_label(date(2026, 12, 8), date(2026, 12, 8)) == "8 декабря 2026"
+    assert date_range_label(date(2026, 12, 8), date(2026, 12, 10)) == "8–10 декабря 2026"
+    assert date_range_label(date(2026, 11, 30), date(2026, 12, 2)) == "30 ноября — 2 декабря 2026"
+    assert (
+        date_range_label(date(2026, 12, 31), date(2027, 1, 2))
+        == "31 декабря 2026 — 2 января 2027"
+    )
+
+
+def test_photo_has_no_broken_frame_and_only_https_attributed_photos_render():
+    def script():
+        from src.ui.results import _render_photo
+
+        base = {"alt": 'Описание "с кавычками"', "attribution": "Автор"}
+        _render_photo({"photo": {**base, "url": "https://example.invalid/p.jpg?a=1&b=2"}})
+        _render_photo({"photo": {**base, "url": "http://example.invalid/p.jpg"}})
+        _render_photo({"photo": {**base, "url": "https://example.invalid/p.jpg", "attribution": ""}})
+        _render_photo({"photo": None})
+
+    app = AppTest.from_function(script).run()
+    assert not app.exception
+    bodies = [element.proto.body for element in app.get("html")]
+    assert len(bodies) == 1
+    body = bodies[0]
+    # empty alt and no fixed height: a failed load draws neither a broken icon nor an empty frame
+    assert 'alt=""' in body
+    assert "height=" not in body
+    assert "https://example.invalid/p.jpg?a=1&amp;b=2" in body
+    assert "&quot;с кавычками&quot;" in body
+    assert "<script" not in body and "onerror" not in body
+
+
+def test_partial_result_shows_one_status_summary_and_keeps_details_in_expander():
+    result = TripResult.model_validate(_result_fixture("partial"))
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = True
+    app.run()
+    assert not app.exception
+    headings = [item.value for item in app.subheader]
+    assert headings.count("Маршрут проверен частично") == 1
+    assert "Ваш маршрут" not in headings
+    summary = [item.value for item in app.warning if "не подтверждены" in item.value]
+    assert len(summary) == 1
+    expanders = {item.label: item for item in app.get("expander")}
+    details = expanders["Ограничения и подробности проверки"]
+    assert not details.proto.expanded
+    assert any(item.value.startswith("Режим:") for item in app.caption)
+
+
+def test_demo_mode_label_is_visible_outside_expanders_without_test_fixture():
+    result = TripResult.model_validate(_result_fixture("partial"))
+    assert result.metadata.mode == "demo"
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = False
+    app.run()
+    assert not app.exception
+    label = "Демонстрационные данные — не ответ Gemini"
+    assert [item.value for item in app.warning].count(label) == 1
+    assert not any("ТЕСТОВЫЙ ПРИМЕР" in item.value for item in app.warning)
