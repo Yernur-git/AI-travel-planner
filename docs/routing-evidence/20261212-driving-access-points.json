@@ -1,0 +1,93 @@
+{
+  "evidence_version": "road-access-research-v1",
+  "checked_at": "2026-12-12T18:17:48.329866+00:00",
+  "retrieved_map_url": "https://www.openstreetmap.org/api/0.6/map?bbox=76.9505,43.2565,76.9585,43.265",
+  "points": [
+    {
+      "access_point_id": "almaty-panfilov-park-car-research",
+      "place_id": "almaty-panfilov-park",
+      "label": "Gogol Street road-network point along the park boundary",
+      "coordinates": {
+        "latitude": 43.2606038,
+        "longitude": 76.9542521
+      },
+      "scope": "Mapped road-network test point near the object; not a verified entrance, parking space or legal pickup/dropoff point.",
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/api/0.6/way/1085590533/full",
+          "way_url": "https://www.openstreetmap.org/way/1085590533",
+          "node_url": "https://www.openstreetmap.org/node/3126162991",
+          "way_id": 1085590533,
+          "way_version": 14,
+          "node_id": 3126162991,
+          "node_version": 18,
+          "supported_fields": [
+            "coordinates",
+            "node_membership_in_way",
+            "road_tags"
+          ],
+          "road_tags": {
+            "highway": "tertiary",
+            "name:en": "Gogol Street",
+            "name:ru": "улица Гоголя",
+            "oneway": "yes",
+            "surface": "asphalt"
+          },
+          "checked_at": "2026-12-12T18:18:03.642778+00:00"
+        }
+      ]
+    },
+    {
+      "access_point_id": "almaty-green-bazaar-car-research",
+      "place_id": "almaty-green-bazaar",
+      "label": "Zenkov Street road-network point near Green Bazaar",
+      "coordinates": {
+        "latitude": 43.2632824,
+        "longitude": 76.9560159
+      },
+      "scope": "Mapped road-network test point near the object; not a verified entrance, parking space or legal pickup/dropoff point.",
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/api/0.6/way/166814201/full",
+          "way_url": "https://www.openstreetmap.org/way/166814201",
+          "node_url": "https://www.openstreetmap.org/node/12183239463",
+          "way_id": 166814201,
+          "way_version": 35,
+          "node_id": 12183239463,
+          "node_version": 1,
+          "supported_fields": [
+            "coordinates",
+            "node_membership_in_way",
+            "road_tags"
+          ],
+          "road_tags": {
+            "access": "yes",
+            "highway": "residential",
+            "name:en": "Zenkov Street",
+            "name:ru": "улица Зенкова",
+            "oneway": "yes",
+            "surface": "asphalt"
+          },
+          "checked_at": "2026-12-12T18:18:04.021160+00:00"
+        }
+      ]
+    }
+  ],
+  "relationship_sources": [
+    {
+      "url": "https://ru.wikipedia.org/wiki/Парк_имени_28_гвардейцев-панфиловцев",
+      "supports": "Park is bounded by Gogol and Zenkov streets; not evidence for a legal stopping point."
+    },
+    {
+      "url": "https://kazakhstan.travel/ru/attractions/404",
+      "supports": "Green Bazaar object coordinates 43.26320,76.95520 and address Zhibek Zholy 53; does not establish an entrance."
+    }
+  ],
+  "limitations": [
+    "Research points only, not loaded into the catalogue or planner automatically.",
+    "No verified parking, stopping permission, site entrance or pedestrian last mile.",
+    "Original object coordinates remain unchanged. Snap radiuses stay 100 m.",
+    "Current OSM geometry may differ from the ORS routing graph snapshot."
+  ],
+  "attribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright"
+}

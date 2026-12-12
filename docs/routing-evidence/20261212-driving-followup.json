@@ -1,0 +1,146 @@
+{
+  "evidence_version": "driving-followup-v1",
+  "endpoint": "https://api.heigit.org/openrouteservice/v2/directions",
+  "catalog_version": "sha256:90eb8271e854720d9666259aeaae7be77adcf65e975cfaa8d6e025b482416d5f",
+  "max_additional_http_requests": 2,
+  "additional_http_calls": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "point_scope": "original_catalog_object_coordinates",
+      "profile": "driving-car",
+      "points": [
+        {
+          "place_id": "almaty-panfilov-park",
+          "coordinates": {
+            "latitude": 43.258889,
+            "longitude": 76.953611
+          },
+          "sources": [
+            {
+              "source_id": "panfilov-wikipedia",
+              "url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%BA_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_28_%D0%B3%D0%B2%D0%B0%D1%80%D0%B4%D0%B5%D0%B9%D1%86%D0%B5%D0%B2-%D0%BF%D0%B0%D0%BD%D1%84%D0%B8%D0%BB%D0%BE%D0%B2%D1%86%D0%B5%D0%B2",
+              "checked_at": "2026-11-26T22:32:17+05:00"
+            }
+          ]
+        },
+        {
+          "place_id": "almaty-green-bazaar",
+          "coordinates": {
+            "latitude": 43.2632,
+            "longitude": 76.9552
+          },
+          "sources": [
+            {
+              "source_id": "green-bazaar-tourism",
+              "url": "https://kazakhstan.travel/ru/attractions/404",
+              "checked_at": "2026-11-26T22:32:17+05:00"
+            }
+          ]
+        }
+      ],
+      "radiuses_m": [
+        100,
+        100
+      ],
+      "attempted_at": "2026-12-12T18:16:52.658111+00:00",
+      "status": "unknown",
+      "unknown_reason": "POINT_NOT_FOUND",
+      "distance_m": null,
+      "duration_seconds": null,
+      "http_status": 404,
+      "provider_error_code": 2010
+    },
+    {
+      "attempt": 2,
+      "point_scope": "separate_research_road_network_points",
+      "profile": "driving-car",
+      "points": [
+        {
+          "access_point_id": "almaty-panfilov-park-car-research",
+          "place_id": "almaty-panfilov-park",
+          "label": "Gogol Street road-network point along the park boundary",
+          "coordinates": {
+            "latitude": 43.2606038,
+            "longitude": 76.9542521
+          },
+          "scope": "Mapped road-network test point near the object; not a verified entrance, parking space or legal pickup/dropoff point.",
+          "sources": [
+            {
+              "url": "https://www.openstreetmap.org/api/0.6/way/1085590533/full",
+              "way_url": "https://www.openstreetmap.org/way/1085590533",
+              "node_url": "https://www.openstreetmap.org/node/3126162991",
+              "way_id": 1085590533,
+              "way_version": 14,
+              "node_id": 3126162991,
+              "node_version": 18,
+              "supported_fields": [
+                "coordinates",
+                "node_membership_in_way",
+                "road_tags"
+              ],
+              "road_tags": {
+                "highway": "tertiary",
+                "name:en": "Gogol Street",
+                "name:ru": "улица Гоголя",
+                "oneway": "yes",
+                "surface": "asphalt"
+              },
+              "checked_at": "2026-12-12T18:18:03.642778+00:00"
+            }
+          ]
+        },
+        {
+          "access_point_id": "almaty-green-bazaar-car-research",
+          "place_id": "almaty-green-bazaar",
+          "label": "Zenkov Street road-network point near Green Bazaar",
+          "coordinates": {
+            "latitude": 43.2632824,
+            "longitude": 76.9560159
+          },
+          "scope": "Mapped road-network test point near the object; not a verified entrance, parking space or legal pickup/dropoff point.",
+          "sources": [
+            {
+              "url": "https://www.openstreetmap.org/api/0.6/way/166814201/full",
+              "way_url": "https://www.openstreetmap.org/way/166814201",
+              "node_url": "https://www.openstreetmap.org/node/12183239463",
+              "way_id": 166814201,
+              "way_version": 35,
+              "node_id": 12183239463,
+              "node_version": 1,
+              "supported_fields": [
+                "coordinates",
+                "node_membership_in_way",
+                "road_tags"
+              ],
+              "road_tags": {
+                "access": "yes",
+                "highway": "residential",
+                "name:en": "Zenkov Street",
+                "name:ru": "улица Зенкова",
+                "oneway": "yes",
+                "surface": "asphalt"
+              },
+              "checked_at": "2026-12-12T18:18:04.021160+00:00"
+            }
+          ]
+        }
+      ],
+      "point_evidence": "20261212-driving-access-points.json",
+      "radiuses_m": [
+        100,
+        100
+      ],
+      "attempted_at": "2026-12-12T18:18:23.350940+00:00",
+      "status": "routed",
+      "distance_m": 1053.7,
+      "duration_seconds": 144.0,
+      "checked_at": "2026-12-12T18:18:23.750777+00:00"
+    }
+  ],
+  "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap; CC-BY-SA 4.0",
+  "limitations": "Оценка дорожной сети, без live traffic, пробок и различий будней/выходных. Резерв — редакционное допущение, время не гарантировано. Такси: только автомобильное движение, без подачи, цены и специальных полос. Общественный транспорт, ожидания и пересадки не рассчитаны. Research road points are not verified entrances or legal stopping points. Pedestrian last mile is unknown. No automatic substitution of catalogue coordinates.",
+  "gemini_calls": 0,
+  "taxi_scope": "Uses driving-car; no separate taxi service checked.",
+  "completed_at": "2026-12-12T18:18:23.750777+00:00"
+}
