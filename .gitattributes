@@ -1,2 +1,4 @@
 # Frozen hashes require exact bytes, including the original line endings.
 /eval/suite-v1/** -text whitespace=cr-at-eol
+# Keep user-supplied transcript copies byte-identical across checkouts.
+/agent-logs/exports/gemini-*.md -text whitespace=cr-at-eol
