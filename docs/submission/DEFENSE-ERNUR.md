@@ -36,7 +36,7 @@ Unknown не является ни нулём, ни доказанным нар�
 
 **Где посмотреть код своей части?** src/catalog/catalog.py,
 src/ai/planning.py, src/planner/service.py, src/schedule/validation.py,
-eval/runner.py. Новая логистика находится в отдельной ветке PR №27,
+eval/runner.py. Новая логистика из PR №27/29 включена в main,
 src/routing/: она не включена в прежние метрики и в архивный показ видео.
 
 **Что улучшать первым?** Проверенные переходы и доступ к объектам,
