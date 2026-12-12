@@ -336,6 +336,39 @@ a.travel-brand:link, a.travel-brand:visited, a.travel-brand:hover, a.travel-bran
     background: var(--muted);
 }
 
+/* travel mode in the form: the same chips as day tabs, 2 × 2 in the narrow column */
+.st-key-travel_mode [data-testid="stRadioGroup"] { flex-wrap: wrap; }
+.st-key-travel_mode [data-testid="stRadioGroup"] > * { flex: 1 1 calc(50% - 4px); }
+/* routing legs between stops: estimate, separate reserve, unknown reasons */
+[class*="st-key-route-leg-"] {
+    box-sizing: border-box;
+    width: calc(100% - 64px) !important;
+    margin: 0 0 0 64px;
+    padding: 6px 0 6px 12px;
+    border-left: 2px solid var(--soft);
+    gap: 1px;
+}
+[class*="st-key-route-leg-"] p { margin: 0; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+/* Streamlit pulls captions up by -1rem; with zero p margins that overlaps lines. */
+[class*="st-key-route-leg-"] [data-testid="stCaptionContainer"],
+.st-key-route-logistics [data-testid="stCaptionContainer"] { margin-bottom: 0 !important; }
+[class*="st-key-route-leg-"] strong { color: var(--ink); font-weight: 600; }
+[class*="st-key-route-leg-"][class*="-bridge"] {
+    padding: 8px 12px;
+    border-left: 2px dashed var(--warm);
+    border-radius: 0 8px 8px 0;
+    background: var(--warm-soft);
+}
+.st-key-route-logistics {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    gap: 3px;
+}
+.st-key-route-logistics p { margin: 0; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.st-key-route-logistics [data-testid="stExpander"] { margin-top: 6px; }
+
 /* ---------- right column: map + budget ---------- */
 .st-key-map-panel [data-testid="stFullScreenFrame"] { position: relative; border-radius: 10px; overflow: hidden; background: var(--soft); }
 .st-key-map-panel [data-testid="stFullScreenFrame"]::before {
@@ -427,6 +460,7 @@ a.travel-brand:link, a.travel-brand:visited, a.travel-brand:hover, a.travel-bran
     [class*="st-key-place-card-"] > [data-testid="stElementContainer"]:has(.place-photo) { max-width: 88px; margin-right: 12px; }
     .place-photo img { max-width: 88px; max-height: 120px; }
     [class*="st-key-walk-"] { width: calc(100% - 46px) !important; margin-left: 46px; }
+    [class*="st-key-route-leg-"] { width: calc(100% - 46px) !important; margin-left: 46px; }
     [data-testid="stMetricValue"], [data-testid="stMetricValue"] p { font-size: 26px !important; }
     .st-key-budget-panel [data-testid="stHorizontalBlock"] { flex-direction: row !important; flex-wrap: nowrap !important; }
     .st-key-budget-panel [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: 0 !important; width: auto !important; }

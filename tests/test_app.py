@@ -8,8 +8,10 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 import src.planner.service as planner_service
+import src.routing as routing_api
 from src.catalog.details import CatalogVersionMismatch
 from src.contracts.models import TripRequest, TripResult
+from src.routing import RoutingRequest, RoutingResult
 from src.demo import build_demo
 from src.ui.results import (
     ISSUE_MESSAGES,
@@ -232,7 +234,10 @@ def _patch_planner(monkeypatch, *statuses):
     calls = []
     results = iter(_service_result(status) for status in statuses)
 
-    def fake_plan_trip(request):
+    def fake_plan_trip_with_routing(routing_request):
+        # The app calls the routing API once per valid submit; legs stay empty here.
+        assert isinstance(routing_request, RoutingRequest)
+        request = routing_request.trip
         calls.append(request)
         payload = next(results).model_dump(mode="json")
         previous_start = date.fromisoformat(payload["request"]["start_date"])
@@ -259,9 +264,17 @@ def _patch_planner(monkeypatch, *statuses):
                 if issue["date"] is not None:
                     issue["date"] = shifted(issue["date"])
         payload["request"] = request.model_dump(mode="json")
-        return TripResult.model_validate(payload)
+        return RoutingResult(
+            travel_mode=routing_request.travel_mode,
+            result=TripResult.model_validate(payload),
+            legs=[],
+            routing_requests=0,
+        )
 
-    monkeypatch.setattr(planner_service, "plan_trip", fake_plan_trip)
+    monkeypatch.setattr(routing_api, "plan_trip_with_routing", fake_plan_trip_with_routing)
+    monkeypatch.setattr(
+        planner_service, "plan_trip", lambda *a, **k: pytest.fail("legacy planner path called")
+    )
     return calls
 
 
@@ -330,6 +343,7 @@ def _cost_kinds_fixture():
 def test_trip_form_submits_validated_request_and_clears_old_result_on_error(monkeypatch):
     calls = _patch_planner(monkeypatch, "partial")
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+    app.radio(key="travel_mode").set_value("walking")
     assert not app.exception
     assert any("Условия и ограничения планирования" in item.label for item in app.get("expander"))
     app.date_input(key="start_date").set_value(date(2026, 12, 1))
@@ -342,7 +356,7 @@ def test_trip_form_submits_validated_request_and_clears_old_result_on_error(monk
     assert isinstance(calls[0], TripRequest)
     assert calls[0].budget_kzt == 25000
     assert calls[0].interests == ["culture", "food"]
-    assert len(app.json) == 1
+    assert len(app.json) == 2  # TripResult + routing-v1 diagnostics
     result = json.loads(app.json[0].value)
     assert result["metadata"]["mode"] == "ai"
     assert result["request"]["budget_kzt"] == 25000
@@ -358,16 +372,18 @@ def test_trip_form_submits_validated_request_and_clears_old_result_on_error(monk
     assert len(calls) == 1
     assert len(app.json) == 0
     assert "trip_result" not in app.session_state
+    assert "routing_result" not in app.session_state
 
 
 def test_trip_form_rejects_more_than_three_days(monkeypatch):
     calls = _patch_planner(monkeypatch, "partial")
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+    app.radio(key="travel_mode").set_value("walking")
     start_date = date(2026, 12, 1)
     app.date_input(key="start_date").set_value(start_date)
     app.date_input(key="end_date").set_value(start_date)
     app.form_submit_button(key="submit_trip").click().run()
-    assert len(app.json) == 1
+    assert len(app.json) == 2
     assert len(calls) == 1
 
     app.date_input(key="end_date").set_value(start_date + timedelta(days=3))
@@ -381,6 +397,7 @@ def test_trip_form_rejects_more_than_three_days(monkeypatch):
 def test_trip_form_rejects_end_date_before_start_date_without_calling_service(monkeypatch):
     calls = _patch_planner(monkeypatch)
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+    app.radio(key="travel_mode").set_value("walking")
     start_date = date(2026, 12, 2)
     app.date_input(key="start_date").set_value(start_date)
     app.date_input(key="end_date").set_value(start_date - timedelta(days=1))
@@ -394,6 +411,7 @@ def test_trip_form_rejects_end_date_before_start_date_without_calling_service(mo
 def test_trip_form_requires_an_interest_without_calling_service(monkeypatch):
     calls = _patch_planner(monkeypatch)
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+    app.radio(key="travel_mode").set_value("walking")
     app.multiselect(key="interests").set_value([])
     app.form_submit_button(key="submit_trip").click().run()
     assert not app.exception
@@ -419,6 +437,7 @@ def test_service_result_is_rendered_without_regeneration_on_rerun(
 
     monkeypatch.setattr(st, "spinner", observe_spinner)
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+    app.radio(key="travel_mode").set_value("walking")
     app.form_submit_button(key="submit_trip").click().run()
     assert not app.exception
     assert len(calls) == 1
@@ -429,12 +448,13 @@ def test_service_result_is_rendered_without_regeneration_on_rerun(
     assert not app.exception
     assert len(calls) == 1
     assert any(item.label == "Техническая диагностика — TripResult JSON" for item in app.get("expander"))
-    assert "trip_result" in app.session_state
+    assert "routing_result" in app.session_state
 
 
 def test_service_error_replaces_previous_route(monkeypatch):
     calls = _patch_planner(monkeypatch, "ok", "service_error")
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+    app.radio(key="travel_mode").set_value("walking")
     app.form_submit_button(key="submit_trip").click().run()
     assert not app.exception
     assert any(item.value == "Маршрут проверен" for item in app.subheader)
@@ -447,7 +467,8 @@ def test_service_error_replaces_previous_route(monkeypatch):
     assert any("подробности доступны в диагностике" in item.value for item in app.error)
     assert not any("Синтетическая ошибка" in item.value for item in app.error)
     assert not any(item.value == "Маршрут по дням" for item in app.markdown)
-    assert app.session_state["trip_result"]["status"] == "service_error"
+    assert app.session_state["routing_result"]["result"]["status"] == "service_error"
+    assert app.session_state["routing_result"]["legs"] == []
 
 
 @pytest.mark.parametrize(
