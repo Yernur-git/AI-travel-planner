@@ -921,3 +921,16 @@ def test_partial_result_shows_one_status_summary_and_keeps_details_in_expander()
     details = expanders["Ограничения и подробности проверки"]
     assert not details.proto.expanded
     assert any(item.value.startswith("Режим:") for item in app.caption)
+
+
+def test_demo_mode_label_is_visible_outside_expanders_without_test_fixture():
+    result = TripResult.model_validate(_result_fixture("partial"))
+    assert result.metadata.mode == "demo"
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"))
+    app.session_state["trip_result"] = result.model_dump(mode="json")
+    app.session_state["test_fixture"] = False
+    app.run()
+    assert not app.exception
+    label = "Демонстрационные данные — не ответ Gemini"
+    assert [item.value for item in app.warning].count(label) == 1
+    assert not any("ТЕСТОВЫЙ ПРИМЕР" in item.value for item in app.warning)

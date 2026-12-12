@@ -90,6 +90,7 @@ INTEREST_LABELS = {
     "food": "Еда",
     "walking": "Прогулки",
 }
+DEMO_LABEL = "Демонстрационные данные — не ответ Gemini"
 MODE_LABELS = {"ai": "AI", "baseline": "базовый алгоритм", "demo": "демонстрационные данные"}
 ZERO_KNOWN_PART_NOTE = "это только известная часть, а не бесплатная поездка"
 UNKNOWN_ISSUE_MESSAGE = "Проверка обнаружила замечание; подробности доступны в диагностике."
@@ -464,6 +465,8 @@ def _render_route(
     with container:
         if test_fixture:
             st.warning("ТЕСТОВЫЙ ПРИМЕР: синтетические данные только для проверки отображения.")
+        if result.metadata.mode == "demo":
+            st.warning(DEMO_LABEL)
         # One status summary: the heading and one line with what matters. The rest is in the expander.
         st.subheader(STATUS_LABELS[result.status])
         if result.status in {"invalid_request", "service_error"} and result.errors:
