@@ -28,14 +28,15 @@ def edit(root, filename, change):
 
 def test_real_snapshot_preserves_unknown_food_and_editorial_transport():
     bases, sources = load_cost_registry()
-    food, transport = bases
+    food = next(b for b in bases if b.basis_id == "almaty-food-meal-reserve-v1")
+    transport = next(b for b in bases if b.basis_id == "almaty-local-bus-transfer-reserve-v1")
     assert food.category == "food" and food.kind == "unknown" and food.amount_kzt is None
     assert transport.category == "transport" and transport.kind == "editorial_estimate"
     assert transport.amount_kzt == 2 * 120
     assert all(b.assumption and b.source_ids for b in bases)
-    assert len(sources) == 5
+    assert len(sources) == 8
     assert all(s.checked_at.isoformat() == "2026-11-30T22:25:43+05:00"
-               for s in sources if s.source_id != "cost-tagam-altynsarin-wolt-20261204")
+               for s in sources if s.source_id.startswith("cost-") and s.source_id != "cost-tagam-altynsarin-wolt-20261204")
     assert next(s for s in sources if s.source_id == "cost-tagam-altynsarin-wolt-20261204").checked_at.isoformat() == "2026-12-04T16:22:29+05:00"
     assert all(s.published_at is None and s.valid_until is None for s in sources)
     assert all(f.field != "amount_kzt" for s in sources for f in s.supports)

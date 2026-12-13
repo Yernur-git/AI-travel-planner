@@ -1,0 +1,220 @@
+Browser tab: 779353661, Title: "По пути · маршрут по Алматы", URL: "http://127.0.0.1:8517/".
+0 AXWebArea По пути · маршрут по Алматы, URL: 127.0.0.1:8517/
+	1 container
+		3 container
+			4 link Description: Skip to main content, Value: 127.0.0.1:8517/#stMain
+			5 container stMain
+				6 container
+					7 link Description: По пути — начало страницы, Value: 127.0.0.1:8517/#trip-intro
+					8 text Планировщик поездки · Алматы
+					9 container trip-intro
+						10 heading Город в вашем ритме, Value: 1, ID: gorod-v-vashem-ritme
+							11 text Город в вашем ритме
+							12 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8517/#gorod-v-vashem-ritme
+						13 text Интересные места, маршрут по дням и понятные расходы.
+				14 heading Ваша поездка, Value: 3, ID: vasha-poezdka
+					15 text Ваша поездка
+					16 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8517/#vasha-poezdka
+				17 container
+					18 container Description: Дата начала, ID: react-aria968438634-:r8:
+						19 stepper Description: day, Дата начала, Value: 16, ID: react-aria968438634-:rd:
+						20 stepper Description: month, Дата начала, Value: 12, ID: react-aria968438634-:rh:
+						21 stepper Description: year, Дата начала, Value: 2026, ID: react-aria968438634-:rl:
+					22 pop up button (collapsed) Description: Choose date, Secondary Actions: Expand
+				23 container
+					24 container Description: Дата окончания, ID: react-aria968438634-:rp:
+						25 stepper Description: day, Дата окончания, Value: 16, ID: react-aria968438634-:ru:
+						26 stepper Description: month, Дата окончания, Value: 12, ID: react-aria968438634-:r12:
+						27 stepper Description: year, Дата окончания, Value: 2026, ID: react-aria968438634-:r16:
+					28 pop up button (collapsed) Description: Choose date, Secondary Actions: Expand
+				29 container
+					30 button Help for Бюджет на поездку
+					31 stepper (settable, integer) Description: Бюджет на поездку, Value: 10000, ID: :r1k:
+					32 button Decrement
+					33 button Increment
+				34 container
+					35 container Selected values
+						36 container История
+							37 text История
+							38 button Remove История
+					39 combo box (collapsed, settable) Description: Что вам интересно?, ID: react-aria968438634-:r21:, Secondary Actions: Expand
+					40 button Description: Clear all, ID: react-aria968438634-:r5d:
+					41 pop up button (collapsed) Description: Open, ID: react-aria968438634-:r1t:, Secondary Actions: Expand
+				42 container
+					43 button Help for Тарифная категория
+					44 combo box (collapsed, settable) Description: Тарифная категория, Value: Взрослый · гражданин Казахстана, ID: react-aria968438634-:r2k:, Secondary Actions: Expand
+					80 button Description: Clear value, ID: react-aria968438634-:r64:
+					45 pop up button (collapsed) Description: Open, ID: react-aria968438634-:r2g:, Secondary Actions: Expand
+				46 container
+					47 button Help for Как передвигаться?
+					48 Description: Как передвигаться?, ID: react-aria968438634-:r1a:
+						49 container
+							50 radio button (settable, integer) Description: Пешком, Value: 1
+							51 text Пешком
+						52 container
+							53 radio button (settable, integer) Description: Велосипед, Value: 0
+							54 text Велосипед
+						55 container
+							56 radio button (settable, integer) Description: Машина, Value: 0
+							57 text Машина
+						58 container
+							59 radio button (settable, integer) Description: Такси, Value: 0
+							60 text Такси
+				61 button Составить маршрут
+					62 text Составить маршрут
+				63 text На одного · без жилья и дороги до Алматы
+				64 button (collapsed) Условия и ограничения планирования, Secondary Actions: Expand
+					65 text Условия и ограничения планирования
+				66 heading Маршрут по Алматы, Value: 3, ID: marshrut-po-almaty
+					67 text Маршрут по Алматы
+					68 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8517/#marshrut-po-almaty
+				69 text 16 декабря 2026 · 1 путешественник · KZT · Пешком
+				81 heading Маршрут проверен, Value: 3, ID: marshrut-proveren
+					82 text Маршрут проверен
+					83 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8517/#marshrut-proveren
+				84 text Маршрут и бюджет проверены.
+				217 container
+					218 button (expanded) Ограничения и подробности проверки, Secondary Actions: Collapse
+						219 text Ограничения и подробности проверки
+					220 text Режим: AI · попыток генерации: 1
+					221 text Каталог является снимком: будущие цены и часы работы не гарантированы.
+					222 text Стоимость приёма пищи относится только к одному приёму; полнота питания за день не подтверждена.
+				87 text 10 000 KZT на всю поездку · История · Пешком
+				88 Description: День маршрута, ID: react-aria968438634-:r67:
+					89 container
+						90 radio button (settable, integer) Description: День 1 · 16 дек, Value: 1
+						91 text День 1 · 16 дек
+				92 text Известные расходы дня: 4 160 KZT · оценка дня: 4 160 KZT · Проверка расписания: проверено
+				93 container
+					94 text Передвижение: Пешком  · дорожные оценки openrouteservice
+				95 text Пробки, час пик и различия будней и выходных не учтены. Такси — только оценка движения автомобиля, без подачи машины и цены. Автобусы, ожидания и пересадки не рассчитаны.
+				96 container
+					97 link Description: © openrouteservice by HeiGIT, Value: openrouteservice.org/
+					98 text  · данные 
+					99 link Description: OpenStreetMap, Value: openstreetmap.org/copyright
+					100 text  · 
+					101 link Description: CC-BY-SA 4.0, Value: creativecommons.org/licenses/by-sa/4.0/
+				102 button (collapsed) Источник и ограничения логистики, Secondary Actions: Expand
+					103 text Источник и ограничения логистики
+				104 container
+					105 container
+						106 text 10 :00 –11 :30
+					107 image Вход в Центральный государственный музей Казахстана в Алматы
+					108 text Место 1 · Посещение
+					109 heading Қазақстан Республикасы Ұлттық орталық музейі, Value: 3, ID: aza-stan-respublikasy-ltty-ortaly-muzeyi
+						110 text Қазақстан Республикасы Ұлттық орталық музейі
+						111 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8517/#aza-stan-respublikasy-ltty-ortaly-muzeyi
+					112 text Фото: Davide Mauro
+					113 text Музей истории и культуры Казахстана с разделами археологии, палеонтологии и исторической этнографии.
+					114 container
+						115 text Адрес:  Алматы, микрорайон Самал-1, 44
+					116 text Билеты: 1 500 KZT
+					117 text Опубликованная цена
+					118 text Взрослый гражданин РК, основная экспозиция, залы 1–4; без экскурсии и отдельных платных залов.
+					119 button (collapsed) Почему выбрано, источники и подробности, Secondary Actions: Expand
+						120 text Почему выбрано, источники и подробности
+				121 text Пешком · 1,2 км · 15 мин в пути + резерв 5 мин = 20 мин
+				122 text Қазақстан Республикасы Ұлттық орталық музейі → Qaganat Достык
+				123 container
+					124 text Отправление 16 декабря, 11 :30  · прибытие ≈ 16 декабря, 11 :45  · с резервом ≈ 16 декабря, 11 :50 . Это оценка, а не гарантированное прибытие.
+				125 text Окно в расписании: 30 мин
+				126 container
+					127 container
+						128 text 12 :00 –12 :40
+					129 text Приём пищи · Приём пищи
+					130 heading Qaganat Достык, Value: 3, ID: qaganat-dostyk
+						131 text Qaganat Достык
+						132 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8517/#qaganat-dostyk
+					133 text Питание: 2 660 KZT
+					134 text Редакционная оценка
+					135 container
+						136 text Адрес:  проспект Достык, 108, цокольный этаж
+					137 text Qaganat Достык, проспект Достык, 108, цокольный этаж. Один приём пищи: Орама с мясом с картофелем 1680 + суп-лапша из курицы 980 = 2660 KZT. Метод ориентира для зала: сумма опубликованных позиций меню доставки Wolt этого филиала, без надбавки и без скидок. Это НЕ опубликованная цена в зале; цены в зале, обязательные сборы и наличие блюд неизвестны, уточнить на месте. Доставка не заказывается, её сборы не включены. Не суточный рацион.
+					138 button (expanded) Почему выбрано, источники и подробности, Secondary Actions: Collapse
+						139 text Почему выбрано, источники и подробности
+					190 container
+						191 text Почему выбрано:  Один приём пищи; полнота питания за день не подтверждена.
+					192 text Питание · 2 660 KZT · Редакционная оценка
+					193 text Основание: Qaganat Достык, проспект Достык, 108, цокольный этаж. Один приём пищи: Орама с мясом с картофелем 1680 + суп-лапша из курицы 980 = 2660 KZT. Метод ориентира для зала: сумма опубликованных позиций меню доставки Wolt этого филиала, без надбавки и без скидок. Это НЕ опубликованная цена в зале; цены в зале, обязательные сборы и наличие блюд неизвестны, уточнить на месте. Доставка не заказывается, её сборы не включены. Не суточный рацион.
+					194 container
+						195 link Description: Qaganat Достык: позиции меню доставки, Value: wolt.com/ru/kaz/almaty/restaurant/qaganat-dostyk
+						196 text  — Wolt; просмотрено 2026-12-13
+					197 container
+						198 link Description: Qaganat Достык: официальный адрес, Value: qaganat24.kz/contacts
+						199 text  — Официальный сайт сети; просмотрено 2026-12-13
+					200 container
+						201 link Description: Qaganat Достык: часы заведения, Value: yandex.com/maps/org/qaganat/24857315138/
+						202 text  — Яндекс Карты; просмотрено 2026-12-13
+				140 button (collapsed) Техническая диагностика — TripResult JSON, Secondary Actions: Expand
+					141 text Техническая диагностика — TripResult JSON
+				142 button (collapsed) Техническая диагностика — логистика routing-v1, Secondary Actions: Expand
+					143 text Техническая диагностика — логистика routing-v1
+				71 heading Всё рядом, Value: 3, ID: vsyo-ryadom
+					72 text Всё рядом
+					73 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8517/#vsyo-ryadom
+				74 text Только доступные координаты из каталога · линия пути не моделируется.
+				144 container
+					223 text Фон карты не загрузился. Маркеры показаны по координатам из каталога; район можно открыть по ссылке ниже.
+					146 button (opacity: 0) Fullscreen
+					147 container
+						148 image deckgl-overlay
+						149 container view-default-view
+							150 container
+								151 container Map
+								152 container
+									153 button Toggle attribution
+							154 container
+								155 button Zoom In
+								156 button Zoom Out
+				157 text Посещение 1. Қазақстан Республикасы Ұлттық орталық музейі
+				158 text Приём пищи 2. Qaganat Достык
+				159 link Description: Открыть район на OpenStreetMap ↗, Value: openstreetmap.org/?mlat=43.23848&mlon=76.95413#map=13/43.23848/76.95413
+				160 container
+					161 heading Бюджет дня, Value: 4
+						162 text Бюджет дня
+					163 text Известная часть дня 4 160  ₸ Билеты 1 500 ₸ Питание 2 660 ₸ Транспорт 0 ₸ 4 160 ₸ из 10 000 ₸ на всю поездку · известная часть дня Дневная оценка рассчитана по известным ценам.
+				164 heading Бюджет поездки, Value: 3, ID: byudzhet-poezdki
+					165 text Бюджет поездки
+					166 link (opacity: 0) Description: Link to heading, Value: 127.0.0.1:8517/#byudzhet-poezdki
+				167 text Лимит на всю поездку: 10 000 KZT
+				168 container
+					169 text Полная оценка
+					170 text 4 160 KZT
+				171 text Опубликованные цены: 1 500 KZT
+				172 text Обоснованные оценки: 2 660 KZT
+				173 text Неизвестных позиций в запланированных расходах нет.
+				174 text Статус бюджета: в пределах бюджета · остаток 5 840 KZT
+				175 container
+					176 text Доля лимита на всю поездку
+					177 progress indicator Description: progress, Value: 41, ID: react-aria968438634-:r6m:
+				178 text Билеты
+				179 text 1 500 KZT
+				203 container
+					204 button (expanded) Билеты · 1 позиций, Secondary Actions: Collapse
+						205 text Билеты · 1 позиций
+					206 text Известная часть: 1 500 KZT
+					207 container
+						208 text 2026-12-16 · Посещение — Қазақстан Республикасы Ұлттық орталық музейі
+						209 text 1 500 KZT · Опубликованная цена · количество 1
+					210 text Основание: Взрослый гражданин РК, основная экспозиция, залы 1–4; без экскурсии и отдельных платных залов.
+					211 text Условия в источнике: 1500 KZT. Взрослый гражданин РК, основная экспозиция, залы 1–4; без экскурсии и отдельных платных залов.
+					212 text Дата публикации: не указана · срок действия цены: не указан
+					213 container
+						214 link Description: Центральный музей: билеты, Value: csmrk.kz/tickets
+						215 text  — Оператор музея/сада; просмотрено 2026-12-13
+				182 text Питание
+				183 text 2 660 KZT
+				184 button (collapsed) Питание · 1 позиций, Secondary Actions: Expand
+					185 text Питание · 1 позиций
+				186 text Транспорт
+				187 text 0 KZT
+				224 container
+					225 button (expanded) Транспорт · 1 позиций, Secondary Actions: Collapse
+						226 text Транспорт · 1 позиций
+					227 text Известная часть: 0 KZT
+					228 container
+						229 text 2026-12-16 · Посещение — Қазақстан Республикасы Ұлттық орталық музейі → Приём пищи — Qaganat Достык
+						230 text 0 KZT · Редакционная оценка · количество 1
+					231 text Основание: Пешком без платных услуг: 0 KZT за сам переход. Это правило расчёта, не цена такси и не проверка дороги.
+
+The focused UI element is 225 button (expanded) Транспорт · 1 позиций, Secondary Actions: Collapse

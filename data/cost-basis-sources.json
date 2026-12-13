@@ -78,5 +78,53 @@
         "value": "Одна позиция готовых вареников с картошкой 250 г — 1050 KZT; минеральная вода 0,5 л — 550 KZT. Филиал: 4-й микрорайон, 4/1, Алматы. Позиции меню доставки, не опубликованное комбо; сборы и цена в зале не установлены."
       }
     ]
+  },
+  {
+    "source_id": "almaty-tagam-panfilov-wolt-20261213",
+    "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-1-microdistrict",
+    "title": "Тагам Панфилова: позиции меню доставки",
+    "publisher": "Wolt",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-tagam-panfilov-meal",
+        "field": "reported_component_price",
+        "value": "Министерская котлета с гарниром 1750 + минеральная вода 0,5 л 550 KZT. Меню доставки; цена в зале и сборы не подтверждены."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-tagam-kaldayakov-wolt-20261213",
+    "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-kaldayakov",
+    "title": "Тагам Калдаякова: позиции меню доставки",
+    "publisher": "Wolt",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-tagam-kaldayakov-meal",
+        "field": "reported_component_price",
+        "value": "Министерская котлета с гарниром 1750 + минеральная вода 0,5 л 550 KZT. Меню доставки; цена в зале и сборы не подтверждены."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-qaganat-dostyk-wolt-20261213",
+    "url": "https://wolt.com/ru/kaz/almaty/restaurant/qaganat-dostyk",
+    "title": "Qaganat Достык: позиции меню доставки",
+    "publisher": "Wolt",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-qaganat-dostyk-meal",
+        "field": "reported_component_price",
+        "value": "Орама с мясом с картофелем 1680 + суп-лапша из курицы 980 KZT. Меню доставки; цена в зале и сборы не подтверждены."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
   }
 ]

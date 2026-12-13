@@ -47,7 +47,9 @@ class Catalog:
         self.version = version
         place_index = _unique(places, "place_id")
         source_index = _unique(sources, "source_id")
-        basis_index = _unique([p.entry_price for p in places] + list(cost_bases), "basis_id")
+        basis_index = _unique([p.entry_price for p in places]
+                              + [b for p in places for b in p.admission_prices.values()]
+                              + list(cost_bases), "basis_id")
         if place_index.keys() & basis_index.keys():
             raise CatalogError("Place and cost basis IDs must not collide")
         entities = place_index.keys() | basis_index.keys()
@@ -94,14 +96,19 @@ class Catalog:
                         ordered = sorted(day, key=lambda x: x.start_time)
                         if any(a.end_time > b.start_time for a, b in zip(ordered, ordered[1:])):
                             raise CatalogError(f"Overlapping opening intervals: {place.place_id}")
-            basis = place.entry_price
-            check_refs(basis.source_ids, basis.basis_id, "amount_kzt",
-                       required=basis.kind == "published_price")
+            for basis in [place.entry_price, *place.admission_prices.values()]:
+                check_refs(basis.source_ids, basis.basis_id, "amount_kzt",
+                           required=basis.kind == "published_price")
+            if place.meal_basis_id is not None:
+                meal = basis_index.get(place.meal_basis_id)
+                if meal is None or meal.category != "food" or meal.venue_id != place.place_id or place.coordinates is None:
+                    raise CatalogError("Meal venue needs a food basis and coordinates")
 
     def search(
         self, *, query: str = "", interests: list[Interest] | None = None,
         match: Literal["any", "all"] = "any", start_date: date | str | None = None,
         end_date: date | str | None = None, include_unknown_hours: bool = True,
+        visitor_category=None, include_meals: bool = False,
     ) -> CatalogSelection:
         """Keep candidates open or unknown on at least one requested date.
 
@@ -142,14 +149,23 @@ class Catalog:
 
         selected = []
         for place in self._places:
+            if place.meal_basis_id and not include_meals:
+                continue
             overlap = set(tags) & set(place.interest_tags)
-            if tags and (not overlap if match == "any" else len(overlap) != len(tags)):
+            if tags and not (include_meals and place.meal_basis_id) and (not overlap if match == "any" else len(overlap) != len(tags)):
                 continue
             if normalize(query) not in normalize(place.name + " " + (place.address or "")):
                 continue
             if available(place):
-                selected.append(place)
-        bases = self._cost_bases if selected else ()
+                selected.append(place.model_copy(update={"entry_price": place.admission_prices[visitor_category]}, deep=True)
+                                if visitor_category in place.admission_prices else place)
+        if include_meals:
+            # Price/hour completeness is a preference, never evidence of feasibility.
+            selected.sort(key=lambda p: (p.meal_basis_id is not None,
+                          p.entry_price.amount_kzt is None, p.opening_hours is None,
+                          p.coordinates is None))
+        selected_ids = {p.place_id for p in selected}
+        bases = tuple(b for b in self._cost_bases if b.venue_id is None or b.venue_id in selected_ids) if selected else ()
         entities = ({p.place_id for p in selected} | {p.entry_price.basis_id for p in selected}
                     | {b.basis_id for b in bases})
         # Raw evidence also contains caveats that cannot fit normalized fields.

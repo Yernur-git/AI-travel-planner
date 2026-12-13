@@ -4,3 +4,5 @@
 /agent-logs/exports/gemini-*.md -text whitespace=cr-at-eol
 # Recorded browser evidence retains original bytes, including AX whitespace.
 /docs/submission/ui-live-20261213T0211/** -text -whitespace
+# Preserve actionable-budget evidence bytes and original AX whitespace too.
+/docs/submission/actionable-budget-20261213/** -text -whitespace

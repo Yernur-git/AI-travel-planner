@@ -20,6 +20,7 @@ def calculate_budget(
     request: TripRequest,
     plan: PlanDraft,
     cost_bases: Iterable[CostBasis],
+    *, travel_mode: str | None = None,
 ) -> BudgetSummary:
     """Calculate route expenses using only supplied contract cost bases.
 
@@ -212,11 +213,15 @@ def calculate_budget(
                 continue
 
             for basis_id in basis_ids:
+                basis = basis_index.get(basis_id)
+                mismatch = basis is not None and basis.venue_id is not None and basis.venue_id != activity.place_id
                 add_item(
                     item_date=day.date,
                     category=category,
-                    basis_id=basis_id,
+                    basis_id=basis_id if not mismatch else placeholder_basis_id(category, day.date, (activity.activity_id,)),
                     activity_id=activity.activity_id,
+                    issue_code="COST_VENUE_MISMATCH" if mismatch else None,
+                    issue_message="Food price belongs to another venue." if mismatch else None,
                 )
 
         if not meal_activities:
@@ -263,6 +268,16 @@ def calculate_budget(
                 activity_id=transfer.from_activity_id,
             )
             if not basis_ids:
+                if travel_mode == "walking" and pair in adjacent_pairs:
+                    walking_id = "walking:no-paid-services"
+                    basis_index[walking_id] = CostBasis(
+                        basis_id=walking_id, category="transport", amount_kzt=0,
+                        kind="editorial_estimate", source_ids=[],
+                        assumption="Пешком без платных услуг: 0 KZT за сам переход. Это правило расчёта, не цена такси и не проверка дороги.",
+                    )
+                    add_item(item_date=day.date, category="transport", basis_id=walking_id,
+                             from_activity_id=pair[0], to_activity_id=pair[1])
+                    continue
                 basis_id = placeholder_basis_id("transport", day.date, pair)
                 add_item(
                     item_date=day.date,

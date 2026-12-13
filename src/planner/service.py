@@ -18,7 +18,8 @@ from src.contracts.models import (
 from src.schedule import check_schedule
 from src.schedule.availability import schedule_feedback
 
-PROMPT_VERSION = "gemini-trip-service-reliability-v3"
+PROMPT_VERSION = "gemini-trip-service-actionable-budget-v4"
+ROUTING_PROMPT_VERSION = "gemini-trip-routing-budget-v2"
 
 
 def _assemble(request, selection, draft: PlanDraft, schedule: ScheduleCheck,
@@ -40,6 +41,8 @@ def _assemble(request, selection, draft: PlanDraft, schedule: ScheduleCheck,
             activities.append(ResultActivity(
                 **activity.model_dump(exclude={"source_ids"}), source_ids=source_ids,
                 place_name=place.name if place else None,
+                address=place.address if place else None,
+                coordinates=place.coordinates if place else None,
                 cost_item_ids=[item.cost_item_id for item in items
                                if item.activity_id == activity.activity_id],
             ))
@@ -61,7 +64,7 @@ def _assemble(request, selection, draft: PlanDraft, schedule: ScheduleCheck,
     warnings.append(Notice(code="FOOD_COVERAGE_UNVERIFIED", message=(
         "Стоимость meal относится к одному приёму пищи; полнота питания за день не подтверждена."
     )))
-    if any(item.category == "transport" and item.kind == "editorial_estimate" for item in budget.items):
+    if any(item.category == "transport" and item.kind == "editorial_estimate" and item.amount_kzt > 0 for item in budget.items):
         warnings.append(Notice(code="TRANSPORT_RESERVE", message=(
             "Редакционный транспортный резерв применим только к сценарию из основания; "
             "это не гарантированный максимум, цена такси/метро или проверка времени перехода."
@@ -89,7 +92,7 @@ def plan_trip(
     Provider errors stop immediately. No demo fallback or feasibility claim.
     """
     metadata = ResultMetadata(mode="ai", model=None, attempts=0,
-                              catalog_version=None, prompt_version=("gemini-trip-routing-v1" if _routing else PROMPT_VERSION))
+                              catalog_version=None, prompt_version=(ROUTING_PROMPT_VERSION if _routing else PROMPT_VERSION))
 
     def error(code, message, *, invalid=False):
         return TripResult(
@@ -112,10 +115,11 @@ def plan_trip(
     try:
         catalog = catalog if catalog is not None else load_catalog()
         selection = catalog.search(interests=request.interests,
-                                   start_date=request.start_date, end_date=request.end_date)
+                                   start_date=request.start_date, end_date=request.end_date,
+                                   visitor_category=request.visitor_category, include_meals=True)
         metadata = metadata.model_copy(update={"catalog_version": selection.catalog_version})
         days = (request.end_date - request.start_date).days + 1
-        candidates = len({place.place_id for place in selection.places})
+        candidates = len({place.place_id for place in selection.places if not place.meal_basis_id})
         if candidates < days:
             return error("INSUFFICIENT_CATALOG_COVERAGE", (
                 f"В нашем каталоге только {candidates} уникальных подходящих мест на {days} дн. "
@@ -167,7 +171,7 @@ def plan_trip(
                     continue
                 raise
             metadata = generated_metadata.model_copy(update={
-                "attempts": attempt, "prompt_version": "gemini-trip-routing-v1" if _routing else PROMPT_VERSION,
+                "attempts": attempt, "prompt_version": ROUTING_PROMPT_VERSION if _routing else PROMPT_VERSION,
             })
             estimates = None
             if _routing is not None:
@@ -175,7 +179,8 @@ def plan_trip(
                 draft = _routing.budget_draft(draft)
             schedule = check_schedule(request, draft, selection, transfer_estimates=estimates)
             budget = calculate_budget(request, draft,
-                                      [p.entry_price for p in selection.places] + list(selection.cost_bases))
+                                      [p.entry_price for p in selection.places] + list(selection.cost_bases),
+                                      travel_mode=_routing.mode if _routing else None)
             if _routing is not None:
                 # Keep missing coordinates/API failures visible as specific unknowns.
                 details = [Issue(code="UNKNOWN_ROUTING", message=(

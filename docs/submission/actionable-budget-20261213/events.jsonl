@@ -1,0 +1,4 @@
+{"kind": "submit", "at": "2026-12-13T16:37:09.054291+00:00", "request": {"schema_version": "routing-v1", "trip": {"schema_version": "1.1-draft", "start_date": "2026-12-16", "end_date": "2026-12-16", "budget_kzt": 10000, "interests": ["history"], "city": "Almaty", "currency": "KZT", "travelers": 1, "language": "ru", "visitor_category": "adult_kz"}, "travel_mode": "walking"}}
+{"kind": "gemini", "at": "2026-12-13T16:37:09.080886+00:00", "number": 1}
+{"kind": "ors", "at": "2026-12-13T16:37:12.361919+00:00", "number": 1, "profile": "foot-walking", "coordinates": [[76.95083, 43.23583], [76.95743225, 43.24113308]]}
+{"kind": "completed", "at": "2026-12-13T16:37:12.701972+00:00", "status": "ok", "gemini_attempts": 1, "ors_calls": 1}

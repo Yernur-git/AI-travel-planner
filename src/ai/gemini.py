@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from datetime import timedelta
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -17,7 +18,7 @@ from src.contracts.models import PlanDraft, ResultMetadata, TripRequest
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = "gemini-3.5-flash-lite"
-PROMPT_VERSION = "gemini-catalog-reliability-v3"
+PROMPT_VERSION = "gemini-catalog-actionable-budget-v4"
 ASSUMPTIONS = [
     "Черновик Gemini: бюджет не рассчитан; питание и транспорт требуют проверки.",
     "Время визитов предложено моделью; неизвестные часы и переходы не проверены.",
@@ -60,6 +61,19 @@ def _minutes(value: str) -> int:
     return hour * 60 + minute
 
 
+def nearby_meals(selection):
+    """Curated food scope: at most 2 km in a straight line, never road evidence."""
+    def distance(a, b):
+        lat1, lat2 = math.radians(a.latitude), math.radians(b.latitude)
+        dlat = lat2 - lat1
+        dlon = math.radians(b.longitude - a.longitude)
+        return 6371 * 2 * math.asin(min(1, math.sqrt(
+            math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2)))
+    venues = [p for p in selection.places if p.meal_basis_id and p.coordinates]
+    return {p.place_id: [v.place_id for v in venues if distance(p.coordinates, v.coordinates) <= 2]
+            for p in selection.places if not p.meal_basis_id and p.coordinates}
+
+
 def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, *,
                    defer_schedule: bool = False) -> PlanDraft:
     def unique_keys(pairs):
@@ -94,11 +108,14 @@ def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, 
     places = {p.place_id: p for p in selection.places}
     sources = {s.source_id: s for s in selection.sources}
     bases = {b.basis_id: b for b in selection.cost_bases}
+    nearby = nearby_meals(selection)
 
     def valid_cost_ids(ids, category):
         return len(ids) <= 1 and all(bid in bases and bases[bid].category == category for bid in ids)
     visited = set()
     for day in draft.days:
+        day_meals = {venue for a in day.activities if a.kind == "visit"
+                     for venue in nearby.get(a.place_id, [])}
         if len(day.activities) > 12:
             reject("TOO_MANY_ACTIVITIES", day)
         if not any(a.kind == "visit" for a in day.activities):
@@ -111,7 +128,14 @@ def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, 
                 reject("ACTIVITY_ORDER", day, activity)
             previous_end = activity.end_time
             if activity.kind != "visit":
-                if activity.place_id is not None:
+                meal_place = places.get(activity.place_id)
+                if request.visitor_category is not None and day_meals and activity.kind == "meal" and activity.place_id is None:
+                    reject("MEAL_LOCATION_REQUIRED", day, activity)
+                if meal_place and day_meals and meal_place.place_id not in day_meals:
+                    reject("MEAL_TOO_FAR", day, activity)
+                if meal_place and not day_meals and any(a.kind == "visit" and a.place_id in nearby for a in day.activities):
+                    reject("MEAL_TOO_FAR", day, activity)
+                if activity.place_id is not None and (activity.kind != "meal" or meal_place is None or not meal_place.meal_basis_id):
                     reject("NON_VISIT_PLACE", day, activity)
                 if activity.kind == "break":
                     if activity.source_ids or activity.cost_basis_ids:
@@ -120,7 +144,14 @@ def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, 
                     continue
                 if not valid_cost_ids(activity.cost_basis_ids, "food"):
                     reject("INVALID_FOOD_BASIS", day, activity)
+                if meal_place and activity.cost_basis_ids != [meal_place.meal_basis_id]:
+                    reject("MEAL_VENUE_BASIS_MISMATCH", day, activity)
+                if any(bases[bid].venue_id is not None and bases[bid].venue_id != activity.place_id
+                       for bid in activity.cost_basis_ids):
+                    reject("MEAL_VENUE_BASIS_MISMATCH", day, activity)
                 allowed_sources = {sid for bid in activity.cost_basis_ids for sid in bases[bid].source_ids}
+                if meal_place:
+                    allowed_sources.update(sid for refs in meal_place.fact_source_ids.values() for sid in refs)
                 if (len(activity.source_ids) != len(set(activity.source_ids))
                         or not set(activity.source_ids) <= allowed_sources
                         or any(sid not in sources for sid in activity.source_ids)):
@@ -130,6 +161,8 @@ def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, 
             place = places.get(activity.place_id)
             if place is None:
                 reject("UNKNOWN_PLACE", day, activity)
+            if place.meal_basis_id:
+                reject("MEAL_VENUE_AS_VISIT", day, activity)
             if not defer_schedule and place.place_id in visited:
                 reject("REPEATED_PLACE", day, activity)
             visited.add(place.place_id)
@@ -169,9 +202,10 @@ def validate_draft(raw: str, request: TripRequest, selection: CatalogSelection, 
 
 
 def build_prompt(request: TripRequest, selection: CatalogSelection, correction: bool) -> str:
-    payload = {"request": request.model_dump(mode="json"),
+    payload = {"request": request.model_dump(mode="json", exclude_none=True),
                "places": [p.model_dump(mode="json") for p in selection.places],
                "availability": trip_availability(request, selection),
+               "nearby_meals": nearby_meals(selection),
                "cost_bases": [b.model_dump(mode="json") for b in selection.cost_bases],
                "sources": [{"source_id": s.source_id,
                             "supports_entities": sorted({f.entity_id for f in s.supports})}
@@ -186,8 +220,14 @@ def build_prompt(request: TripRequest, selection: CatalogSelection, correction: 
         "выбери другое место или дату. Выбирай места с пересечением интересов. "
         "Соблюдай известные часы, даты, длительности "
         "и порядок без пересечений. У каждого visit cost_basis_ids=[его entry_price.basis_id], "
-        "source_ids включает источник названия. У meal place_id=null, cost_basis_ids=[] или один "
-        "ID категории food из cost_bases; source_ids только источники выбранного основания, можно []. "
+        "source_ids включает источник названия. Предпочитай visit с известными ценой, координатами и часами. "
+        "У meal выбирай конкретное близкое заведение places с meal_basis_id: place_id=его ID, "
+        "cost_basis_ids=[его meal_basis_id], source_ids из его фактов и основания еды. "
+        "Не используй заведение еды как visit. Не выбирай далёкую еду ради цены. "
+        "nearby_meals содержит заведения в пределах 2 км по прямой от visit; выбирай их, "
+        "но время дороги всё равно проверяется отдельно ORS. "
+        "Если подходящего заведения нет, meal place_id=null и cost_basis_ids=[]; цена неизвестна. "
+        "Оставляй достаточно времени на реальную дорогу и резерв до/после meal. "
         "У break place_id=null, оба списка ID пустые. Основание еды относится к одному приёму пищи, "
         "не ко всему дню; не объявляй полноту дневного питания по одному обеду. "
         "У каждой пары соседних активностей ровно один transfer по порядку: method=unknown, "

@@ -29,6 +29,28 @@
       ],
       "coordinates": [],
       "visit_duration_minutes": []
+    },
+    "admission_prices": {
+      "adult_kz": {
+        "basis_id": "almaty-kasteev-museum-adult_kz",
+        "category": "entry",
+        "amount_kzt": 2000,
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-kasteev-museum-tariffs-20261213"
+        ],
+        "assumption": "Взрослый гражданин РК. Вход без дополнительных услуг; возрастная граница в источнике не указана."
+      },
+      "adult_foreign": {
+        "basis_id": "almaty-kasteev-museum-adult_foreign",
+        "category": "entry",
+        "amount_kzt": 5000,
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-kasteev-museum-tariffs-20261213"
+        ],
+        "assumption": "Взрослый иностранный гражданин. Вход; экскурсии и дополнительные услуги отдельно."
+      }
     }
   },
   {
@@ -98,7 +120,7 @@
       "amount_kzt": null,
       "kind": "unknown",
       "source_ids": [],
-      "assumption": "Опубликовано 932,14 KZT. Целочисленный CostBasis не представляет эту цену точно; округление не согласовано. Исходный тариф сохранён в botanical-tariff-2026; amount_kzt=null не означает бесплатно."
+      "assumption": "Категория не выбрана: 932,14 KZT для взрослого тарифа; другие категории отдельно. Выберите тарифную категорию, иностранный тариф не установлен."
     },
     "fact_source_ids": {
       "name": [
@@ -111,6 +133,48 @@
         "botanical-wikipedia"
       ],
       "visit_duration_minutes": []
+    },
+    "admission_prices": {
+      "adult_kz": {
+        "basis_id": "almaty-botanical-garden-adult_kz",
+        "category": "entry",
+        "amount_kzt": "932.14",
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-botanical-garden-tariffs-20261213"
+        ],
+        "assumption": "Взрослый гражданин РК. Опубликовано 932,14 KZT с НДС; не округлено. Отдельные иностранные тарифы этим объявлением не подтверждены."
+      },
+      "student_kz": {
+        "basis_id": "almaty-botanical-garden-student_kz",
+        "category": "entry",
+        "amount_kzt": "745.71",
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-botanical-garden-tariffs-20261213"
+        ],
+        "assumption": "Студент РК, подтверждение статуса при входе. Опубликованный студенческий тариф с НДС."
+      },
+      "pupil_kz": {
+        "basis_id": "almaty-botanical-garden-pupil_kz",
+        "category": "entry",
+        "amount_kzt": "466.07",
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-botanical-garden-tariffs-20261213"
+        ],
+        "assumption": "Школьник РК, подтверждение статуса при входе. Опубликованный тариф с НДС."
+      },
+      "pensioner_kz": {
+        "basis_id": "almaty-botanical-garden-pensioner_kz",
+        "category": "entry",
+        "amount_kzt": "466.07",
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-botanical-garden-tariffs-20261213"
+        ],
+        "assumption": "Пенсионер РК, подтверждение статуса при входе. Опубликованный тариф с НДС."
+      }
     }
   },
   {
@@ -256,6 +320,58 @@
         "central-wikipedia"
       ],
       "visit_duration_minutes": []
+    },
+    "admission_prices": {
+      "adult_kz": {
+        "basis_id": "almaty-central-museum-adult_kz",
+        "category": "entry",
+        "amount_kzt": 1500,
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-central-museum-tariffs-20261213"
+        ],
+        "assumption": "Взрослый гражданин РК, основная экспозиция, залы 1–4; без экскурсии и отдельных платных залов."
+      },
+      "adult_foreign": {
+        "basis_id": "almaty-central-museum-adult_foreign",
+        "category": "entry",
+        "amount_kzt": 5000,
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-central-museum-tariffs-20261213"
+        ],
+        "assumption": "Иностранный гражданин: все залы без экскурсовода. Не билет на экскурсию."
+      },
+      "student_kz": {
+        "basis_id": "almaty-central-museum-student_kz",
+        "category": "entry",
+        "amount_kzt": 700,
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-central-museum-tariffs-20261213"
+        ],
+        "assumption": "Студент РК, залы 1–4, студенческий документ обязателен."
+      },
+      "pupil_kz": {
+        "basis_id": "almaty-central-museum-pupil_kz",
+        "category": "entry",
+        "amount_kzt": 300,
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-central-museum-tariffs-20261213"
+        ],
+        "assumption": "Школьник РК, залы 1–4, документ школьника обязателен."
+      },
+      "pensioner_kz": {
+        "basis_id": "almaty-central-museum-pensioner_kz",
+        "category": "entry",
+        "amount_kzt": 700,
+        "kind": "published_price",
+        "source_ids": [
+          "almaty-central-museum-tariffs-20261213"
+        ],
+        "assumption": "Пенсионер РК, залы 1–4, пенсионное удостоверение обязательно."
+      }
     }
   },
   {
@@ -881,6 +997,16 @@
         "zoo-wikipedia"
       ],
       "visit_duration_minutes": []
+    },
+    "admission_prices": {
+      "pupil_kz": {
+        "basis_id": "almaty-zoo-pupil-age-unknown",
+        "category": "entry",
+        "amount_kzt": null,
+        "kind": "unknown",
+        "source_ids": [],
+        "assumption": "Возраст школьника неизвестен: детский 7–11 и стандартный 12+ не взаимозаменяемы. Уточнить возраст/тариф у оператора."
+      }
     }
   },
   {
@@ -1448,5 +1574,260 @@
       "coordinates": [],
       "visit_duration_minutes": []
     }
+  },
+  {
+    "place_id": "almaty-tagam-panfilov",
+    "name": "Тагам Панфилова",
+    "interest_tags": [
+      "food"
+    ],
+    "address": "Панфилова, 99 / Жибек Жолы, 90, 2 этаж",
+    "coordinates": {
+      "latitude": 43.2617646,
+      "longitude": 76.9436471
+    },
+    "visit_duration_minutes": 40,
+    "opening_hours": {
+      "weekly": {
+        "mon": [
+          {
+            "start_time": "08:00",
+            "end_time": "23:00"
+          }
+        ],
+        "tue": [
+          {
+            "start_time": "08:00",
+            "end_time": "23:00"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "08:00",
+            "end_time": "23:00"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "08:00",
+            "end_time": "23:00"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "08:00",
+            "end_time": "23:00"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "08:00",
+            "end_time": "23:00"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "08:00",
+            "end_time": "23:00"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "almaty-tagam-panfilov-hours-20261213"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-tagam-panfilov-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Заведение питания, не туристический визит; использовать meal_basis_id."
+    },
+    "fact_source_ids": {
+      "name": [
+        "almaty-tagam-panfilov-wolt-20261213-location"
+      ],
+      "address": [
+        "almaty-tagam-panfilov-wolt-20261213-location",
+        "almaty-tagam-panfilov-official-20261213"
+      ],
+      "coordinates": [
+        "almaty-tagam-panfilov-wolt-20261213-location"
+      ],
+      "visit_duration_minutes": []
+    },
+    "meal_basis_id": "almaty-tagam-panfilov-meal"
+  },
+  {
+    "place_id": "almaty-tagam-kaldayakov",
+    "name": "Тагам Калдаякова",
+    "interest_tags": [
+      "food"
+    ],
+    "address": "Шамши Калдаякова, 21, 1 этаж",
+    "coordinates": {
+      "latitude": 43.26137773,
+      "longitude": 76.95763861
+    },
+    "visit_duration_minutes": 40,
+    "opening_hours": {
+      "weekly": {
+        "mon": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "tue": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "almaty-tagam-kaldayakov-hours-20261213"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-tagam-kaldayakov-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Заведение питания, не туристический визит; использовать meal_basis_id."
+    },
+    "fact_source_ids": {
+      "name": [
+        "almaty-tagam-kaldayakov-wolt-20261213-location"
+      ],
+      "address": [
+        "almaty-tagam-kaldayakov-wolt-20261213-location",
+        "almaty-tagam-kaldayakov-official-20261213"
+      ],
+      "coordinates": [
+        "almaty-tagam-kaldayakov-wolt-20261213-location"
+      ],
+      "visit_duration_minutes": []
+    },
+    "meal_basis_id": "almaty-tagam-kaldayakov-meal"
+  },
+  {
+    "place_id": "almaty-qaganat-dostyk",
+    "name": "Qaganat Достык",
+    "interest_tags": [
+      "food"
+    ],
+    "address": "проспект Достык, 108, цокольный этаж",
+    "coordinates": {
+      "latitude": 43.24113308,
+      "longitude": 76.95743225
+    },
+    "visit_duration_minutes": 40,
+    "opening_hours": {
+      "weekly": {
+        "mon": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "tue": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "wed": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "thu": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "fri": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "sat": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ],
+        "sun": [
+          {
+            "start_time": "00:00",
+            "end_time": "23:59"
+          }
+        ]
+      },
+      "exceptions": {},
+      "source_ids": [
+        "almaty-qaganat-dostyk-hours-20261213"
+      ]
+    },
+    "entry_price": {
+      "basis_id": "almaty-qaganat-dostyk-entry",
+      "category": "entry",
+      "amount_kzt": null,
+      "kind": "unknown",
+      "source_ids": [],
+      "assumption": "Заведение питания, не туристический визит; использовать meal_basis_id."
+    },
+    "fact_source_ids": {
+      "name": [
+        "almaty-qaganat-dostyk-wolt-20261213-location"
+      ],
+      "address": [
+        "almaty-qaganat-dostyk-wolt-20261213-location",
+        "almaty-qaganat-dostyk-official-20261213"
+      ],
+      "coordinates": [
+        "almaty-qaganat-dostyk-wolt-20261213-location"
+      ],
+      "visit_duration_minutes": []
+    },
+    "meal_basis_id": "almaty-qaganat-dostyk-meal"
   }
 ]

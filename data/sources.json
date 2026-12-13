@@ -1174,5 +1174,267 @@
         "value": "Объявление от 3 декабря 2026: 7 декабря 2026 ботсад закрыт для плановых санитарных работ. Оператор допускает перенос санитарного дня по техническим причинам или при совпадении с праздником. Подтверждается только исключение 2026-12-07; прочие понедельники остаются unknown. Время публикации не указано."
       }
     ]
+  },
+  {
+    "source_id": "almaty-central-museum-tariffs-20261213",
+    "url": "https://csmrk.kz/tickets",
+    "title": "Центральный музей: билеты",
+    "publisher": "Оператор музея/сада",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-central-museum-adult_kz",
+        "field": "amount_kzt",
+        "value": "1500 KZT. Взрослый гражданин РК, основная экспозиция, залы 1–4; без экскурсии и отдельных платных залов."
+      },
+      {
+        "entity_id": "almaty-central-museum-adult_foreign",
+        "field": "amount_kzt",
+        "value": "5000 KZT. Иностранный гражданин: все залы без экскурсовода. Не билет на экскурсию."
+      },
+      {
+        "entity_id": "almaty-central-museum-student_kz",
+        "field": "amount_kzt",
+        "value": "700 KZT. Студент РК, залы 1–4, студенческий документ обязателен."
+      },
+      {
+        "entity_id": "almaty-central-museum-pupil_kz",
+        "field": "amount_kzt",
+        "value": "300 KZT. Школьник РК, залы 1–4, документ школьника обязателен."
+      },
+      {
+        "entity_id": "almaty-central-museum-pensioner_kz",
+        "field": "amount_kzt",
+        "value": "700 KZT. Пенсионер РК, залы 1–4, пенсионное удостоверение обязательно."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-kasteev-museum-tariffs-20261213",
+    "url": "https://kazakhstan.travel/ru/attractions/413",
+    "title": "Кастеев: опубликованные тарифы Kazakhstan.travel",
+    "publisher": "Kazakhstan.travel",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-kasteev-museum-adult_kz",
+        "field": "amount_kzt",
+        "value": "2000 KZT. Взрослый гражданин РК. Вход без дополнительных услуг; возрастная граница в источнике не указана."
+      },
+      {
+        "entity_id": "almaty-kasteev-museum-adult_foreign",
+        "field": "amount_kzt",
+        "value": "5000 KZT. Взрослый иностранный гражданин. Вход; экскурсии и дополнительные услуги отдельно."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-botanical-garden-tariffs-20261213",
+    "url": "https://www.botsad.kz/en/news/view/vazhnaya_informatsiya_dlya_posetitelei_v_novom_2026_godu",
+    "title": "Ботсад: тарифы с тиынами на 2026 год",
+    "publisher": "Оператор музея/сада",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-botanical-garden-adult_kz",
+        "field": "amount_kzt",
+        "value": "932.14 KZT. Взрослый гражданин РК. Опубликовано 932,14 KZT с НДС; не округлено. Отдельные иностранные тарифы этим объявлением не подтверждены."
+      },
+      {
+        "entity_id": "almaty-botanical-garden-student_kz",
+        "field": "amount_kzt",
+        "value": "745.71 KZT. Студент РК, подтверждение статуса при входе. Опубликованный студенческий тариф с НДС."
+      },
+      {
+        "entity_id": "almaty-botanical-garden-pupil_kz",
+        "field": "amount_kzt",
+        "value": "466.07 KZT. Школьник РК, подтверждение статуса при входе. Опубликованный тариф с НДС."
+      },
+      {
+        "entity_id": "almaty-botanical-garden-pensioner_kz",
+        "field": "amount_kzt",
+        "value": "466.07 KZT. Пенсионер РК, подтверждение статуса при входе. Опубликованный тариф с НДС."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-tagam-panfilov-wolt-20261213-location",
+    "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-1-microdistrict",
+    "title": "Тагам Панфилова: расположение",
+    "publisher": "Wolt",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-tagam-panfilov",
+        "field": "name",
+        "value": "Тагам Панфилова"
+      },
+      {
+        "entity_id": "almaty-tagam-panfilov",
+        "field": "address",
+        "value": "Панфилова, 99 / Жибек Жолы, 90, 2 этаж"
+      },
+      {
+        "entity_id": "almaty-tagam-panfilov",
+        "field": "coordinates",
+        "value": "43.2617646, 76.9436471; ссылка «На карте» Wolt. Точка заведения, не проверенный вход."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-tagam-panfilov-hours-20261213",
+    "url": "https://yandex.kz/maps/ru/162/almaty/chain/tagam/11932778930/",
+    "title": "Тагам Панфилова: часы заведения",
+    "publisher": "Яндекс Карты",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-tagam-panfilov",
+        "field": "opening_hours",
+        "value": "08:00–23:00 ежедневно; круглосуточность представлена внутри дня, ночные переходы не моделируются."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-tagam-panfilov-official-20261213",
+    "url": "https://tagam-halal.kz/contacts",
+    "title": "Тагам Панфилова: официальный адрес",
+    "publisher": "Официальный сайт сети",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-tagam-panfilov",
+        "field": "address",
+        "value": "Панфилова, 99 / Жибек Жолы, 90, 2 этаж"
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-tagam-kaldayakov-wolt-20261213-location",
+    "url": "https://wolt.com/ru/kaz/almaty/restaurant/tagam-kaldayakov",
+    "title": "Тагам Калдаякова: расположение",
+    "publisher": "Wolt",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-tagam-kaldayakov",
+        "field": "name",
+        "value": "Тагам Калдаякова"
+      },
+      {
+        "entity_id": "almaty-tagam-kaldayakov",
+        "field": "address",
+        "value": "Шамши Калдаякова, 21, 1 этаж"
+      },
+      {
+        "entity_id": "almaty-tagam-kaldayakov",
+        "field": "coordinates",
+        "value": "43.26137773, 76.95763861; ссылка «На карте» Wolt. Точка заведения, не проверенный вход."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-tagam-kaldayakov-hours-20261213",
+    "url": "https://yandex.kz/maps/ru/org/tagham/36228970762/",
+    "title": "Тагам Калдаякова: часы заведения",
+    "publisher": "Яндекс Карты",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-tagam-kaldayakov",
+        "field": "opening_hours",
+        "value": "00:00–23:59 ежедневно; круглосуточность представлена внутри дня, ночные переходы не моделируются."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-tagam-kaldayakov-official-20261213",
+    "url": "https://tagam-halal.kz/contacts",
+    "title": "Тагам Калдаякова: официальный адрес",
+    "publisher": "Официальный сайт сети",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-tagam-kaldayakov",
+        "field": "address",
+        "value": "Шамши Калдаякова, 21, 1 этаж"
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-qaganat-dostyk-wolt-20261213-location",
+    "url": "https://wolt.com/ru/kaz/almaty/restaurant/qaganat-dostyk",
+    "title": "Qaganat Достык: расположение",
+    "publisher": "Wolt",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-qaganat-dostyk",
+        "field": "name",
+        "value": "Qaganat Достык"
+      },
+      {
+        "entity_id": "almaty-qaganat-dostyk",
+        "field": "address",
+        "value": "проспект Достык, 108, цокольный этаж"
+      },
+      {
+        "entity_id": "almaty-qaganat-dostyk",
+        "field": "coordinates",
+        "value": "43.24113308, 76.95743225; ссылка «На карте» Wolt. Точка заведения, не проверенный вход."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-qaganat-dostyk-hours-20261213",
+    "url": "https://yandex.com/maps/org/qaganat/24857315138/",
+    "title": "Qaganat Достык: часы заведения",
+    "publisher": "Яндекс Карты",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-qaganat-dostyk",
+        "field": "opening_hours",
+        "value": "00:00–23:59 ежедневно; круглосуточность представлена внутри дня, ночные переходы не моделируются."
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
+  },
+  {
+    "source_id": "almaty-qaganat-dostyk-official-20261213",
+    "url": "https://qaganat24.kz/contacts",
+    "title": "Qaganat Достык: официальный адрес",
+    "publisher": "Официальный сайт сети",
+    "checked_at": "2026-12-13T21:30:15+05:00",
+    "supports": [
+      {
+        "entity_id": "almaty-qaganat-dostyk",
+        "field": "address",
+        "value": "проспект Достык, 108, цокольный этаж"
+      }
+    ],
+    "published_at": null,
+    "valid_until": null
   }
 ]
