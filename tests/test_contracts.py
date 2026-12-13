@@ -91,6 +91,8 @@ def test_activity_rejects_invalid_model_output(result_data, patch):
     activity = result_data["itinerary"][0]["activities"][0]
     activity.pop("place_name")
     activity.pop("cost_item_ids")
+    activity.pop("address")
+    activity.pop("coordinates")
     with pytest.raises(ValidationError):
         Activity.model_validate(activity | patch)
 
@@ -149,6 +151,8 @@ def test_draft_rejects_duplicate_activity_ids_and_missing_transfer_endpoint(resu
     activity = day["activities"][0]
     activity.pop("place_name")
     activity.pop("cost_item_ids")
+    activity.pop("address")
+    activity.pop("coordinates")
     assert PlanDraft(days=[day], assumptions=[])
     day["activities"].append(deepcopy(activity))
     with pytest.raises(ValidationError):

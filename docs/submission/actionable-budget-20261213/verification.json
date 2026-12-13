@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "schedule": "valid",
+  "published_kzt": 1500,
+  "estimated_kzt": 2660,
+  "walking_kzt": 0,
+  "planned_total_kzt": 4160,
+  "remaining_estimate_kzt": 5840,
+  "unknown_items": [],
+  "gemini_calls": 1,
+  "ors_calls": 1,
+  "road_distance_m": 1220.0,
+  "road_duration_seconds": 878.4,
+  "road_minutes": 15,
+  "buffer_minutes": 5,
+  "required_minutes": 20,
+  "available_minutes": 30,
+  "meal_place": "almaty-qaganat-dostyk",
+  "limitations": [
+    "Food is an editorial proxy from this branch delivery-menu items; dine-in price, charges and availability are unverified.",
+    "One meal, not a full daily diet.",
+    "ORS estimates between catalog points; entrances and winter conditions are not field verified.",
+    "This is one live scenario, not a new evaluation or overall project acceptance."
+  ]
+}

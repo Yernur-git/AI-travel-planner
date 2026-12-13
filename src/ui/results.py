@@ -119,8 +119,10 @@ MONTHS_GENITIVE = (
 )
 
 
-def _money(amount: int) -> str:
-    return f"{amount:,}".replace(",", " ")
+def _money(amount) -> str:
+    from decimal import Decimal
+    value = Decimal(amount)
+    return format(value, ",.0f" if value == value.to_integral() else ",.2f").replace(",", " ").replace(".", ",")
 
 
 def date_range_label(start, end) -> str:
@@ -268,6 +270,7 @@ def _render_activity_cost_summary(
         st.markdown(
             f"{CATEGORY_LABELS[item.category]}: {amount}"
         )
+        st.caption(COST_KIND_LABELS[item.kind])
 
     return items
 
@@ -428,6 +431,13 @@ def _render_place_card(
         for note in detail.get("notes", []):
             st.info(note)
         cost_items = _render_activity_cost_summary(activity.activity_id, result)
+        if activity.address and not detail.get("address"):
+            st.write(f"**Адрес:** {activity.address}")
+        for item in cost_items:
+            if item.assumption:
+                st.caption(item.assumption)
+        if activity.kind == "meal":
+            _source_links([sid for item in cost_items for sid in item.source_ids], sources, seen_urls)
         with st.expander("Почему выбрано, источники и подробности", expanded=False):
             st.write(f"**Почему выбрано:** {activity.reason}")
             if detail.get("highlights"):
@@ -496,7 +506,14 @@ def _render_route(
                 "соответствие бюджету не гарантируется."
             )
         else:
-            st.write(result.message)
+            if result.status == "ok" and result.budget and any(
+                item.kind == "editorial_estimate" and item.amount_kzt > 0
+                for item in result.budget.items
+            ):
+                st.write("Расписание проверено; бюджет содержит плановые оценки, "
+                         "не подтверждённую полную стоимость.")
+            else:
+                st.write(result.message)
         if result.status in {"infeasible", "invalid_request", "service_error"}:
             st.info("Маршрут не сформирован.")
         for error in result.errors:
@@ -542,7 +559,12 @@ def _render_route(
                 label_visibility="collapsed",
             )
             day = next(item for item in result.itinerary if item.date == selected_date)
-            known_part = f"Известные расходы дня: {_money(day.known_subtotal_kzt)} KZT"
+            day_has_estimates = result.budget and any(
+                item.date == day.date and item.kind == "editorial_estimate" and item.amount_kzt > 0
+                for item in result.budget.items
+            )
+            day_amount_label = "Плановая сумма дня" if day_has_estimates else "Известные расходы дня"
+            known_part = f"{day_amount_label}: {_money(day.known_subtotal_kzt)} KZT"
             if day.known_subtotal_kzt == 0:
                 known_part += f" · {ZERO_KNOWN_PART_NOTE}"
             estimate = (
@@ -615,21 +637,21 @@ def _render_map_content(
     seen = set()
     number = 0
     for activity in day.activities:
-        if activity.kind != "visit" or not activity.place_id:
+        if activity.kind not in {"visit", "meal"} or not activity.place_id:
             continue
         number += 1
         if activity.place_id in seen:
             continue
         seen.add(activity.place_id)
         detail = details.get(activity.place_id)
-        coordinates = detail.get("coordinates") if detail else None
+        coordinates = activity.coordinates.model_dump() if activity.coordinates else (detail.get("coordinates") if detail else None)
         if coordinates is None:
             continue
         markers.append({
             "latitude": coordinates["latitude"],
             "longitude": coordinates["longitude"],
             "number": str(number),
-            "Место": f"Место {number}. {activity.place_name or detail['name']}",
+            "Место": f"{KIND_LABELS[activity.kind]} {number}. {activity.place_name or (detail or {}).get('name', '')}",
         })
     if not markers:
         st.info("Для мест этого дня проверенные координаты неизвестны; маркеры не показаны.")
@@ -702,15 +724,19 @@ def _render_budget_summary(result: TripResult) -> None:
     if budget is None:
         return
     st.markdown("**Бюджет поездки**")
-    st.metric("Известная часть", f"{_money(budget.known_subtotal_kzt)} KZT")
+    st.metric("Плановая оценка" if budget.total_estimate_kzt is not None else "Известная часть",
+              f"{_money(budget.known_subtotal_kzt)} KZT")
     st.caption(
         f"Лимит {_money(budget.limit_kzt)} KZT · "
         + (
-            f"полный итог {_money(budget.total_estimate_kzt)} KZT"
+            f"плановая оценка {_money(budget.total_estimate_kzt)} KZT"
             if budget.total_estimate_kzt is not None
             else "полный итог неизвестен"
         )
     )
+    if budget.remaining_kzt is not None:
+        st.caption(f"Расчётный остаток: {_money(budget.remaining_kzt)} KZT · "
+                   "не гарантированная сумма после поездки")
     if budget.known_subtotal_kzt == 0 and budget.unknown_cost_item_ids:
         st.caption(ZERO_KNOWN_PART_NOTE.capitalize() + ".")
     for category in ("entry", "food", "transport"):
@@ -775,7 +801,8 @@ def _render_day_budget(result: TripResult) -> None:
         else "Это известная часть: цены неизвестных позиций не включены, "
         "поэтому дневной итог и остаток не называются."
         if day.total_estimate_kzt is None
-        else "Дневная оценка рассчитана по известным ценам."
+        else "Плановая оценка по опубликованным ценам и редакционным ориентирам; "
+        "фактическая стоимость может отличаться."
     )
     st.html(
         '<div class="day-budget">'
@@ -805,7 +832,7 @@ def _render_budget(
         budget = result.budget
         st.caption(f"Лимит на всю поездку: {_money(budget.limit_kzt)} KZT")
         primary_label = (
-            "Полная оценка"
+            "Плановая оценка"
             if budget.total_estimate_kzt is not None
             else "Известная часть"
         )
@@ -815,6 +842,15 @@ def _render_budget(
             else budget.known_subtotal_kzt
         )
         st.metric(primary_label, f"{_money(primary_amount)} KZT")
+        published = sum(i.amount_kzt for i in budget.items if i.kind == "published_price")
+        estimated = sum(i.amount_kzt for i in budget.items if i.kind == "editorial_estimate")
+        st.caption(f"Опубликованные цены: {_money(published)} KZT")
+        st.caption(f"Обоснованные оценки: {_money(estimated)} KZT")
+        st.caption(f"Не учтено: {len(budget.unknown_cost_item_ids)} позиций; их сумма неизвестна."
+                   if budget.unknown_cost_item_ids else "Неизвестных позиций в запланированных расходах нет.")
+        if any(i.category == "food" and i.kind == "editorial_estimate" for i in budget.items):
+            st.caption("Цена еды в зале и возможные доплаты сверх ориентира не подтверждены; "
+                       "их разница с оценкой неизвестна. Уточните перед заказом.")
         if budget.known_subtotal_kzt == 0 and budget.unknown_cost_item_ids:
             st.caption(ZERO_KNOWN_PART_NOTE.capitalize() + ".")
         if budget.total_estimate_kzt is None:
@@ -828,10 +864,12 @@ def _render_budget(
             )
             st.caption(
                 f"Статус бюджета: {BUDGET_LABELS[budget.budget_status]} · "
-                f"остаток {remaining}"
+                f"Расчётный остаток: {remaining}"
             )
+            st.caption("Плановая оценка и расчётный остаток не гарантируют фактическую "
+                       "стоимость и сумму после поездки.")
             st.progress(
-                min(budget.total_estimate_kzt / budget.limit_kzt, 1.0),
+                int(min(budget.total_estimate_kzt * 100 // budget.limit_kzt, 100)),
                 text="Доля лимита на всю поездку",
             )
 

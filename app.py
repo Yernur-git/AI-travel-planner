@@ -82,6 +82,18 @@ with form_column:
                 default=["walking"],
                 key="interests",
             )
+            visitor_labels = {
+                "adult_kz": "Взрослый · гражданин Казахстана",
+                "adult_foreign": "Взрослый · иностранный гражданин",
+                "student_kz": "Студент · гражданин Казахстана",
+                "pupil_kz": "Школьник · гражданин Казахстана",
+                "pensioner_kz": "Пенсионер · гражданин Казахстана",
+            }
+            visitor_category = st.selectbox(
+                "Тарифная категория", options=list(visitor_labels), index=None,
+                format_func=visitor_labels.get, key="visitor_category",
+                help="Выберите применимую категорию. Для льгот нужны документы; без выбора условные тарифы останутся неизвестными.",
+            )
             # Required single choice without a default: the routing contract has none.
             travel_mode = st.radio(
                 "Как передвигаться?",
@@ -144,6 +156,7 @@ if submitted:
                 currency="KZT",
                 travelers=1,
                 language="ru",
+                visitor_category=visitor_category,
             )
         except ValidationError:
             form_error = (

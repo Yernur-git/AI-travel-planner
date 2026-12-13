@@ -285,7 +285,7 @@ def test_bus_money_cannot_leak_into_taxi(trip):
     assert out.result.status=='partial'
     assert all(t.cost_basis_ids==[] for d in out.result.itinerary for t in d.transfers)
     assert all(i.amount_kzt is None for i in out.result.budget.items if i.category=='transport')
-    assert out.result.metadata.prompt_version=='gemini-trip-routing-v1'
+    assert out.result.metadata.prompt_version=='gemini-trip-routing-budget-v2'
 
 
 def test_http_success_and_malformed_body(monkeypatch):

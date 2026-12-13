@@ -1,6 +1,8 @@
 """Wire formats only: catalogue checks and budget calculation live in owner modules."""
 
 from datetime import date as Date, timedelta
+from decimal import Decimal
+import re
 from typing import Annotated, Literal, Self
 
 from pydantic import (
@@ -10,7 +12,19 @@ from pydantic import (
 
 SCHEMA_VERSION = "1.1-draft"
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-Money = Annotated[int, Field(strict=True, ge=0)]
+def exact_money(value):
+    if type(value) is int:
+        return value
+    if isinstance(value, str) and re.fullmatch(r"-?(?:0|[1-9]\d*)\.\d{2}", value):
+        value = Decimal(value)
+    if isinstance(value, Decimal) and value.is_finite() and value.as_tuple().exponent >= -2:
+        return int(value) if value == value.to_integral() else value
+    raise ValueError("Money requires integer KZT or exact decimal with at most two places; no float")
+
+
+ExactMoney = Annotated[int | Decimal, BeforeValidator(exact_money)]
+Money = Annotated[ExactMoney, Field(ge=0)]
+VisitorCategory = Literal["adult_kz", "adult_foreign", "student_kz", "pupil_kz", "pensioner_kz"]
 PositiveInt = Annotated[int, Field(strict=True, gt=0)]
 Time = Annotated[str, StringConstraints(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")]
 Interest = Literal["culture", "history", "nature", "food", "walking"]
@@ -51,6 +65,7 @@ class TripRequest(ContractModel):
     currency: Literal["KZT"]
     travelers: Annotated[int, Field(strict=True, ge=1, le=1)]
     language: Literal["ru"]
+    visitor_category: VisitorCategory | None = None
 
     @model_validator(mode="after")
     def validate_request(self) -> Self:
@@ -106,6 +121,7 @@ class CostBasis(ContractModel):
     kind: CostKind
     source_ids: list[Text]
     assumption: Text | None
+    venue_id: Text | None = None
 
     @model_validator(mode="after")
     def validate_basis(self) -> Self:
@@ -128,11 +144,15 @@ class Place(ContractModel):
     opening_hours: OpeningHours | None
     entry_price: CostBasis
     fact_source_ids: dict[Text, list[Text]]
+    admission_prices: dict[VisitorCategory, CostBasis] = Field(default_factory=dict)
+    meal_basis_id: Text | None = None
 
     @model_validator(mode="after")
     def validate_entry(self) -> Self:
         if self.entry_price.category != "entry":
             raise ValueError("Place entry_price must have entry category")
+        if any(b.category != "entry" for b in self.admission_prices.values()):
+            raise ValueError("Admission prices must be entry costs")
         require_unique(self.interest_tags, "interest tags")
         return self
 
@@ -155,7 +175,7 @@ class Activity(TimeInterval):
 class Transfer(ContractModel):
     from_activity_id: Text
     to_activity_id: Text
-    duration_minutes: Money | None
+    duration_minutes: Annotated[int, Field(strict=True, ge=0)] | None
     method: Literal["catalog_estimate", "unknown"]
     cost_basis_ids: list[Text]
 
@@ -249,7 +269,7 @@ class BudgetSummary(ContractModel):
     unknown_cost_item_ids: list[Text]
     total_estimate_kzt: Money | None
     budget_status: Literal["within_budget", "over_budget", "unknown"]
-    remaining_kzt: Annotated[int, Field(strict=True)] | None
+    remaining_kzt: ExactMoney | None
     issues: list[Issue]
 
     @model_validator(mode="after")
@@ -280,6 +300,8 @@ class BudgetSummary(ContractModel):
 class ResultActivity(Activity):
     place_name: Text | None
     cost_item_ids: list[Text]
+    address: Text | None = None
+    coordinates: Coordinates | None = None
 
 
 class ResultDay(DraftDay):

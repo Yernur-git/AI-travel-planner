@@ -1,0 +1,337 @@
+{
+  "schema_version": "routing-v1",
+  "travel_mode": "walking",
+  "result": {
+    "schema_version": "1.1-draft",
+    "status": "ok",
+    "message": "Маршрут и бюджет проверены.",
+    "request": {
+      "schema_version": "1.1-draft",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-16",
+      "budget_kzt": 10000,
+      "interests": [
+        "history"
+      ],
+      "city": "Almaty",
+      "currency": "KZT",
+      "travelers": 1,
+      "language": "ru",
+      "visitor_category": "adult_kz"
+    },
+    "itinerary": [
+      {
+        "date": "2026-12-16",
+        "activities": [
+          {
+            "start_time": "10:00",
+            "end_time": "11:30",
+            "activity_id": "visit-central-museum",
+            "kind": "visit",
+            "place_id": "almaty-central-museum",
+            "reason": "Выбрано по интересам: history.",
+            "source_ids": [
+              "central-contacts",
+              "central-wikipedia"
+            ],
+            "cost_basis_ids": [
+              "almaty-central-museum-adult_kz"
+            ],
+            "place_name": "Қазақстан Республикасы Ұлттық орталық музейі",
+            "cost_item_ids": [
+              "[\"2026-12-16\",\"entry\",[\"activity\",\"visit-central-museum\"],\"almaty-central-museum-adult_kz\"]"
+            ],
+            "address": "Алматы, микрорайон Самал-1, 44",
+            "coordinates": {
+              "latitude": 43.23583,
+              "longitude": 76.95083
+            }
+          },
+          {
+            "start_time": "12:00",
+            "end_time": "12:40",
+            "activity_id": "meal-qaganat",
+            "kind": "meal",
+            "place_id": "almaty-qaganat-dostyk",
+            "reason": "Один приём пищи; полнота питания за день не подтверждена.",
+            "source_ids": [
+              "almaty-qaganat-dostyk-official-20261213",
+              "almaty-qaganat-dostyk-wolt-20261213-location",
+              "almaty-qaganat-dostyk-hours-20261213"
+            ],
+            "cost_basis_ids": [
+              "almaty-qaganat-dostyk-meal"
+            ],
+            "place_name": "Qaganat Достык",
+            "cost_item_ids": [
+              "[\"2026-12-16\",\"food\",[\"activity\",\"meal-qaganat\"],\"almaty-qaganat-dostyk-meal\"]"
+            ],
+            "address": "проспект Достык, 108, цокольный этаж",
+            "coordinates": {
+              "latitude": 43.24113308,
+              "longitude": 76.95743225
+            }
+          }
+        ],
+        "transfers": [
+          {
+            "from_activity_id": "visit-central-museum",
+            "to_activity_id": "meal-qaganat",
+            "duration_minutes": null,
+            "method": "unknown",
+            "cost_basis_ids": []
+          }
+        ],
+        "known_subtotal_kzt": 4160,
+        "total_estimate_kzt": 4160
+      }
+    ],
+    "budget": {
+      "currency": "KZT",
+      "limit_kzt": 10000,
+      "items": [
+        {
+          "cost_item_id": "[\"2026-12-16\",\"entry\",[\"activity\",\"visit-central-museum\"],\"almaty-central-museum-adult_kz\"]",
+          "date": "2026-12-16",
+          "activity_id": "visit-central-museum",
+          "from_activity_id": null,
+          "to_activity_id": null,
+          "category": "entry",
+          "basis_id": "almaty-central-museum-adult_kz",
+          "quantity": 1,
+          "unit_amount_kzt": 1500,
+          "amount_kzt": 1500,
+          "kind": "published_price",
+          "source_ids": [
+            "almaty-central-museum-tariffs-20261213"
+          ],
+          "assumption": "Взрослый гражданин РК, основная экспозиция, залы 1–4; без экскурсии и отдельных платных залов."
+        },
+        {
+          "cost_item_id": "[\"2026-12-16\",\"food\",[\"activity\",\"meal-qaganat\"],\"almaty-qaganat-dostyk-meal\"]",
+          "date": "2026-12-16",
+          "activity_id": "meal-qaganat",
+          "from_activity_id": null,
+          "to_activity_id": null,
+          "category": "food",
+          "basis_id": "almaty-qaganat-dostyk-meal",
+          "quantity": 1,
+          "unit_amount_kzt": 2660,
+          "amount_kzt": 2660,
+          "kind": "editorial_estimate",
+          "source_ids": [
+            "almaty-qaganat-dostyk-wolt-20261213"
+          ],
+          "assumption": "Qaganat Достык, проспект Достык, 108, цокольный этаж. Один приём пищи: Орама с мясом с картофелем 1680 + суп-лапша из курицы 980 = 2660 KZT. Метод ориентира для зала: сумма опубликованных позиций меню доставки Wolt этого филиала, без надбавки и без скидок. Это НЕ опубликованная цена в зале; цены в зале, обязательные сборы и наличие блюд неизвестны, уточнить на месте. Доставка не заказывается, её сборы не включены. Не суточный рацион."
+        },
+        {
+          "cost_item_id": "[\"2026-12-16\",\"transport\",[\"transfer\",\"visit-central-museum\",\"meal-qaganat\"],\"walking:no-paid-services\"]",
+          "date": "2026-12-16",
+          "activity_id": null,
+          "from_activity_id": "visit-central-museum",
+          "to_activity_id": "meal-qaganat",
+          "category": "transport",
+          "basis_id": "walking:no-paid-services",
+          "quantity": 1,
+          "unit_amount_kzt": 0,
+          "amount_kzt": 0,
+          "kind": "editorial_estimate",
+          "source_ids": [],
+          "assumption": "Пешком без платных услуг: 0 KZT за сам переход. Это правило расчёта, не цена такси и не проверка дороги."
+        }
+      ],
+      "known_subtotal_kzt": 4160,
+      "unknown_cost_item_ids": [],
+      "total_estimate_kzt": 4160,
+      "budget_status": "within_budget",
+      "remaining_kzt": 5840,
+      "issues": []
+    },
+    "schedule_check": {
+      "status": "valid",
+      "issues": []
+    },
+    "sources": [
+      {
+        "source_id": "central-contacts",
+        "url": "https://csmrk.kz/category/contacts",
+        "title": "Байланыс",
+        "publisher": "Национальный центральный музей РК",
+        "checked_at": "2026-11-26T22:24:52+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-central-museum",
+            "field": "name",
+            "value": "Қазақстан Республикасы Ұлттық орталық музейі"
+          },
+          {
+            "entity_id": "almaty-central-museum",
+            "field": "address",
+            "value": "Алматы, микрорайон Самал-1, 44"
+          },
+          {
+            "entity_id": "almaty-central-museum",
+            "field": "opening_hours",
+            "value": "09:00–18:00; вторник — выходной. Касса до 17:30."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "central-wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Central_State_Museum_of_Kazakhstan",
+        "title": "Central State Museum of Kazakhstan",
+        "publisher": "Wikipedia contributors",
+        "checked_at": "2026-11-16T22:53:58+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-central-museum",
+            "field": "coordinates",
+            "value": "43°14′09″ N, 76°57′03″ E / 43.23583, 76.95083"
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "almaty-central-museum-tariffs-20261213",
+        "url": "https://csmrk.kz/tickets",
+        "title": "Центральный музей: билеты",
+        "publisher": "Оператор музея/сада",
+        "checked_at": "2026-12-13T21:30:15+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-central-museum-adult_kz",
+            "field": "amount_kzt",
+            "value": "1500 KZT. Взрослый гражданин РК, основная экспозиция, залы 1–4; без экскурсии и отдельных платных залов."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "almaty-qaganat-dostyk-wolt-20261213-location",
+        "url": "https://wolt.com/ru/kaz/almaty/restaurant/qaganat-dostyk",
+        "title": "Qaganat Достык: расположение",
+        "publisher": "Wolt",
+        "checked_at": "2026-12-13T21:30:15+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-qaganat-dostyk",
+            "field": "name",
+            "value": "Qaganat Достык"
+          },
+          {
+            "entity_id": "almaty-qaganat-dostyk",
+            "field": "address",
+            "value": "проспект Достык, 108, цокольный этаж"
+          },
+          {
+            "entity_id": "almaty-qaganat-dostyk",
+            "field": "coordinates",
+            "value": "43.24113308, 76.95743225; ссылка «На карте» Wolt. Точка заведения, не проверенный вход."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "almaty-qaganat-dostyk-hours-20261213",
+        "url": "https://yandex.com/maps/org/qaganat/24857315138/",
+        "title": "Qaganat Достык: часы заведения",
+        "publisher": "Яндекс Карты",
+        "checked_at": "2026-12-13T21:30:15+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-qaganat-dostyk",
+            "field": "opening_hours",
+            "value": "00:00–23:59 ежедневно; круглосуточность представлена внутри дня, ночные переходы не моделируются."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "almaty-qaganat-dostyk-official-20261213",
+        "url": "https://qaganat24.kz/contacts",
+        "title": "Qaganat Достык: официальный адрес",
+        "publisher": "Официальный сайт сети",
+        "checked_at": "2026-12-13T21:30:15+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-qaganat-dostyk",
+            "field": "address",
+            "value": "проспект Достык, 108, цокольный этаж"
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      },
+      {
+        "source_id": "almaty-qaganat-dostyk-wolt-20261213",
+        "url": "https://wolt.com/ru/kaz/almaty/restaurant/qaganat-dostyk",
+        "title": "Qaganat Достык: позиции меню доставки",
+        "publisher": "Wolt",
+        "checked_at": "2026-12-13T21:30:15+05:00",
+        "supports": [
+          {
+            "entity_id": "almaty-qaganat-dostyk-meal",
+            "field": "reported_component_price",
+            "value": "Орама с мясом с картофелем 1680 + суп-лапша из курицы 980 KZT. Меню доставки; цена в зале и сборы не подтверждены."
+          }
+        ],
+        "published_at": null,
+        "valid_until": null
+      }
+    ],
+    "warnings": [
+      {
+        "code": "CATALOG_SNAPSHOT",
+        "message": "Каталог является снимком: будущие цены и часы работы не гарантированы."
+      },
+      {
+        "code": "FOOD_COVERAGE_UNVERIFIED",
+        "message": "Стоимость meal относится к одному приёму пищи; полнота питания за день не подтверждена."
+      }
+    ],
+    "errors": [],
+    "metadata": {
+      "catalog_version": "sha256:4a7f99eeb4c479d765c87cc39bd20e802b69bef2b80342f330c11c3a5fd1bef3",
+      "prompt_version": "gemini-trip-routing-budget-v2",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": 1,
+      "mode": "ai"
+    }
+  },
+  "legs": [
+    {
+      "date": "2026-12-16",
+      "from_activity_id": "visit-central-museum",
+      "to_activity_id": "meal-qaganat",
+      "from_place_id": "almaty-central-museum",
+      "to_place_id": "almaty-qaganat-dostyk",
+      "travel_mode": "walking",
+      "profile": "foot-walking",
+      "provider": "openrouteservice",
+      "distance_m": 1220.0,
+      "duration_seconds": 878.4,
+      "duration_minutes": 15,
+      "buffer_minutes": 5,
+      "required_minutes": 20,
+      "departure_at": "2026-12-16T11:30:00+05:00",
+      "arrival_at": "2026-12-16T11:45:00+05:00",
+      "ready_at": "2026-12-16T11:50:00+05:00",
+      "unknown_reason": null,
+      "http_status": null,
+      "provider_error_code": null,
+      "via_activity_ids": [],
+      "available_minutes": 30,
+      "source_url": "https://openrouteservice.org/",
+      "attribution": "© openrouteservice by HeiGIT | Data from OpenStreetMap; CC-BY-SA 4.0",
+      "limitations": "Оценка дорожной сети, без live traffic, пробок и различий будней/выходных. Резерв — редакционное допущение, время не гарантировано. Такси: только автомобильное движение, без подачи, цены и специальных полос. Общественный транспорт, ожидания и пересадки не рассчитаны.",
+      "checked_at": "2026-12-13T16:37:12.699458Z"
+    }
+  ],
+  "routing_requests": 1
+}

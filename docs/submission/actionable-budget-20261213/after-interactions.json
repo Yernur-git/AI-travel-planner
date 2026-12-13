@@ -1,0 +1,17 @@
+{
+  "counts_after_browser_interactions": {
+    "submit": 1,
+    "gemini": 1,
+    "ors": 1,
+    "completed": 1
+  },
+  "events_sha256": "b4a7537e985f4ff0a49487318d2f3b9662124d06f546391ea870d4a64f94d6b3",
+  "details_opened": [
+    "food",
+    "tickets",
+    "transport",
+    "limitations"
+  ],
+  "live_day_switch": false,
+  "day_switch_covered_by": "offline AppTest"
+}

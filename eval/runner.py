@@ -248,7 +248,7 @@ def run(mode, *, suite=SUITE, runs=None, settings=None, transport=None):
                     days = []
                     for day in result.itinerary:
                         value = day.model_dump(mode="json", exclude={"known_subtotal_kzt", "total_estimate_kzt"})
-                        value["activities"] = [a.model_dump(mode="json", exclude={"place_name", "cost_item_ids"}) for a in day.activities]
+                        value["activities"] = [a.model_dump(mode="json", exclude={"place_name", "cost_item_ids", "address", "coordinates"}) for a in day.activities]
                         days.append(value)
                     draft = PlanDraft.model_validate({"days": days, "assumptions": []})
                     schedule, budget, sources = result.schedule_check, result.budget, result.sources

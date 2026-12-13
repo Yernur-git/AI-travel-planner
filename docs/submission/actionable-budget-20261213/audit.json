@@ -1,0 +1,19 @@
+{
+  "candidate_files_scanned": 35,
+  "secret_matches": 0,
+  "local_links_checked": 103,
+  "broken_links": [],
+  "historical_diff_empty": true,
+  "index_empty": true,
+  "v1_0": "10a6cebce45da4f79ef556d555190948c81d1751",
+  "artifact_sha256": {
+    "docs/submission/actionable-budget-20261213/01-live-desktop.jpg": "7c8051419a75b83606e786d6f7f98b9e1173706bc58e930568519cad14e78705",
+    "docs/submission/actionable-budget-20261213/01-live.ax.txt": "47fd4b51014d6609b121a339b3481611c28ad9dc45684636e990097794dfc393",
+    "docs/submission/actionable-budget-20261213/02-live-overview.jpg": "4a52539ed1751a19abc39a94071838e3d1db4a533526f49703acc389f6d7d5a9",
+    "docs/submission/actionable-budget-20261213/03-after-interactions.ax.txt": "8636b85a5bb9a37e4a0140b732e54244189f26ed612820339b67974d928f46ab",
+    "docs/submission/actionable-budget-20261213/after-interactions.json": "1000b1abca59fe443484a3e91c829f8d006d9b2250e5b2164be0cc77931b1d8d",
+    "docs/submission/actionable-budget-20261213/events.jsonl": "b4a7537e985f4ff0a49487318d2f3b9662124d06f546391ea870d4a64f94d6b3",
+    "docs/submission/actionable-budget-20261213/routing-result.json": "e846a8c5099b15af9f7aca3b4bf8d211b09e08dca43bc2c89db5882a448d45b4",
+    "docs/submission/actionable-budget-20261213/verification.json": "7d4742fc2e088b9647717bb4264e600533e6816b4e0741c3a818e5b9e9955b25"
+  }
+}
